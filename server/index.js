@@ -16,6 +16,10 @@ const wss = new WebSocketServer({ port: 3000 });
 
 let limite = 0;
 
+let nombre = "";
+
+let jugadores = [];
+
 wss.on("connection", function connection(ws) {
     console.log("a new user is connected");
     limite++;
@@ -30,6 +34,11 @@ wss.on("connection", function connection(ws) {
 
     ws.on("message", function message(data) {
         console.log("received: %s", data);
+        wss.clients.forEach(client => {
+            if(client.readyState === WebSocketServer.OPEN){
+                client.send(data);
+            }
+        });
     });
 
     ws.on("close", function close() {

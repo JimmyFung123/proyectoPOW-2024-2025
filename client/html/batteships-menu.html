@@ -35,6 +35,7 @@
 
         socket.addEventListener('open', function(event) {
             console.log('Connected to server.');
+            sessionStorage.setItem('wsConnected', true);
         });
 
         socket.addEventListener('message', function(message) {

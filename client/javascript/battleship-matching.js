@@ -1,16 +1,24 @@
-const socket = new WebSocket("ws://localhost:3000");
-
 const form = document.getElementById("nickname-form");
 const input = document.getElementById("nickname-input");
 
-form.addEventListener("submit", (event) => {
-    event.preventDefault();
-            
-    if(input.value){
-        socket.send(input.value);
-        input.value = "";
-    }
-});
+if(sessionStorage.getItem('wsConnected') === 'true'){
+    const socket = new WebSocket("ws://localhost:3000");
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+                
+        if(input.value){
+            socket.send(input.value);
+            input.value = "";
+            //window.location.href = 'battleships 1vs1.html';
+        }
+    });
+
+    socket.addEventListener("message",(event) => {
+        const message = event.data;
+        console.log(message);
+    });
+}
 
 function generarTablaJugador1(){
     const div = document.getElementById("boards-1");

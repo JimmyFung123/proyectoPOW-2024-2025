@@ -1,3 +1,13 @@
+let nombreUsuario = document.getElementById("player-1");
+
+function cambiarNickname(nombre){
+    nombreUsuario.innerText = nombre;
+}
+
+let socket = new WebSocket("ws://localhost:3000");
+
+
+
 function generarTablaJugador1(){
     const div = document.getElementById("boards-1");
     let numCol = 0;
