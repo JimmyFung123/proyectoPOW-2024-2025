@@ -1,0 +1,76 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    position: relative;
+    min-height: 100vh; 
+    background-image: url("/client/images/puerto.avif");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+header{
+    display: grid;
+    grid-template-rows: 180px 370px;
+}
+
+.logo{
+    width: 400px;
+    margin: 20px;
+}
+
+.player.option{
+    font-family: Courier, monospace;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background-color: gray;
+    width: 140px;
+}
+
+#single{
+    font-family: Courier, monospace;
+    width: 190px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background-color: gray;
+}
+
+nav{
+    position : relative;
+    grid-row: 2/3;
+    left: 40px;
+}
+
+
+.info.game{
+    font-family: Courier, monospace;
+    background-color: lightblue;
+    width: 250px;
+    left: 270px;
+    bottom: 350px;
+    border: 6px solid brown;
+    position: relative;
+}
+
+.btn{
+    background-color: lightgray;
+    position: relative;
+    width: 100px;
+    cursor: pointer;
+}
+
+.btn:hover{
+    background-color: #41DC58;
+    box-shadow: 0 0 23px #41DC58, 0 0 80px, 0 0 50px #41DC58; 
+}
+
+footer{
+    position:absolute;
+    width: 100%;
+    height: 20px;
+    bottom: 0;
+    background-color: white;
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="battleship game"/>
+    <meta name="keywords" content="html, css and javascript"/>
+    <meta name="author" content="Jimmy Fung"/>
+    <meta name="robots" content="noindex,nofollow"/>
+    <title>Battleship matchmaking</title>
+    <link rel="stylesheet" href="/client/css/matchmaking.css">
+</head>
+<body>
+    <header>
+        <img src="/client/images/logo.png" alt="logo de battleship" class="logo del juego" id="logo">
+    </header>
+    <main>
+        <section class="player-1 game board" id="boards-1">
+        </section>
+        <section class="ship strategy election section">
+            <h2>Put your ships in your battlezone</h2>
+            <div class="ships add zone">
+                <div class="ships destroyer">
+                    <h3>Destroyer ship</h3>
+                    <img id="ship-4" src="/client/images/ship5-vertical.png" alt="destroyer">
+                    <img id="ship-4-horizontal" draggable="true" src="/client/images/ship5.png" alt="destroyer">
+                </div>
+                <div class="ships submarine">
+                    <h3>Submarine</h3>
+                    <img id="ship-3" src="/client/images/ship4-vertical.png" alt="submarine">
+                    <img id="ship-3-horizontal" src="/client/images/ship4.png" alt="submarine">
+                </div>
+                <div class="ships cruiser">
+                    <h3>Cruiser ship</h3>
+                    <img id="ship-2" src="/client/images/ship3-vertical.png" alt="cruiser">
+                    <img id="ship-2-horizontal" src="/client/images/ship3.png" alt="cruiser">
+                </div>
+                <div class="ships battleship">
+                    <h3>Battle ship</h3>
+                    <img id="ship-1" src="/client/images/ship1-vertical.png" alt="battleship">
+                    <img id="ship-1-horizontal" src="/client/images/ship1.png" alt="">
+                </div>
+                <div class="ships aircraft-carrier">
+                    <h3>Aircraft carrier</h3>
+                    <img id="ship-0" src="/client/images/ship0-vertical.png" alt="aircraft">
+                    <img id="ship-0-horizontal" src="/client/images/ship0.png" alt="aircraft">
+                </div>
+            </div>
+        </section>
+        <section class="player-1 power ups info section">
+            <h2>Special Attacks</h2>
+            <p class="info paragraph" id="info-1">This is your special armament, it will be your best way to strike the enemy but you need <br> points and some requirements to unlock it</p>
+            <ul class="power ups option">
+                <li class="power-up sonar">
+                    <p><strong>Sonar:</strong>available as long as the submarine has not been sunk. Reveals a random <br>enemy ship space and it will cost 5 points</p>
+                </li>
+                <li class="power-up aircraft-strike">
+                    <p><strong>Aircraft Strike:</strong>available as long as the aircraft carrier has not been sunk. Launch <br> up to 5 missiles randomly at the enemy board and it will cost 10 points.</p>
+                </li>
+                <li class="power-up sea-mine">
+                    <p><strong>Sea Mine:</strong>players can plant a mine on their own board.If the enemy attacks a mine,<br> they receive an additional hit on a random adjacent space and it will cost 5 points.</p>
+                </li>
+                <li class="power-up defensive-shield">
+                    <p><strong>Defensive Shield:</strong>protect a 3x3 square region for 3 turns. Attacks in the protected <br> area are nullified and the enemy receives a "Blocked" message and it will cost 15 <br> points. Only available for one use per game.</p>
+                </li>
+                <li class="power-up cruiser-misile">
+                    <p><strong>Cruiser Misile:</strong>attack directed at an area of 3x3 squares and it will cost 15 points. <br> Reload time: 5 turns.</p>
+                </li>
+                <li class="power-up fast-repair">
+                    <p><strong>Fast Repair:</strong>restores up to 2 squares of a damaged (not sunken) ship and it will <br> cost 10 points.Single use per boat.</p>
+                </li>
+                <li class="power-up emp-strike">
+                    <p><Strong>EMP Strike:</Strong>disables all enemy special functions for 3 turns and it will cost 25 points <br> .Recharge time: 10 turns.</p>
+                </li>
+            </ul>
+        </section>
+        <section class="nickname form">
+            <h2>Choose your nickname</h2>
+            <form id="nickname-form">
+                <input type="text" id="nickname-input" placeholder="player 1">
+                <button id="btn-1" class="button confirmation" type="submit">Play</button>
+            </form>
+        </section>
+        <section class="matchmaking indicator">
+            <h2>Finding Enemies</h2>
+            <span class="counter">0 s</span>
+            <button class="btn-cancel" id="btn-2">cancel match</button>
+        </section>
+    </main>
+    <footer class="footer">Developed by Jimmy Fung</footer>
+    <script src="/client/javascript/battleship-matching.js"></script>
+</body> 
+</html>

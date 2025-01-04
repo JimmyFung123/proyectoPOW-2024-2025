@@ -1,0 +1,397 @@
+:root{
+    --board-cols:10;
+    --board-rows:10;
+    --position-width: 20px;
+    --position-height: var(--position-width);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    position: relative;
+    min-height: 100vh; 
+    background-image: url("/client/images/camino-a-la-batalla.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+h2{
+    text-align: center;
+    background-color: gray;
+}
+
+header{
+    text-align: center;
+    padding-top: 20px;
+    height: 90px;
+    background-color: gray;
+    background-image: url('/client/images/fondo_metal.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.logo{
+    width: 300px;
+    height: 70px;
+}
+
+main{
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    grid-template-rows: 400px 400px;
+}
+
+.player-1.board{
+    display: grid;
+    grid-template-columns: repeat(11,1fr);
+    grid-template-rows: repeat(11,1fr);
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-right: 10px;
+    margin-left: 10px;
+    width: 300px;
+    height: 300px;
+    background: aqua url('/client/images/sea.jpg') no-repeat;
+    border: 1px solid black;
+}
+
+.game.board.header.ally{
+    background: #4EBFEB;
+}
+
+.game.board.header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    border: 1px solid black;
+}
+
+.position{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid black;
+}
+
+.ship.strategy.election.section{ 
+    position: relative;
+    grid-column: 2/3; 
+    grid-row: 1/2;
+    width: 490px;
+    height: 340px;
+    background-color: aqua;
+    border: solid black 5px;
+    top: 10px;
+    left: 25px;
+}
+
+.ships.add.zone{
+    display: grid;
+    position: relative;
+    grid-template-rows: 140px 140px;
+    grid-template-columns: 160px 170px 160px;
+    gap: 0px 0px;
+    grid-auto-flow: row;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    left: 15px;
+}
+
+#ship-0{
+    position: relative;
+    width: 30px;
+    height: 130px;
+}
+
+#ship-0-horizontal{
+    width: 130px;
+    height: 30px;
+}
+
+#ship-1{
+    position: relative;
+    width: 30px;
+    height: 105px;
+}
+
+#ship-1-horizontal{
+    position: relative;
+    width: 105px;
+    height: 30px;
+}
+
+#ship-2{
+    position: relative;
+    width: 30px;
+    height: 85px;
+}
+
+#ship-2-horizontal{
+    position: relative;
+    width: 85px;
+    height: 30px;
+}
+
+
+#ship-3{
+    position: relative;
+    width: 36px;
+    height: 85px;
+}
+
+#ship-3-horizontal{
+    position: relative;
+    width: 85px;
+    height: 32px;
+}
+
+#ship-4{
+    position: relative;
+    width: 32px;
+    height: 55px;
+}
+
+#ship-4-horizontal{
+    position: relative;
+    width: 55px;
+    height: 32px;
+}
+
+.type.destroyer{
+    background:transparent url('/client/images/ship5.png') 0 0 no-repeat;
+    background-size:cover;
+    text-indent:150%;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+.type.destroyer.title-1{
+    background-position:-6px calc(var(--position-height)*-0);
+}
+
+.type.destroyer.title-2{
+    background-position:-28px calc(var(--position-height)*-0);
+}
+
+.type.destroyer.vertical{
+    transform: rotateZ(90deg);
+}
+
+.type.submarine{
+    background:transparent url('/client/images/ship4.png') 0 0 no-repeat;
+    background-size:cover;
+    text-indent:150%;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+.type.submarine.title-1{
+    background-position:-5px calc(var(--position-height)*-0);
+}
+
+.type.submarine.title-2{
+    background-position:-23px calc(var(--position-height)*0);
+}
+
+.type.submarine.title-3{
+    background-position:-50px calc(var(--position-height)*0);
+}
+
+.type.submarine.vertical{
+    transform: rotateZ(90deg);
+}
+
+.type.cruiser{
+    background:transparent url('/client/images/ship3.png') 0 0 no-repeat;
+    background-size:cover;
+    text-indent:150%;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+.type.cruiser.title-1{
+    background-position:-6px calc(var(--position-height)*-0);
+}
+
+.type.cruiser.title-2{
+    background-position:-28px calc(var(--position-height)*0);
+}
+
+.type.cruiser.title-3{
+    background-position:-56px calc(var(--position-height)*0);
+}
+
+.type.cruiser.vertical{
+    transform: rotateZ(90deg);
+}
+
+.type.battle{
+    background:transparent url('/client/images/ship1.png') 0 0 no-repeat;
+    background-size:cover;
+    text-indent:150%;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+.type.battle.title-1{
+    background-position:-5px calc(var(--position-height)*-0);
+}
+
+.type.battle.title-2{
+    background-position:-29px calc(var(--position-height)*0);
+}
+
+.type.battle.title-3{
+    background-position:-54px calc(var(--position-height)*0);
+}
+
+.type.battle.title-4{
+    background-position:-82px calc(var(--position-height)*0);
+}
+
+.type.battle.vertical{
+    transform: rotateZ(90deg);
+}
+
+.type.aircraft{
+    background:transparent url('/client/images/ship0.png') 0 0 no-repeat;
+    background-size:cover;
+    text-indent:150%;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+.type.aircraft.title-1{
+    background-position:21px calc(var(--position-height)*-0);
+}
+
+.type.aircraft.title-2{
+    background-position:-5px calc(var(--position-height)*0);
+}
+
+.type.aircraft.title-3{
+    background-position:-17px calc(var(--position-height)*0);
+}
+
+.type.aircraft.title-4{
+    background-position:-30px calc(var(--position-height)*0);
+}
+
+.type.aircraft.title-5{
+    background-position:-57px calc(var(--position-height)*0);
+}
+
+.type.aircraft.vertical{
+    transform: rotateZ(90deg);
+}
+
+.player-1.power.ups.info.section{
+    position: relative;
+    grid-column: 2/3;
+    grid-row: 2/3;
+    width: 636px;
+    height: 350px;
+    border: 5px solid black;
+    left: 23.5px;
+    background-color: #41DC58;
+    /*overflow: hidden;*/
+    white-space: nowrap;
+}
+
+ul{
+    position: relative;
+    left: 40px;
+}
+
+#info-1{
+    position: relative;
+    left: 5px;
+    margin-bottom: 5px;
+}
+
+.nickname.form{
+    position: relative;
+    grid-column: 1/2;
+    grid-row: 2/3;
+    width: 270px;
+    height: 100px;
+    background-color:#258CDB;
+    left: 30px;
+    border: 3px solid black;
+}
+
+#nickname-form{
+    display: grid;
+    grid-template-rows: 30px 30px;
+}
+
+#nickname-input{
+    position: relative;
+    grid-row: 1/2;
+    width: 200px;
+    height: 20px;
+    left: 8px;
+    top: 6px;
+}
+
+#btn-1{
+    position: relative;
+    grid-row: 2/3;
+    width: 80px;
+    height: 23px;
+    left: 8px;
+    top: 7px;
+    cursor: pointer;
+    border: 2px solid #41DC58;
+}
+
+.button.confirmation:hover{
+    background-color: #41DC58;
+    box-shadow: 0 0 23px #41DC58, 0 0 80px, 0 0 50px #41DC58; 
+}
+
+.matchmaking.indicator{
+    position: relative;
+    grid-column: 1/2;
+    grid-row: 2/3;
+    width: 270px;
+    height: 100px;
+    background-color: #258CDB;
+    left: 30px;
+    text-align: center;
+    border: 3px solid black;
+    visibility: hidden;
+}
+
+.btn-cancel{
+    position: relative;
+    width: 100px;
+    height: 25px;
+    top: 40px;
+    right: 18px;
+    border: 2px solid #FF1632;
+}
+
+.btn-cancel:hover{
+    background-color: #FF1632;
+    box-shadow: 0 0 23px #FF1632, 0 0 80px, 0 0 50px #FF1632; 
+}
+
+.counter{
+    position: relative;
+    top: 7px;
+    left: 50px;
+}
+
+footer{
+    position:absolute;
+    width: 100%;
+    height: 20px;
+    bottom: 0;
+    background-color: white;
+}

@@ -1,0 +1,338 @@
+:root{
+    --board-cols:10;
+    --board-rows:10;
+    --position-width: 20px;
+    --position-height: var(--position-width);
+}
+
+*{
+    margin:0;
+    padding: 0;
+    font-family: Arial, Helvetica;
+}
+
+header{
+    text-align: center;
+    padding-top: 20px;
+    height: 90px;
+    background-color: gray;
+    background-image: url('/images/fondo_metal.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+body{
+    background-image: url('/images/fondo.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+#logo{
+    width: 300px;
+    height: 70px;
+}
+
+.player-1.board{
+    display: grid;
+    grid-template-columns: repeat(11,1fr);
+    grid-template-rows: repeat(11,1fr);
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-right: 10px;
+    margin-left: 10px;
+    width: 300px;
+    height: 300px;
+    background: aqua url('/images/sea.jpg') no-repeat;
+    border: 1px solid black;
+}
+
+.player-2.board{
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(11,1fr);
+    grid-template-rows: repeat(11,1fr);
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-right: 10px;
+    margin-left: 10px;
+    top: 30px;
+    width: 300px;
+    height: 300px;
+    background: red url('/images/sea.jpg') no-repeat;
+    border: 1px solid black;
+}
+
+.info{
+    margin-left: 10px;
+    font-weight: 700;
+    color: white;
+}
+
+.info.player-1{
+    margin-top: 10px;
+}
+
+.info.player-2{
+    position: relative;
+    top: 29px;
+}
+
+.power.ups.section{
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+    width: 190px;
+    height: 190px;
+    background-color: aqua;
+}
+
+.game.board.header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #999;
+    font-weight: 700;
+    border: 1px solid black;
+}
+
+.position{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid black;
+}
+
+.player-1.power.ups{
+    position: relative;
+    left: 360px;
+    bottom: 970px;
+    height: 220px;
+    border: solid black 5px;
+    background:  url('/images/radar-de-barco.jpg') no-repeat;
+    background-size: cover;
+}
+
+.power.ups.option{
+    margin-top: 10px;
+    position: relative;
+    left: 25px;
+}
+
+.player-1.ships.section{
+    position: relative;
+    width: 360px;
+    height: 300px;
+    left: 620px;
+    bottom: 650px;
+    background-color: aqua;
+    border: solid black 5px;
+}
+
+.player-1.ships.status.list{
+    position: relative;
+    margin-top: 20px;
+    left: 25px;
+}
+
+h2{
+    text-align: center;
+    background-color: gray;
+}
+
+.power-up{
+    margin-bottom: 7px;
+}
+
+.power-up-buttons{
+    background-color: lightgray;
+    border: 2px solid green;
+    cursor: pointer;
+}
+
+.power-up-buttons:hover{
+    background-color: lightgreen;
+}
+
+.ships{
+    margin-bottom: 10px;
+}
+
+#ship-0{
+    position: relative;
+    left: 220px;
+    bottom: 42px;
+    width: 100px;
+}
+
+#ship-1{
+    position: relative;
+    left: 220px;
+    bottom: 32px;
+    width: 100px;
+}
+
+#ship-2{
+    position: relative;
+    left: 220px;
+    bottom: 32px;
+    width: 100px;
+}
+
+#ship-3{
+    position: relative;
+    left: 220px;
+    bottom: 32px;
+    width: 100px;
+}
+
+#ship-4{
+    position: relative;
+    left: 220px;
+    bottom: 38px;
+    width: 100px;
+}
+
+.ships.aircraft-carrier{
+    position: relative;
+    bottom: 140px;
+}
+
+.ships.battleship{
+    position: relative;
+    bottom: 114px;
+}
+
+.ships.cruiser{
+    position: relative;
+    bottom: 80px;
+}
+
+.ships.submarine{
+    position: relative;
+    bottom: 42px;
+}
+
+ul{
+    color: white;
+}
+
+.type.destroyer{
+    background:transparent url('/images/ship5.png') 0 0 no-repeat;
+    background-size:cover;
+    text-indent:150%;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+.type.destroyer.title-1{
+    background-position:-6px calc(var(--position-height)*-0);
+}
+
+.type.destroyer.title-2{
+    background-position:-28px calc(var(--position-height)*-0);
+}
+
+.type.submarine{
+    background:transparent url('/images/ship4.png') 0 0 no-repeat;
+    background-size:cover;
+    text-indent:150%;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+.type.submarine.title-1{
+    background-position:-5px calc(var(--position-height)*-0);
+}
+
+.type.submarine.title-2{
+    background-position:-23px calc(var(--position-height)*0);
+}
+
+.type.submarine.title-3{
+    background-position:-50px calc(var(--position-height)*0);
+}
+
+.type.submarine.vertical{
+    transform: rotateZ(90deg);
+}
+
+.type.cruiser{
+    background:transparent url('/images/ship3.png') 0 0 no-repeat;
+    background-size:cover;
+    text-indent:150%;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+.type.cruiser.title-1{
+    background-position:-6px calc(var(--position-height)*-0);
+}
+
+.type.cruiser.title-2{
+    background-position:-28px calc(var(--position-height)*0);
+}
+
+.type.cruiser.title-3{
+    background-position:-56px calc(var(--position-height)*0);
+}
+
+.type.battle{
+    background:transparent url('/images/ship1.png') 0 0 no-repeat;
+    background-size:cover;
+    text-indent:150%;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+.type.battle.title-1{
+    background-position:-5px calc(var(--position-height)*-0);
+}
+
+.type.battle.title-2{
+    background-position:-29px calc(var(--position-height)*0);
+}
+
+.type.battle.title-3{
+    background-position:-54px calc(var(--position-height)*0);
+}
+
+.type.battle.title-4{
+    background-position:-82px calc(var(--position-height)*0);
+}
+
+.type.battle.vertical{
+    transform: rotateZ(90deg);
+}
+
+.type.aircraft{
+    background:transparent url('/images/ship0.png') 0 0 no-repeat;
+    background-size:cover;
+    text-indent:150%;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+.type.aircraft.title-1{
+    background-position:21px calc(var(--position-height)*-0);
+}
+
+.type.aircraft.title-2{
+    background-position:-5px calc(var(--position-height)*0);
+}
+
+.type.aircraft.title-3{
+    background-position:-17px calc(var(--position-height)*0);
+}
+
+.type.aircraft.title-4{
+    background-position:-30px calc(var(--position-height)*0);
+}
+
+.type.aircraft.title-5{
+    background-position:-57px calc(var(--position-height)*0);
+}
+
+.footer{
+    background-color: white;
+}

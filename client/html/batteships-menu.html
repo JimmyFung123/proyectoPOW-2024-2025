@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="battleship game"/>
+    <meta name="keywords" content="html, css and javascript"/>
+    <meta name="author" content="Jimmy Fung"/>
+    <meta name="robots" content="noindex,nofollow"/>
+    <title>Battleship main menu</title>
+    <link rel="stylesheet" href="/client/css/menu2.0.css">
+</head>
+<body>
+    <header>
+        <img src="/client/images/logo.png" alt="logo de battleship" class="logo del juego" id="logo">
+        <nav>
+            <h2 id="single" class="player option">Single Player</h2>
+            <a href="batteships matchmaking.html"><button class="btn">PLAY</button></a>
+            <h2 class="player option">2 players</h2>
+            <a href="battleships 1vs1.html"><button class="btn">PLAY</button></a>
+            <h2 class="player option">3 players</h2>
+            <a href="battleships 1vs2.html"><button class="btn">PLAY</button></a>
+            <h2 class="player option">4 players</h2>
+            <a href="battleships 1vs3.html"><button class="btn">PLAY</button></a>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <p class="info game">In the game battleship, <br> you are an admiral who <br> leads an entire fleet and <br> you need to defeate <br> others admirals and sink their ships to become <br> the best strategist in the <br>atlantic and pacific ocean </p>
+        </section>
+    </main>
+    <footer class="footer">Developed by Jimmy Fung</footer>
+    <script>
+        const socket = new WebSocket("ws://localhost:3000");
+
+        socket.addEventListener('open', function(event) {
+            console.log('Connected to server.');
+        });
+
+        socket.addEventListener('message', function(message) {
+            console.log('Received message:', message.data);
+        });
+    </script>
+</body>
+</html>

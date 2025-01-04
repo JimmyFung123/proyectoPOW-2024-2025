@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-windth, initial-scale=1.0"/>
+
+        <meta name="description" content="battleship game"/>
+        <meta name="keywords" content="html, css and javascript"/>
+        <meta name="author" content="Jimmy Fung"/>
+        <meta name="robots" content="noindex,nofollow"/>
+
+        <title>Battleship game</title>
+        <link rel="stylesheet" href="/css/battleship1vs1.css">
+    </head>
+    <body>
+        <header>
+            <img src="/images/logo.png" alt="logo de battleship" class="logo del juego" id="logo">
+        </header>
+        <main>
+            <section class="info player-1">
+                <span>Player 1</span>
+            </section>
+
+            <section class="player-1 game board" id="board1">
+                <div class="game board header ally row-0 col-0" id="p1@"></div>
+                <div class="game board header ally row-0 col-1" id="p1@a">A</div>
+                <div class="game board header ally row-0 col-2" id="p1@b">B</div>
+                <div class="game board header ally row-0 col-3" id="p1@c">C</div>
+                <div class="game board header ally row-0 col-4" id="p1@d">D</div>
+                <div class="game board header ally row-0 col-5" id="p1@e">E</div>
+                <div class="game board header ally row-0 col-6" id="p1@f">F</div>
+                <div class="game board header ally row-0 col-7" id="p1@g">G</div>
+                <div class="game board header ally row-0 col-8" id="p1@h">H</div>
+                <div class="game board header ally row-0 col-9" id="p1@i">I</div>
+                <div class="game board header ally row-0 col-10" id="p1@j">J</div>
+    
+                <div class="game board header ally row-1 col-0" id="p1@1">1</div>
+                <div class="position row-1 col-1 type aircraft title-1" id="p1@a1"></div>
+                <div class="position row-1 col-2 type aircraft title-2" id="p1@b1"></div>
+                <div class="position row-1 col-3 type aircraft title-3" id="p1@c1"></div>
+                <div class="position row-1 col-4 type aircraft title-4" id="p1@d1"></div>
+                <div class="position row-1 col-5 type aircraft title-5" id="p1@e1"></div>
+                <div class="position row-1 col-6" id="p1@f1"></div>
+                <div class="position row-1 col-7" id="p1@g1"></div>
+                <div class="position row-1 col-8" id="p1@h1"></div>
+                <div class="position row-1 col-9" id="p1@i1"></div>
+                <div class="position row-1 col-10 type submarine title-1 vertical" id="p1@j1"></div>
+    
+                <div class="game board header ally row-2 col-0" id="p1@2">2</div>
+                <div class="position row-2 col-1" id="p1@a2"></div>
+                <div class="position row-2 col-2" id="p1@b2"></div>
+                <div class="position row-2 col-3" id="p1@c2"></div>
+                <div class="position row-2 col-4" id="p1@d2"></div>
+                <div class="position row-2 col-5" id="p1@e2"></div>
+                <div class="position row-2 col-6" id="p1@f2"></div>
+                <div class="position row-2 col-7" id="p1@g2"></div>
+                <div class="position row-2 col-8" id="p1@h2"></div>
+                <div class="position row-2 col-9" id="p1@i2"></div>
+                <div class="position row-2 col-10 type submarine title-2 vertical" id="p1@j2"></div>
+    
+                <div class="game board header ally row-3 col-0" id="p1@3">3</div>
+                <div class="position row-3 col-1" id="p1@a3"></div>
+                <div class="position row-3 col-2" id="p1@b3"></div>
+                <div class="position row-3 col-3" id="p1@c3"></div>
+                <div class="position row-3 col-4" id="p1@d3"></div>
+                <div class="position row-3 col-5" id="p1@e3"></div>
+                <div class="position row-3 col-6" id="p1@f3"></div>
+                <div class="position row-3 col-7" id="p1@g3"></div>
+                <div class="position row-3 col-8" id="p1@h3"></div>
+                <div class="position row-3 col-9" id="p1@i3"></div>
+                <div class="position row-3 col-10 type submarine title-3 vertical" id="p1@j3"></div>
+    
+                <div class="game board header ally row-4 col-0" id="p1@4">4</div>
+                <div class="position row-4 col-1" id="p1@a4"></div>
+                <div class="position row-4 col-2" id="p1@b4"></div>
+                <div class="position row-4 col-3 type destroyer title-1" id="p1@c4"></div>
+                <div class="position row-4 col-4 type destroyer title-2" id="p1@d4"></div>
+                <div class="position row-4 col-5" id="p1@e4"></div>
+                <div class="position row-4 col-6" id="p1@f4"></div>
+                <div class="position row-4 col-7" id="p1@g4"></div>
+                <div class="position row-4 col-8" id="p1@h4"></div>
+                <div class="position row-4 col-9" id="p1@i4"></div>
+                <div class="position row-4 col-10" id="p1@j4"></div>
+    
+                <div class="game board header ally row-5 col-0" id="p1@5">5</div>
+                <div class="position row-5 col-1" id="p1@a5"></div>
+                <div class="position row-5 col-2" id="p1@b5"></div>
+                <div class="position row-5 col-3" id="p1@c5"></div>
+                <div class="position row-5 col-4" id="p1@d5"></div>
+                <div class="position row-5 col-5" id="p1@e5"></div>
+                <div class="position row-5 col-6" id="p1@f5"></div>
+                <div class="position row-5 col-7" id="p1@g5"></div>
+                <div class="position row-5 col-8" id="p1@h5"></div>
+                <div class="position row-5 col-9" id="p1@i5"></div>
+                <div class="position row-5 col-10" id="p1@j5"></div>
+    
+                <div class="game board header ally row-6 col-0" id="p1@6">6</div>
+                <div class="position row-6 col-1" id="p1@a6"></div>
+                <div class="position row-6 col-2" id="p1@b6"></div>
+                <div class="position row-6 col-3" id="p1@c6"></div>
+                <div class="position row-6 col-4 type battle title-1 vertical" id="p1@d6"></div>
+                <div class="position row-6 col-5" id="p1@e6"></div>
+                <div class="position row-6 col-6" id="p1@f6"></div>
+                <div class="position row-6 col-7" id="p1@g6"></div>
+                <div class="position row-6 col-8" id="p1@h6"></div>
+                <div class="position row-6 col-9" id="p1@i6"></div>
+                <div class="position row-6 col-10" id="p1@j6"></div>
+    
+                <div class="game board header ally row-7 col-0" id="p1@7">7</div>
+                <div class="position row-7 col-1" id="p1@a7"></div>
+                <div class="position row-7 col-2" id="p1@b7"></div>
+                <div class="position row-7 col-3" id="p1@c7"></div>
+                <div class="position row-7 col-4 type battle title-2 vertical" id="p1@d7"></div>
+                <div class="position row-7 col-5" id="p1@e7"></div>
+                <div class="position row-7 col-6" id="p1@f7"></div>
+                <div class="position row-7 col-7" id="p1@g7"></div>
+                <div class="position row-7 col-8" id="p1@h7"></div>
+                <div class="position row-7 col-9" id="p1@i7"></div>
+                <div class="position row-7 col-10" id="p1@j7"></div>
+    
+                <div class="game board header ally row-8 col-0" id="p1@8">8</div>
+                <div class="position row-8 col-1" id="p1@a8"></div>
+                <div class="position row-8 col-2" id="p1@b8"></div>
+                <div class="position row-8 col-3" id="p1@c8"></div>
+                <div class="position row-8 col-4 type battle title-3 vertical" id="p1@d8"></div>
+                <div class="position row-8 col-5" id="p1@e8"></div>
+                <div class="position row-8 col-6 type cruiser title-1" id="p1@f8"></div>
+                <div class="position row-8 col-7 type cruiser title-2" id="p1@g8"></div>
+                <div class="position row-8 col-8 type cruiser title-3" id="p1@h8"></div>
+                <div class="position row-8 col-9" id="p1@i8"></div>
+                <div class="position row-8 col-10" id="p1@j8"></div>
+    
+                <div class="game board header ally row-9 col-0" id="p1@9">9</div>
+                <div class="position row-9 col-1" id="p1@a9"></div>
+                <div class="position row-9 col-2" id="p1@b9"></div>
+                <div class="position row-9 col-3" id="p1@c9"></div>
+                <div class="position row-9 col-4 type battle title-4 vertical" id="p1@d9"></div>
+                <div class="position row-9 col-5" id="p1@e9"></div>
+                <div class="position row-9 col-6" id="p1@f9"></div>
+                <div class="position row-9 col-7" id="p1@g9"></div>
+                <div class="position row-9 col-8" id="p1@h9"></div>
+                <div class="position row-9 col-9" id="p1@i9"></div>
+                <div class="position row-9 col-10" id="p1@j9"></div>
+    
+                <div class="game board header ally row-10 col-0" id="p1@10">10</div>
+                <div class="position row-10 col-1" id="p1@a10"></div>
+                <div class="position row-10 col-2" id="p1@b10"></div>
+                <div class="position row-10 col-3" id="p1@c10"></div>
+                <div class="position row-10 col-4" id="p1@d10"></div>
+                <div class="position row-10 col-5" id="p1@e10"></div>
+                <div class="position row-10 col-6" id="p1@f10"></div>
+                <div class="position row-10 col-7" id="p1@g10"></div>
+                <div class="position row-10 col-8" id="p1@h10"></div>
+                <div class="position row-10 col-9" id="p1@i10"></div>
+                <div class="position row-10 col-10" id="p1@j10"></div>
+            </section>
+
+            <section class="info player-2">
+                <span>Enemy 1</span>
+            </section>
+
+            <section class="player-2 game board">
+                <div class="game board header enemy-1 row-0 col-0" id="p1@"></div>
+                <div class="game board header enemy-1 row-0 col-1" id="p2@a">A</div>
+                <div class="game board header enemy-1 row-0 col-2" id="p2@b">B</div>
+                <div class="game board header enemy-1 row-0 col-3" id="p2@c">C</div>
+                <div class="game board header enemy-1 row-0 col-4" id="p2@d">D</div>
+                <div class="game board header enemy-1 row-0 col-5" id="p2@e">E</div>
+                <div class="game board header enemy-1 row-0 col-6" id="p2@f">F</div>
+                <div class="game board header enemy-1 row-0 col-7" id="p2@g">G</div>
+                <div class="game board header enemy-1 row-0 col-8" id="p2@h">H</div>
+                <div class="game board header enemy-1 row-0 col-9" id="p2@i">I</div>
+                <div class="game board header enemy-1 row-0 col-10" id="p2@j">J</div>
+    
+                <div class="game board header enemy-1 row-1 col-0" id="p2@1">1</div>
+                <div class="position row-1 col-1" id="p2@a1"></div>
+                <div class="position row-1 col-2" id="p2@b1"></div>
+                <div class="position row-1 col-3" id="p2@c1"></div>
+                <div class="position row-1 col-4" id="p2@d1"></div>
+                <div class="position row-1 col-5" id="p2@e1"></div>
+                <div class="position row-1 col-6" id="p2@f1"></div>
+                <div class="position row-1 col-7" id="p2@g1"></div>
+                <div class="position row-1 col-8" id="p2@h1"></div>
+                <div class="position row-1 col-9" id="p2@i1"></div>
+                <div class="position row-1 col-10" id="p2@j1"></div>
+    
+                <div class="game board header enemy-1 row-2 col-0" id="p2@2">2</div>
+                <div class="position row-2 col-1" id="p2@a2"></div>
+                <div class="position row-2 col-2" id="p2@b2"></div>
+                <div class="position row-2 col-3" id="p2@c2"></div>
+                <div class="position row-2 col-4" id="p2@d2"></div>
+                <div class="position row-2 col-5" id="p2@e2"></div>
+                <div class="position row-2 col-6" id="p2@f2"></div>
+                <div class="position row-2 col-7" id="p2@g2"></div>
+                <div class="position row-2 col-8" id="p2@h2"></div>
+                <div class="position row-2 col-9" id="p2@i2"></div>
+                <div class="position row-2 col-10" id="p2@j2"></div>
+    
+                <div class="game board header enemy-1 row-3 col-0" id="p2@3">3</div>
+                <div class="position row-3 col-1" id="p2@a3"></div>
+                <div class="position row-3 col-2" id="p2@b3"></div>
+                <div class="position row-3 col-3" id="p2@c3"></div>
+                <div class="position row-3 col-4" id="p2@d3"></div>
+                <div class="position row-3 col-5" id="p2@e3"></div>
+                <div class="position row-3 col-6" id="p2@f3"></div>
+                <div class="position row-3 col-7" id="p2@g3"></div>
+                <div class="position row-3 col-8" id="p2@h3"></div>
+                <div class="position row-3 col-9" id="p2@i3"></div>
+                <div class="position row-3 col-10" id="p2@j3"></div>
+    
+                <div class="game board header enemy-1 row-4 col-0" id="p2@4">4</div>
+                <div class="position row-4 col-1" id="p2@a4"></div>
+                <div class="position row-4 col-2" id="p2@b4"></div>
+                <div class="position row-4 col-3" id="p2@c4"></div>
+                <div class="position row-4 col-4" id="p2@d4"></div>
+                <div class="position row-4 col-5" id="p2@e4"></div>
+                <div class="position row-4 col-6" id="p2@f4"></div>
+                <div class="position row-4 col-7" id="p2@g4"></div>
+                <div class="position row-4 col-8" id="p2@h4"></div>
+                <div class="position row-4 col-9" id="p2@i4"></div>
+                <div class="position row-4 col-10" id="p2@j4"></div>
+    
+                <div class="game board header enemy-1 row-5 col-0" id="p2@5">5</div>
+                <div class="position row-5 col-1" id="p2@a5"></div>
+                <div class="position row-5 col-2" id="p2@b5"></div>
+                <div class="position row-5 col-3" id="p2@c5"></div>
+                <div class="position row-5 col-4" id="p2@d5"></div>
+                <div class="position row-5 col-5" id="p2@e5"></div>
+                <div class="position row-5 col-6" id="p2@f5"></div>
+                <div class="position row-5 col-7" id="p2@g5"></div>
+                <div class="position row-5 col-8" id="p2@h5"></div>
+                <div class="position row-5 col-9" id="p2@i5"></div>
+                <div class="position row-5 col-10" id="p2@j5"></div>
+    
+                <div class="game board header enemy-1 row-6 col-0" id="p2@6">6</div>
+                <div class="position row-6 col-1" id="p2@a6"></div>
+                <div class="position row-6 col-2" id="p2@b6"></div>
+                <div class="position row-6 col-3" id="p2@c6"></div>
+                <div class="position row-6 col-4" id="p2@d6"></div>
+                <div class="position row-6 col-5" id="p2@e6"></div>
+                <div class="position row-6 col-6" id="p2@f6"></div>
+                <div class="position row-6 col-7" id="p2@g6"></div>
+                <div class="position row-6 col-8" id="p2@h6"></div>
+                <div class="position row-6 col-9" id="p2@i6"></div>
+                <div class="position row-6 col-10" id="p2@j6"></div>
+    
+                <div class="game board header enemy-1 row-7 col-0" id="p2@7">7</div>
+                <div class="position row-7 col-1" id="p2@a7"></div>
+                <div class="position row-7 col-2" id="p2@b7"></div>
+                <div class="position row-7 col-3" id="p2@c7"></div>
+                <div class="position row-7 col-4" id="p2@d7"></div>
+                <div class="position row-7 col-5" id="p2@e7"></div>
+                <div class="position row-7 col-6" id="p2@f7"></div>
+                <div class="position row-7 col-7" id="p2@g7"></div>
+                <div class="position row-7 col-8" id="p2@h7"></div>
+                <div class="position row-7 col-9" id="p2@i7"></div>
+                <div class="position row-7 col-10" id="p2@j7"></div>
+    
+                <div class="game board header enemy-1 row-8 col-0" id="p2@8">8</div>
+                <div class="position row-8 col-1" id="p2@a8"></div>
+                <div class="position row-8 col-2" id="p2@b8"></div>
+                <div class="position row-8 col-3" id="p2@c8"></div>
+                <div class="position row-8 col-4" id="p2@d8"></div>
+                <div class="position row-8 col-5" id="p2@e8"></div>
+                <div class="position row-8 col-6" id="p2@f8"></div>
+                <div class="position row-8 col-7" id="p2@g8"></div>
+                <div class="position row-8 col-8" id="p2@h8"></div>
+                <div class="position row-8 col-9" id="p2@i8"></div>
+                <div class="position row-8 col-10" id="p2@j8"></div>
+    
+                <div class="game board header enemy-1 row-9 col-0" id="p2@9">9</div>
+                <div class="position row-9 col-1" id="p2@a9"></div>
+                <div class="position row-9 col-2" id="p2@b9"></div>
+                <div class="position row-9 col-3" id="p2@c9"></div>
+                <div class="position row-9 col-4" id="p2@d9"></div>
+                <div class="position row-9 col-5" id="p2@e9"></div>
+                <div class="position row-9 col-6" id="p2@f9"></div>
+                <div class="position row-9 col-7" id="p2@g9"></div>
+                <div class="position row-9 col-8" id="p2@h9"></div>
+                <div class="position row-9 col-9" id="p2@i9"></div>
+                <div class="position row-9 col-10" id="p2@j9"></div>
+    
+                <div class="game board header enemy-1 row-10 col-0" id="p2@10">10</div>
+                <div class="position row-1 col-1" id="p2@a10"></div>
+                <div class="position row-1 col-2" id="p2@b10"></div>
+                <div class="position row-1 col-3" id="p2@c10"></div>
+                <div class="position row-1 col-4" id="p2@d10"></div>
+                <div class="position row-1 col-5" id="p2@e10"></div>
+                <div class="position row-1 col-6" id="p2@f10"></div>
+                <div class="position row-1 col-7" id="p2@g10"></div>
+                <div class="position row-1 col-8" id="p2@h10"></div>
+                <div class="position row-1 col-9" id="p2@i10"></div>
+                <div class="position row-1 col-10" id="p2@j10"></div>
+            </section>
+
+            <section class="player-1 ships section">
+                <h2>All ships status</h2>
+                <ol class="player-1 ships status list">
+                    <li class="ships destroyer">
+                        <h3>Destroyer ship</h3>
+                        <p>no damage</p>
+                        <img id="ship-4" src="/images/ship5.png" alt="destroyer">
+                    </li>
+                    <li class="ships submarine">
+                        <h3>Submarine</h3>
+                        <p>no damage</p>
+                        <img id="ship-3" src="/images/ship4.png" alt="submarine">
+                    </li>
+                    <li class="ships cruiser">
+                        <h3>Cruiser ship</h3>
+                        <p>no damage</p>
+                        <img id="ship-2" src="/images/ship3.png" alt="cruiser">
+                    </li>
+                    <li class="ships battleship">
+                        <h3>Battle ship</h3>
+                        <p>no damage</p>
+                        <img id="ship-1" src="/images/ship1.png" alt="battleship">
+                    </li>
+                    <li class="ships aircraft-carrier">
+                        <h3>Aircraft carrier</h3>
+                        <p>no damage</p>
+                        <img id="ship-0" src="/images/ship0.png">
+                    </li>
+                </ol>
+            </section>
+
+            <section class="player-1 power ups section">
+                <h2>Obtained points</h2>
+                <ul class="power ups option">
+                    <li class="power-up sonar">
+                        <button class="power-up-buttons">
+                            Sonar
+                            <span class="score">5</span>
+                        </button>
+                    </li>
+                    <li class="power-up aircraft-strike">
+                        <button class="power-up-buttons">
+                            Aircraft Strike
+                            <span class="score">10</span>
+                        </button>
+                    </li>
+                    <li class="power-up sea-mine">
+                        <button class="power-up-buttons">
+                            Sea Mine
+                            <span class="score">5</span>
+                        </button>
+                    </li>
+                    <li class="power-up defensive-shield">
+                        <button class="power-up-buttons">
+                            Defensive Shield
+                            <span class="score">15</span>
+                        </button>
+                    </li>
+                    <li class="power-up cruiser-misile">
+                        <button class="power-up-buttons">
+                            Cruiser Misile
+                            <span class="score">15</span>
+                        </button>
+                    </li>
+                    <li class="power-up fast-repair">
+                        <button class="power-up-buttons">
+                            Fast Repair
+                            <span class="score">10</span>
+                        </button>
+                    </li>
+                    <li class="power-up emp-strike">
+                        <button class="power-up-buttons">
+                            EMP Strike
+                            <span class="score">25</span>
+                        </button>
+                    </li>
+                </ul>
+            </section>
+        </main>
+        <footer class="footer">Developed by Jimmy Fung</footer>
+    </body>
+</html>
