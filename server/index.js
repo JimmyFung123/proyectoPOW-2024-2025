@@ -23,6 +23,7 @@ wss.on("connection", function connection(ws) {
     if(limite > 4){
         ws.send("El límite de jugadores alcanzado, por favor espere.");
         ws.close();
+        console.log("limite excedido");
         limite--;
         return;
     }
@@ -36,6 +37,7 @@ wss.on("connection", function connection(ws) {
         console.log("a user is disconnected");
     });
 
+    console.log(limite);
 });
 
 const server = createServer(app);
