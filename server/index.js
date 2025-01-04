@@ -35,6 +35,7 @@ wss.on("connection", function connection(ws) {
     ws.on("close", function close() {
         limite--;
         console.log("a user is disconnected");
+        console.log(limite);
     });
 
     console.log(limite);
