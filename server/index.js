@@ -14,16 +14,28 @@ app.use(express.static('client/javascript'));*/
 
 const wss = new WebSocketServer({ port: 3000 });
 
+let limite = 0;
+
 wss.on("connection", function connection(ws) {
     console.log("a new user is connected");
+    limite++;
+
+    if(limite > 4){
+        ws.send("El límite de jugadores alcanzado, por favor espere.");
+        ws.close();
+        limite--;
+        return;
+    }
+
     ws.on("message", function message(data) {
         console.log("received: %s", data);
     });
 
     ws.on("close", function close() {
+        limite--;
         console.log("a user is disconnected");
     });
-    
+
 });
 
 const server = createServer(app);
