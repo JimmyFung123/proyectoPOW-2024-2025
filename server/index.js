@@ -2,7 +2,7 @@ import express from 'express';
 import logger from 'morgan';
 import {Server} from 'socket.io';
 import {createServer} from 'node:http';
-import { WebSocketServer } from "ws";
+import webSocket, { WebSocketServer } from "ws";
 import { join } from 'node:path';
 
 const app = express();
@@ -34,9 +34,11 @@ wss.on("connection", function connection(ws) {
 
     ws.on("message", function message(data) {
         console.log("received: %s", data);
+        let nombre = data.toString("utf-8");
+        //ws.send(JSON.stringify(nombre));
         wss.clients.forEach(client => {
-            if(client.readyState === WebSocketServer.OPEN){
-                client.send(data);
+            if(client.readyState === webSocket.OPEN){
+                client.send(JSON.stringify(nombre));
             }
         });
     });

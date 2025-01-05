@@ -15,7 +15,7 @@ if(sessionStorage.getItem('wsConnected') === 'true'){
     });
 
     socket.addEventListener("message",(event) => {
-        const message = event.data;
+        const message = JSON.parse(event.data);
         console.log(message);
     });
 }
