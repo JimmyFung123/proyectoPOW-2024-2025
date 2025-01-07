@@ -1,4 +1,6 @@
-const socket = new WebSocket("ws://127.0.0.1:3000");
+const socket = new WebSocket("ws://localhost:3000/batalla");
+
+console.log(socket.url);
 
 socket.addEventListener("open",function(event){
     console.log("Connected to server");
@@ -64,8 +66,9 @@ btnJoin.addEventListener("click",function(event){{
         event.preventDefault();
         let inputId = document.getElementById("game-id-input");
         console.log(inputId.value);
+        let id = inputId.value;
         if(inputId.value){
-            socket.send(JSON.stringify({ type: 'join', inputId}));
+            socket.send(JSON.stringify({ type: 'join', gameId: inputId.value }));
             socket.addEventListener("message",function(event){
                 let message = {};
                 message = JSON.parse(event.data);

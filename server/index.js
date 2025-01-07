@@ -16,7 +16,7 @@ function generateGameId() {
 }
 
 function handleMessage(socket, message) {
-    console.log(socket);
+    console.log(socket.url);
     switch (message.type) {
         case 'create':
             handleCreateGame(socket);
@@ -153,7 +153,7 @@ function handleDisconnect(socket) {
     }
 }
 
-const wss = new WebSocketServer({ noServer: true });
+const wss = new WebSocketServer({ port: 3000 , path: '/batalla' });
 
 const server = createServer((req,res)=>{
     res.writeHead(501);
@@ -171,8 +171,10 @@ server.on('upgrade', (req, socket, head) => {
     });
 });
 
-wss.on("connection", function connection(ws) {
+wss.on("connection", function connection(ws,req) {
     console.log("a new user is connected");
+    const url = req.url;
+    console.log(`User  connected with URL: ${url}`);
     ws.on("message", function message(data) {
         const message = JSON.parse(data);
         handleMessage(ws, message);
