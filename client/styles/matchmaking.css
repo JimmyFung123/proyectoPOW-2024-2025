@@ -355,6 +355,116 @@ ul{
     box-shadow: 0 0 23px #41DC58, 0 0 80px, 0 0 50px #41DC58; 
 }
 
+.choose.game{
+    position: relative;
+    grid-column: 1/2;
+    grid-row: 2/3;
+    width: 270px;
+    height: 100px;
+    background-color: #258CDB;
+    left: 30px;
+    text-align: center;
+    border: 3px solid black;
+    visibility: hidden;
+}
+
+#create-game{
+    position: relative;
+    top: 18px;
+    right: 10px;
+    width: 100px;
+    height: 30px;
+    cursor: pointer;
+}
+
+#join-game{
+    position: relative;
+    top: 18px;
+    width: 100px;
+    height: 30px;
+    left: 10px;
+    cursor: pointer;
+}
+
+.create.game{
+    position: relative;
+    grid-column: 1/2;
+    grid-row: 2/3;
+    width: 270px;
+    height: 130px;
+    background-color: #258CDB;
+    left: 30px;
+    text-align: center;
+    border: 3px solid black;
+    visibility: hidden;
+}
+
+.join.game{
+    position: relative;
+    grid-column: 1/2;
+    grid-row: 2/3;
+    width: 270px;
+    height: 100px;
+    background-color: #258CDB;
+    left: 30px;
+    text-align: center;
+    border: 3px solid black;
+    visibility: hidden;
+}
+
+#label-gameId{
+    position: relative;
+    left: 40px;
+}
+
+#game-id{
+    position: relative;
+    left: 48px;
+}
+
+#join-form{
+    display: grid;
+    grid-template-rows: 30px 30px;
+}
+
+#game-id-input{
+    position: relative;
+    grid-row: 1/2;
+    width: 240px;
+    height: 20px;
+    left: 8px;
+    top: 6px;
+}
+
+#btn-2{
+    position: relative;
+    width: 100px;
+    height: 23px;
+    top: 30px;
+    cursor: pointer;
+    border: 2px solid #41DC58;
+}
+
+#btn-3{
+    position: relative;
+    width: 100px;
+    height: 23px;
+    top: 30px;
+    right: 65px;
+    cursor: pointer;
+    border: 2px solid #41DC58;
+}
+
+#btn-4{
+    position: relative;
+    width: 100px;
+    height: 23px;
+    top: 10px;
+    left: 10px;
+    cursor: pointer;
+    border: 2px solid #41DC58;
+}
+
 .matchmaking.indicator{
     position: relative;
     grid-column: 1/2;

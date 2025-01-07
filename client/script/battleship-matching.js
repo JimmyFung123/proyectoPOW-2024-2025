@@ -1,24 +1,86 @@
-const form = document.getElementById("nickname-form");
+const socket = new WebSocket("ws://127.0.0.1:3000");
+
+socket.addEventListener("open",function(event){
+    console.log("Connected to server");
+})
+socket.addEventListener("message",function(event){
+    const message = JSON.parse(event.data);
+    console.log("Received message:",message);
+})
+socket.addEventListener("close",function(event){
+    console.log("Disconnected from server");
+});
+
+const boton = document.getElementById("btn-1");
 const input = document.getElementById("nickname-input");
+const nicknameForm = document.getElementById("name-form");
 
-if(sessionStorage.getItem('wsConnected') === 'true'){
-    const socket = new WebSocket("ws://localhost:3000");
+const chooser = document.getElementById("chooser");
+const creator = document.getElementById("creator");
 
-    form.addEventListener("submit", (event) => {
+boton.addEventListener("click",function(event){
+    event.preventDefault();
+    if(input.value){
+        nicknameForm.style.visibility = 'hidden';
+        chooser.style.visibility = 'visible';
+    }
+})
+
+const btnCreate = document.getElementById("create-game");
+const btnJoin = document.getElementById("join-game");
+const btnCancel = document.getElementById("btn-3");
+
+
+const gameIdSpan = document.getElementById("game-id");
+
+btnCreate.addEventListener("click",function(event){
+    event.preventDefault();
+    socket.send(JSON.stringify({ type: 'create' }));
+    socket.addEventListener("message",function(event){
+        let message = {};
+        let gameId = "";
+        message = JSON.parse(event.data);
+        gameId = message.gameId;
+        chooser.style.visibility = 'hidden';
+        creator.style.visibility = 'visible';
+        gameIdSpan.innerHTML = gameId;
+        btnCancel.addEventListener("click",function(event){
+            event.preventDefault();
+            socket.send(JSON.stringify({ type: 'leave', gameId}));
+            window.location.reload();
+        });
+    })
+})
+
+const joined = document.getElementById("joined");
+const matching = document.getElementById("matching");
+
+btnJoin.addEventListener("click",function(event){{
+    event.preventDefault();
+    chooser.style.visibility = 'hidden';
+    joined.style.visibility = 'visible';
+    const btnJoinConfirm = document.getElementById("btn-4");
+    btnJoinConfirm.addEventListener("click",function(event){
         event.preventDefault();
-                
-        if(input.value){
-            socket.send(input.value);
-            input.value = "";
-            //window.location.href = 'battleships 1vs1.html';
+        let inputId = document.getElementById("game-id-input");
+        console.log(inputId.value);
+        if(inputId.value){
+            socket.send(JSON.stringify({ type: 'join', inputId}));
+            socket.addEventListener("message",function(event){
+                let message = {};
+                message = JSON.parse(event.data);
+                if(message.message === "Game not found"){
+                    alert("Game not found");
+                }else if(message.message === "Game is full"){
+                    alert("Game is full");
+                }else{
+                    joined.style.visibility = 'hidden';
+                    matching.style.visibility = 'visible';
+                }
+            });
         }
     });
-
-    socket.addEventListener("message",(event) => {
-        const message = JSON.parse(event.data);
-        console.log(message);
-    });
-}
+}});
 
 function generarTablaJugador1(){
     const div = document.getElementById("boards-1");

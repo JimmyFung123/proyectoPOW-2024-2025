@@ -8,7 +8,7 @@
     <meta name="author" content="Jimmy Fung"/>
     <meta name="robots" content="noindex,nofollow"/>
     <title>Battleship matchmaking</title>
-    <link rel="stylesheet" href="/client/css/matchmaking.css">
+    <link rel="stylesheet" href="/client/styles/matchmaking.css">
 </head>
 <body>
     <header>
@@ -74,20 +74,37 @@
                 </li>
             </ul>
         </section>
-        <section class="nickname form">
+        <section class="nickname form" id="name-form">
             <h2>Choose your nickname</h2>
             <form id="nickname-form">
                 <input type="text" id="nickname-input" placeholder="player 1">
                 <button id="btn-1" class="button confirmation" type="submit">Play</button>
             </form>
         </section>
-        <section class="matchmaking indicator">
+        <section class="choose game" id="chooser">
+            <h2>Choose your option</h2>
+            <button id="create-game">Create game</button>
+            <button id="join-game">Join game</button>
+        </section>
+        <section class="create game" id="creator">
+            <h2>Please share your game id</h2>
+            <label id="label-gameId"><strong>gameID:</strong></label><span id="game-id"></span>
+            <button class="btn-cancel" id="btn-3">cancel match</button>
+        </section>
+        <section class="join game" id="joined">
+            <h2>Enter the game id</h2>
+            <form id="join-form">
+                <input type="text" id="game-id-input" placeholder="game id">
+                <button id="btn-4" class="button confirmation" type="submit">Join</button>
+            </form>
+        </section>
+        <section class="matchmaking indicator" id="matching">
             <h2>Finding Enemies</h2>
             <span class="counter">0 s</span>
             <button class="btn-cancel" id="btn-2">cancel match</button>
         </section>
     </main>
     <footer class="footer">Developed by Jimmy Fung</footer>
-    <script src="/client/javascript/battleship-matching.js"></script>
+    <script src="/client/script/battleship-matching.js"></script>
 </body> 
 </html>

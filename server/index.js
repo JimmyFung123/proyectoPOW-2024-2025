@@ -8,73 +8,186 @@ import { join } from 'node:path';
 const app = express();
 
 app.use(logger('dev'));
-/*app.use(express.static('client/images'));
-app.use(express.static('client/css'));
-app.use(express.static('client/javascript'));*/
 
-const wss = new WebSocketServer({ port: 3000 });
+const games = {};
 
 let limite = 0;
 
-let nombre = "";
+function generateGameId() {
+    return Math.random().toString(36).substring(2, 10);
+}
 
-let jugadores = [];
+function handleMessage(socket, message) {
+    console.log(socket);
+    switch (message.type) {
+        case 'create':
+            handleCreateGame(socket);
+            break;
+        case 'join':
+            handleJoinGame(socket, message.gameId);
+            break;
+        case 'start':
+            handleStartGame(socket, message.gameId);
+            break;
+        case 'move':
+            handleMove(socket, message.gameId, message.move);
+            break;
+        case 'leave':
+            handleLeaveGame(socket, message.gameId);
+            break;
+        default:
+            sendMessage(socket, { type: 'error', message: 'Unknown message type' });
+    }
+}
 
-wss.on("connection", function connection(ws) {
-    console.log("a new user is connected");
-    limite++;
+function sendMessage(socket, message) {
+    const messageString = JSON.stringify(message);
+    socket.send(messageString);
+    console.log(`Sent to ${socket}: ${messageString}`);
+}
 
-    if(limite > 4){
-        ws.send("El límite de jugadores alcanzado, por favor espere.");
-        ws.close();
-        console.log("limite excedido");
-        limite--;
+function handleCreateGame(socket) {
+    // Se genera un ID de juego único y se crea un nuevo juego con el jugador como único participante.
+    const gameId = generateGameId();
+    games[gameId] = { id: gameId, players: [socket], started: false, turn: 0 };
+    // Se envía un mensaje de confirmación al jugador.
+    sendMessage(socket, { type: 'gameCreated', gameId });
+}
+
+function handleJoinGame(socket, gameId) {
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (game.players.length >= 4) {
+        sendMessage(socket, { type: 'error', message: 'Game is full' });
+        return;
+    }
+    game.players.push(socket);
+    game.players.forEach((player) => {
+        if (player !== socket) {
+            sendMessage(player, { type: 'playerJoined', gameId, playerCount: game.players.length });
+        }
+    });
+    sendMessage(socket, { type: 'playerJoined', gameId, playerCount: game.players.length });
+}
+
+function handleStartGame(socket, gameId) {
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (game.started) {
+        sendMessage(socket, { type: 'error', message: 'Game already started' });
+        return;
+    }
+    if (game.players.length < 2) {
+        sendMessage(socket, { type: 'error', message: 'Not enough players to start' });
+        return;
+    }
+    game.started = true;
+    game.players.forEach((player) => {
+        if (player !== socket) {
+            sendMessage(player, { type: 'gameStarted', gameId });
+        }
+    });
+    sendMessage(socket, { type: 'gameStarted', gameId });
+}
+
+function handleMove(socket, gameId, move) {
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (!game.started) {
+        sendMessage(socket, { type: 'error', message: 'Game not started' });
+        return;
+    }
+    if (game.players[game.turn] !== socket) {
+        sendMessage(socket, { type: 'error', message: 'Not your turn' });
+        return;
+    }
+    game.players.forEach((player) => {
+        if (player !== socket) {
+            sendMessage(player, { type: 'move', gameId, move });
+        }
+    });
+    sendMessage(socket, { type: 'move', gameId, move });
+    game.turn = (game.turn + 1) % game.players.length;
+}
+
+function handleLeaveGame(socket, gameId) {
+    if (!gameId) {
+        sendMessage(socket, { type: 'error', message: 'No game ID specified' });
         return;
     }
 
-    ws.on("message", function message(data) {
-        console.log("received: %s", data);
-        let nombre = data.toString("utf-8");
-        //ws.send(JSON.stringify(nombre));
-        wss.clients.forEach(client => {
-            if(client.readyState === webSocket.OPEN){
-                client.send(JSON.stringify(nombre));
-            }
-        });
-    });
+    const game = games[gameId];
 
-    ws.on("close", function close() {
-        limite--;
-        console.log("a user is disconnected");
-        console.log(limite);
-    });
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: `No game found with ID "${gameId}"` });
+        return;
+    }
 
-    console.log(limite);
+    game.players = game.players.filter((player) => player !== socket);
+
+    if (game.players.length === 0) {
+        delete games[gameId];
+    } else {
+        game.players.forEach((player) =>
+            sendMessage(player, { type: 'playerLeft', gameId, playerCount: game.players.length }),
+        );
+    }
+
+    sendMessage(socket, { type: 'leftGame', gameId });
+}
+
+function handleDisconnect(socket) {
+    for (const gameId in games) {
+        const game = games[gameId];
+        if (game.players.includes(socket)) {
+            handleLeaveGame(socket, gameId);
+            break;
+        }
+    }
+}
+
+const wss = new WebSocketServer({ noServer: true });
+
+const server = createServer((req,res)=>{
+    res.writeHead(501);
+    res.end();
+})
+
+server.on('upgrade', (req, socket, head) => {
+    if (req.headers['upgrade'] !== 'websocket') {
+        socket.destroy();
+        return;
+    }
+
+    wss.handleUpgrade(req, socket, head, (ws) => {
+        wss.emit('connection', ws, req);
+    });
 });
 
-const server = createServer(app);
-//const io = new Server(server);
-
-/*io.on('connection',(socket)=>{
-    console.log('A user connected');
-    socket.on('disconnect', () => {
-        console.log('A user disconnected');
+wss.on("connection", function connection(ws) {
+    console.log("a new user is connected");
+    ws.on("message", function message(data) {
+        const message = JSON.parse(data);
+        handleMessage(ws, message);
+    });
+    
+    ws.on("close", function close() {
+        handleDisconnect(ws);
+        console.log("a user is disconnected");
     });
 
-    socket.on('chat message',(msg)=> {
-        console.log('message: '+msg);
-    });
-})*/
+});
 
-app.get('/', (req, res) =>{
-    res.sendFile(process.cwd() + '/client/html/batteships-menu.html');
-})
-
-app.get('/matching', (req, res) =>{
-    res.sendFile(process.cwd() + '/client/html/batteships matchmaking.html');
-})
-
-/*server.listen(3000, () => {
-    console.log(`Server is running on port `);
-})*/
+server.listen(3000,'127.0.0.1',()=>{
+    console.log("Server is running on port 3000");
+});
 

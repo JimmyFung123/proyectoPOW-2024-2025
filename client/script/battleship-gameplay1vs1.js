@@ -6,8 +6,6 @@ function cambiarNickname(nombre){
 
 let socket = new WebSocket("ws://localhost:3000");
 
-
-
 function generarTablaJugador1(){
     const div = document.getElementById("boards-1");
     let numCol = 0;

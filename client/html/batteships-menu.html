@@ -8,20 +8,20 @@
     <meta name="author" content="Jimmy Fung"/>
     <meta name="robots" content="noindex,nofollow"/>
     <title>Battleship main menu</title>
-    <link rel="stylesheet" href="/client/css/menu2.0.css">
+    <link rel="stylesheet" href="/client/styles/menu2.0.css">
 </head>
 <body>
     <header>
         <img src="/client/images/logo.png" alt="logo de battleship" class="logo del juego" id="logo">
         <nav>
             <h2 id="single" class="player option">Single Player</h2>
-            <a href="batteships matchmaking.html"><button class="btn">PLAY</button></a>
+            <button class="btn" id="btn-1">PLAY</button>
             <h2 class="player option">2 players</h2>
-            <a href="battleships 1vs1.html"><button class="btn">PLAY</button></a>
+            <button class="btn" id="btn-2">PLAY</button>
             <h2 class="player option">3 players</h2>
-            <a href="battleships 1vs2.html"><button class="btn">PLAY</button></a>
+            <button class="btn" id="btn-3">PLAY</button>
             <h2 class="player option">4 players</h2>
-            <a href="battleships 1vs3.html"><button class="btn">PLAY</button></a>
+            <button class="btn" id="btn-4">PLAY</button>
         </nav>
     </header>
     <main>
@@ -30,17 +30,6 @@
         </section>
     </main>
     <footer class="footer">Developed by Jimmy Fung</footer>
-    <script>
-        const socket = new WebSocket("ws://localhost:3000");
-
-        socket.addEventListener('open', function(event) {
-            console.log('Connected to server.');
-            sessionStorage.setItem('wsConnected', true);
-        });
-
-        socket.addEventListener('message', function(message) {
-            console.log('Received message:', message.data);
-        });
-    </script>
+    <script src="/client/script/battleship-menu.js"></script>
 </body>
 </html>
