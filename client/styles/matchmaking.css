@@ -450,9 +450,8 @@ ul{
     width: 100px;
     height: 23px;
     top: 30px;
-    right: 65px;
     cursor: pointer;
-    border: 2px solid #41DC58;
+    border: 2px solid #FF1632;
 }
 
 #btn-4{
@@ -463,6 +462,21 @@ ul{
     left: 10px;
     cursor: pointer;
     border: 2px solid #41DC58;
+}
+
+#btn-start{
+    position: relative;
+    width: 100px;
+    height: 23px;
+    top: 7px;
+    right: 60px;
+    cursor: pointer;
+    border: 2px solid #41DC58;
+}
+
+#btn-start:hover{
+    background-color: #41DC58;
+    box-shadow: 0 0 23px #41DC58, 0 0 80px, 0 0 50px #41DC58; 
 }
 
 .matchmaking.indicator{

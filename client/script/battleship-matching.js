@@ -66,7 +66,6 @@ btnJoin.addEventListener("click",function(event){{
         event.preventDefault();
         let inputId = document.getElementById("game-id-input");
         console.log(inputId.value);
-        let id = inputId.value;
         if(inputId.value){
             socket.send(JSON.stringify({ type: 'join', gameId: inputId.value }));
             socket.addEventListener("message",function(event){
@@ -79,6 +78,12 @@ btnJoin.addEventListener("click",function(event){{
                 }else{
                     joined.style.visibility = 'hidden';
                     matching.style.visibility = 'visible';
+                    const btnCancelJoin = document.getElementById("btn-2");
+                    btnCancelJoin.addEventListener("click",function(event){
+                        event.preventDefault();
+                        socket.send(JSON.stringify({ type: 'leave', gameId: inputId.value}));
+                        window.location.reload();
+                    })
                 }
             });
         }
