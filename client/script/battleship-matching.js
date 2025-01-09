@@ -20,11 +20,14 @@ const nicknameForm = document.getElementById("name-form");
 const chooser = document.getElementById("chooser");
 const creator = document.getElementById("creator");
 
+let username = "No tiene nombre";
+
 boton.addEventListener("click",function(event){
     event.preventDefault();
     if(input.value){
         nicknameForm.style.visibility = 'hidden';
         chooser.style.visibility = 'visible';
+        username = input.value.trim();
     }
 })
 
@@ -34,13 +37,13 @@ const btnCancel = document.getElementById("btn-3");
 
 
 const gameIdSpan = document.getElementById("game-id");
+let gameId = "";
 
 btnCreate.addEventListener("click",function(event){
     event.preventDefault();
-    socket.send(JSON.stringify({ type: 'create' }));
+    socket.send(JSON.stringify({ type: 'create', playerName: username }));
     socket.addEventListener("message",function(event){
         let message = {};
-        let gameId = "";
         message = JSON.parse(event.data);
         gameId = message.gameId;
         chooser.style.visibility = 'hidden';
@@ -67,7 +70,7 @@ btnJoin.addEventListener("click",function(event){{
         let inputId = document.getElementById("game-id-input").value.trim();
         console.log(inputId);
         if(inputId){
-            socket.send(JSON.stringify({ type: 'join', gameId: inputId }));
+            socket.send(JSON.stringify({ type: 'join', gameId: inputId, playerName: username }));
             socket.addEventListener("message",function(event){
                 let message = {};
                 message = JSON.parse(event.data);
@@ -89,6 +92,21 @@ btnJoin.addEventListener("click",function(event){{
         }
     });
 }});
+
+const btnReturnChooser = document.getElementById("btn-5");
+
+btnReturnChooser.addEventListener("click",function(event){
+    event.preventDefault();
+    joined.style.visibility = 'hidden';
+    chooser.style.visibility = 'visible';
+});
+
+const btnStart = document.getElementById("btn-start");
+btnStart.addEventListener("click",function(event){
+    event.preventDefault();
+    socket.send(JSON.stringify({ type:'start', gameId }));
+    gameIdSpan.innerText = gameId;
+});
 
 function generarTablaJugador1(){
     const div = document.getElementById("boards-1");

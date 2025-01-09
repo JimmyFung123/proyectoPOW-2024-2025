@@ -16,10 +16,10 @@ function generateGameId() {
 function handleMessage(socket, message) {
     switch (message.type) {
         case 'create':
-            handleCreateGame(socket);
+            handleCreateGame(socket, message.playerName);
             break;
         case 'join':
-            handleJoinGame(socket, message.gameId);
+            handleJoinGame(socket, message.gameId, message.playerName);
             break;
         case 'start':
             handleStartGame(socket, message.gameId);
@@ -41,13 +41,13 @@ function sendMessage(socket, message) {
     console.log(`Sent to ${socket}: ${messageString}`);
 }
 
-function handleCreateGame(socket) {
+function handleCreateGame(socket,playerNickname) {
     const gameId = generateGameId();
-    games[gameId] = { id: gameId, players: [socket], started: false, turn: 0 };
-    sendMessage(socket, { type: 'gameCreated', gameId });
+    games[gameId] = { id: gameId, players: [{socket,nickname:playerNickname}], started: false, turn: 0 };
+    sendMessage(socket, { type: 'gameCreated', gameId, playerNickname });
 }
 
-function handleJoinGame(socket, gameId) {
+function handleJoinGame(socket, gameId, playerName) {
     const game = games[gameId];
     if (!game) {
         sendMessage(socket, { type: 'error', message: 'Game not found' });
@@ -57,13 +57,13 @@ function handleJoinGame(socket, gameId) {
         sendMessage(socket, { type: 'error', message: 'Game is full' });
         return;
     }
-    game.players.push(socket);
+    game.players.push({socket , nickname: playerName});
     game.players.forEach((player) => {
-        if (player !== socket) {
-            sendMessage(player, { type: 'playerJoined', gameId, playerCount: game.players.length });
+        if (player.socket !== socket) {
+            sendMessage(player.socket, { type: 'playerJoined', gameId, playerCount: game.players.length, playerName });
         }
     });
-    sendMessage(socket, { type: 'playerJoined', gameId, playerCount: game.players.length });
+    sendMessage(socket, { type: 'playerJoined', gameId, playerCount: game.players.length, playerName });
 }
 
 function handleStartGame(socket, gameId) {
@@ -82,8 +82,8 @@ function handleStartGame(socket, gameId) {
     }
     game.started = true;
     game.players.forEach((player) => {
-        if (player !== socket) {
-            sendMessage(player, { type: 'gameStarted', gameId });
+        if (player.socket !== socket) {
+            sendMessage(player.socket, { type: 'gameStarted', gameId });
         }
     });
     sendMessage(socket, { type: 'gameStarted', gameId });
@@ -125,23 +125,32 @@ function handleLeaveGame(socket, gameId) {
         return;
     }
 
-    game.players = game.players.filter((player) => player !== socket);
+    const playerIndex = game.players.findIndex(player => player.socket === socket);
+    if (playerIndex === -1) {
+        sendMessage(socket, { type: 'error', message: 'You are not in this game anymore' });
+        return;
+    }
+
+    const playerNickname = game.players[playerIndex].nickname;
+
+    game.players.splice(playerIndex, 1);
 
     if (game.players.length === 0) {
         delete games[gameId];
     } else {
         game.players.forEach((player) =>
-            sendMessage(player, { type: 'playerLeft', gameId, playerCount: game.players.length }),
+            sendMessage(player.socket, { type: 'playerLeft', gameId, playerCount: game.players.length, playerNickname }),
         );
     }
 
-    sendMessage(socket, { type: 'leftGame', gameId });
+    sendMessage(socket, { type: 'leftGame', gameId, playerNickname });
 }
 
 function handleDisconnect(socket) {
     for (const gameId in games) {
         const game = games[gameId];
-        if (game.players.includes(socket)) {
+        const playerIndex = game.players.findIndex(player => player.socket === socket);
+        if (playerIndex !== -1) {
             handleLeaveGame(socket, gameId);
             break;
         }

@@ -464,6 +464,21 @@ ul{
     border: 2px solid #41DC58;
 }
 
+#btn-5{
+    position: relative;
+    width: 100px;
+    height: 23px;
+    left: 140px;
+    bottom: 20px;
+    cursor: pointer;
+    border: 2px solid #FF1632;
+}
+
+#btn-5:hover{
+    background-color: #FF1632;
+    box-shadow: 0 0 23px #FF1632, 0 0 80px, 0 0 50px #FF1632; 
+}
+
 #btn-start{
     position: relative;
     width: 100px;
