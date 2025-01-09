@@ -49,7 +49,7 @@ btnCreate.addEventListener("click",function(event){
         chooser.style.visibility = 'hidden';
         matching.style.visibility = 'hidden';
         creator.style.visibility = 'visible';
-        gameIdSpan.innerHTML = gameId;
+        gameIdSpan.innerText = gameId;
         btnCancel.addEventListener("click",function(event){
             event.preventDefault();
             socket.send(JSON.stringify({ type: 'leave', gameId}));
@@ -109,8 +109,27 @@ btnReturnChooser.addEventListener("click",function(event){
 const btnStart = document.getElementById("btn-start");
 btnStart.addEventListener("click",function(event){
     event.preventDefault();
+    if(!gameId){
+        alert("No hay un juego creado. Por favor, crea un juego primero.");
+        return;
+    }
     socket.send(JSON.stringify({ type:'start', gameId }));
-    gameIdSpan.innerText = gameId;
+    socket.addEventListener("message",function(event){
+        let message = {};
+        message = JSON.parse(event.data);
+        if(message.message === "Game not found"){
+            alert("Game not found");
+            gameIdSpan.innerText = gameId;
+        }else if(message.message === "Game already started"){
+            alert("Game already started");
+            gameIdSpan.innerText = gameId;
+        }else if(message.message === "Not enough players to start"){
+            alert("Not enough players to start");
+            gameIdSpan.innerText = gameId;
+        }else{
+            alert("Game Started");
+        }
+    });
 });
 
 function generarTablaJugador1(){

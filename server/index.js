@@ -69,24 +69,33 @@ function handleJoinGame(socket, gameId, playerName) {
 function handleStartGame(socket, gameId) {
     const game = games[gameId];
     if (!game) {
-        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        sendMessage(socket, { type: 'error', message: 'Game not found', gameId });
         return;
     }
     if (game.started) {
-        sendMessage(socket, { type: 'error', message: 'Game already started' });
+        sendMessage(socket, { type: 'error', message: 'Game already started', gameId });
         return;
     }
     if (game.players.length < 2) {
-        sendMessage(socket, { type: 'error', message: 'Not enough players to start' });
+        sendMessage(socket, { type: 'error', message: 'Not enough players to start', gameId });
         return;
     }
+
+    const playerIndex = game.players.findIndex(player => player.socket === socket);
+    if (playerIndex === -1) {
+        sendMessage(socket, { type: 'error', message: 'You are not in this game anymore', gameId });
+        return;
+    }
+
+    const playerNickname = game.players[playerIndex].nickname;
+
     game.started = true;
     game.players.forEach((player) => {
         if (player.socket !== socket) {
-            sendMessage(player.socket, { type: 'gameStarted', gameId });
+            sendMessage(player.socket, { type: 'gameStarted', gameId, playerNickname });
         }
     });
-    sendMessage(socket, { type: 'gameStarted', gameId });
+    sendMessage(socket, { type: 'gameStarted', gameId, playerNickname });
 }
 
 function handleMove(socket, gameId, move) {
