@@ -64,10 +64,10 @@ btnJoin.addEventListener("click",function(event){{
     const btnJoinConfirm = document.getElementById("btn-4");
     btnJoinConfirm.addEventListener("click",function(event){
         event.preventDefault();
-        let inputId = document.getElementById("game-id-input");
-        console.log(inputId.value);
-        if(inputId.value){
-            socket.send(JSON.stringify({ type: 'join', gameId: inputId.value }));
+        let inputId = document.getElementById("game-id-input").value.trim();
+        console.log(inputId);
+        if(inputId){
+            socket.send(JSON.stringify({ type: 'join', gameId: inputId }));
             socket.addEventListener("message",function(event){
                 let message = {};
                 message = JSON.parse(event.data);
@@ -81,7 +81,7 @@ btnJoin.addEventListener("click",function(event){{
                     const btnCancelJoin = document.getElementById("btn-2");
                     btnCancelJoin.addEventListener("click",function(event){
                         event.preventDefault();
-                        socket.send(JSON.stringify({ type: 'leave', gameId: inputId.value}));
+                        socket.send(JSON.stringify({ type: 'leave', gameId: inputId}));
                         window.location.reload();
                     })
                 }
