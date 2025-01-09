@@ -7,6 +7,8 @@ const app = express();
 
 app.use(logger('dev'));
 
+const games = {};
+
 function generateGameId() {
     return Math.random().toString(36).substring(2, 10);
 }
