@@ -119,12 +119,15 @@ btnStart.addEventListener("click",function(event){
         message = JSON.parse(event.data);
         if(message.message === "Game not found"){
             alert("Game not found");
+            console.log("Game not found");
             gameIdSpan.innerText = gameId;
         }else if(message.message === "Game already started"){
-            alert("Game already started");
+            //alert("Game already started");
+            console.log("Game already started");
             gameIdSpan.innerText = gameId;
         }else if(message.message === "Not enough players to start"){
             alert("Not enough players to start");
+            console.log("Not enough players to start");
             gameIdSpan.innerText = gameId;
         }else{
             alert("Game Started");
