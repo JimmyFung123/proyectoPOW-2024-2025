@@ -10,10 +10,10 @@
 
 1. **Abrir Terminal en VSCode**:
    - Abre Visual Studio Code.
-   - Abre una nueva terminal en VSCode.
+   - Abre una nueva terminal en VSCode y en el directorio donde descargó el proyecto.
 
 2. **Iniciar el Servidor**:
-   - Ejecuta el siguiente comando:
+   - Ejecuta el siguiente comando en la terminal:
      npm run dev
 
 3. **Abrir el Archivo `batteships matchmaking.html`**:
