@@ -5,7 +5,7 @@
     "socket.io": "^4.8.1",
     "ws": "^8.18.0"
   },
-  "name": "html-battleships-jimmy-fung",
+  "name": "html-battleships-jimmy-fung-y-eros-dos-ramos",
   "version": "1.0.0",
   "main": "index.js",
   "type": "module",
