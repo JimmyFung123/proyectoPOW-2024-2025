@@ -44,10 +44,8 @@ function sendMessage(socket, message) {
 }
 
 function handleCreateGame(socket) {
-    // Se genera un ID de juego único y se crea un nuevo juego con el jugador como único participante.
     const gameId = generateGameId();
     games[gameId] = { id: gameId, players: [socket], started: false, turn: 0 };
-    // Se envía un mensaje de confirmación al jugador.
     sendMessage(socket, { type: 'gameCreated', gameId });
 }
 
