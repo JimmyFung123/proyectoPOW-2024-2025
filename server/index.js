@@ -16,7 +16,6 @@ function generateGameId() {
 }
 
 function handleMessage(socket, message) {
-    console.log(socket.url);
     switch (message.type) {
         case 'create':
             handleCreateGame(socket);
