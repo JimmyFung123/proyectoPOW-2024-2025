@@ -28,7 +28,7 @@
    - Puedes comprobar la conexión abriendo las herramientas de desarrollo del navegador (clic derecho en la página y seleccionar `Inspeccionar`), y verificando los mensajes en la consola que se envían a través del WebSocket.
 
 ## Limitación de Jugadores
-- No se pueden conectar más de 4 jugadores en esta versión debido a la limitación de no estar habilitado el modo torneo.
+- No se pueden conectar más de 4 jugadores porque el juego esta diseñado para un minimo 2 dos jugadores en la partida y un máximo de hasta 4.
 
 ## Información Adicional 
 - El formulario para el `nickname` (no se guarda y se puede ingresar cualquier nombre para llegar a las opciones de crear o unirse a una partida) y el botón `Start` no se encuentra disponible en esta versión del proyecto.
