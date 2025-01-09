@@ -47,6 +47,7 @@ btnCreate.addEventListener("click",function(event){
         message = JSON.parse(event.data);
         gameId = message.gameId;
         chooser.style.visibility = 'hidden';
+        matching.style.visibility = 'hidden';
         creator.style.visibility = 'visible';
         gameIdSpan.innerHTML = gameId;
         btnCancel.addEventListener("click",function(event){
@@ -63,8 +64,11 @@ const matching = document.getElementById("matching");
 btnJoin.addEventListener("click",function(event){{
     event.preventDefault();
     chooser.style.visibility = 'hidden';
+    creator.style.visibility = 'hidden';
     joined.style.visibility = 'visible';
-    const btnJoinConfirm = document.getElementById("btn-4");
+}});
+
+const btnJoinConfirm = document.getElementById("btn-4");
     btnJoinConfirm.addEventListener("click",function(event){
         event.preventDefault();
         let inputId = document.getElementById("game-id-input").value.trim();
@@ -91,13 +95,14 @@ btnJoin.addEventListener("click",function(event){{
             });
         }
     });
-}});
 
 const btnReturnChooser = document.getElementById("btn-5");
 
 btnReturnChooser.addEventListener("click",function(event){
     event.preventDefault();
     joined.style.visibility = 'hidden';
+    creator.style.visibility = 'hidden';
+    matching.style.visibility = 'hidden';
     chooser.style.visibility = 'visible';
 });
 
