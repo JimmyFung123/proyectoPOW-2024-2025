@@ -29,3 +29,6 @@
 
 ## Limitación de Jugadores
 - No se pueden conectar más de 4 jugadores en esta versión debido a la limitación de no estar habilitado el modo torneo.
+
+## Información Adicional 
+- El formulario para el `nickname` (no se guarda y se puede ingresar cualquier nombre para llegar a las opciones de crear o unirse a una partida) y el botón `Start` no se encuentra disponible en esta versión del proyecto.
