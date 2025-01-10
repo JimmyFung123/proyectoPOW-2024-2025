@@ -198,6 +198,11 @@ wss.on("connection", function connection(ws,req) {
         console.log("a user is disconnected");
     });
 
+    ws.on("error", function error(err){
+        console.error(`WebSocket error: ${err.message}`);
+        ws.close();
+    } )
+
 });
 
 server.listen(3000,'127.0.0.1',()=>{

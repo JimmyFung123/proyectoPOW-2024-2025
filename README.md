@@ -23,8 +23,9 @@
 
 4. **Conectar Jugadores**:
    - Abre dos pestañas del navegador con el archivo `batteships matchmaking.html` cargado.
-   - En una de las pestañas, un jugador debe crear la partida. Esto generará un código alfanumérico.
-   - El otro jugador en la otra pestaña debe unirse a la partida ingresando el código alfanumérico proporcionado.
+   - Llena el formulario del nickname del juego para avanzar en las opciones de juego.
+   - En una de las pestañas, un jugador debe crear la partida pulsando el boton create. Esto generará un código alfanumérico.
+   - El otro jugador en la otra pestaña debe unirse a la partida pulsando el boton  ingresando el código alfanumérico proporcionado.
    - Puedes comprobar la conexión abriendo las herramientas de desarrollo del navegador (clic derecho en la página y seleccionar `Inspeccionar`), y verificando los mensajes en la consola que se envían a través del WebSocket.
 
 ## Limitación de Jugadores
