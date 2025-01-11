@@ -113,7 +113,7 @@ function handleMove(socket, gameId, move) {
         return;
     }
     game.players.forEach((player) => {
-        if (player !== socket) {
+        if (player.socket !== socket) {
             sendMessage(player, { type: 'move', gameId, move });
         }
     });
