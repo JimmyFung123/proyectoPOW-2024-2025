@@ -9,6 +9,12 @@ socket.addEventListener("message",function(event){
     const message = JSON.parse(event.data);
     console.log("Received message:",message);
 })
+
+socket.addEventListener("error",function(){
+    console.error("WebSocket error");
+    socket.close();
+});
+
 socket.addEventListener("close",function(event){
     console.log("Disconnected from server");
 });
