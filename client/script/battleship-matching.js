@@ -130,7 +130,7 @@ btnStart.addEventListener("click",function(event){
             console.log("Not enough players to start");
             gameIdSpan.innerText = gameId;
         }else{
-            alert("Game Started");
+            //alert("Game Started");
             cambioDeEscenario();
         }
     });
