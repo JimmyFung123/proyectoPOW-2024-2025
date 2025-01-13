@@ -8,16 +8,19 @@
     <meta name="author" content="Jimmy Fung"/>
     <meta name="robots" content="noindex,nofollow"/>
     <title>Battleship matchmaking</title>
-    <link rel="stylesheet" href="/client/styles/matchmaking.css">
+    <link rel="stylesheet" href="/client/styles/matchmaking.css" id="estilos">
 </head>
 <body>
     <header>
         <img src="/client/images/logo.png" alt="logo de battleship" class="logo del juego" id="logo">
     </header>
-    <main>
-        <section class="player-1 game board" id="boards-1">
+    <main id="main">
+        <section class="the-player-1">
+            <span class="info" id="info-1">Player 1</span>
+            <section class="player-1 game board" id="boards-1">
+            </section>
         </section>
-        <section class="ship strategy election section">
+        <section class="ship strategy election section" id="ship-strategy">
             <h2>Put your ships in your battlezone</h2>
             <div class="ships add zone">
                 <div class="ships destroyer">
@@ -47,7 +50,7 @@
                 </div>
             </div>
         </section>
-        <section class="player-1 power ups info section">
+        <section class="player-1 power ups info section" id="power-ups-info">
             <h2>Special Attacks</h2>
             <p class="info paragraph" id="info-1">This is your special armament, it will be your best way to strike the enemy but you need <br> points and some requirements to unlock it</p>
             <ul class="power ups option">

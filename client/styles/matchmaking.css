@@ -19,6 +19,14 @@ body{
     background-size: cover;
 }
 
+#info-1{
+    position: relative;
+    left: 10px;
+    font-weight: 700;
+    color: white;
+    visibility: hidden;
+}
+
 h2{
     text-align: center;
     background-color: gray;
@@ -43,6 +51,13 @@ main{
     display: grid;
     grid-template-columns: 350px 1fr;
     grid-template-rows: 400px 400px;
+}
+
+.the-player-1 { 
+    grid-column: 1/2;
+    margin-top: 20px;
+    position: relative;
+    left: 10px;
 }
 
 .player-1.board{
