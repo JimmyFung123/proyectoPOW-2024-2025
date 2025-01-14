@@ -7,6 +7,9 @@ socket.addEventListener("open",function(event){
 })
 socket.addEventListener("message",function(event){
     const message = JSON.parse(event.data);
+    if(message.type === "gameStarted"){
+        cambioDeEscenario();
+    }
     console.log("Received message:",message);
 })
 
