@@ -253,21 +253,23 @@ function cambioDeEscenario(){
 
 document.addEventListener("DOMContentLoaded", function() {
     const gridCells = document.getElementsByClassName("position grid");
-    const ship = document.getElementById("ship-0");
-    let originalPosition = { left: ship.style.left, top: ship.style.top };
+    const ships = document.querySelectorAll(".ship"); // Selecciona todos los barcos
+    let originalPosition = {};
 
-    ship.addEventListener("dragstart", function(event) {
-        originalPosition = { left: ship.style.left, top: ship.style.top };
-        event.dataTransfer.setData("text/plain", event.target.id);
-        setTimeout(() => {
-            ship.style.display = "none"; // Esconde el barco mientras se arrastra
-        }, 0);
-    });
+    ships.forEach(ship => {
+        ship.addEventListener("dragstart", function(event) {
+            originalPosition = { left: ship.style.left, top: ship.style.top };
+            event.dataTransfer.setData("text/plain", event.target.id);
+            setTimeout(() => {
+                ship.style.display = "none"; // Esconde el barco mientras se arrastra
+            }, 0);
+        });
 
-    ship.addEventListener("dragend", function(event) {
-        ship.style.display = "block"; // Muestra el barco después de arrastrar
-        ship.style.left = originalPosition.left;
-        ship.style.top = originalPosition.top;
+        ship.addEventListener("dragend", function(event) {
+            ship.style.display = "block"; // Muestra el barco después de arrastrar
+            ship.style.left = originalPosition.left;
+            ship.style.top = originalPosition.top;
+        });
     });
 
     Array.from(gridCells).forEach(cell => {
@@ -280,37 +282,17 @@ document.addEventListener("DOMContentLoaded", function() {
             const data = event.dataTransfer.getData("text");
             const ship = document.getElementById(data);
             const startCell = event.target;
-        
+
             ship.style.display = "block"; // Muestra el barco cuando se suelta
-        
+
             if (startCell && startCell.classList.contains("position")) {
                 const index = Array.from(gridCells).indexOf(startCell);
                 const isHorizontal = ship.id.includes("horizontal");
-        
-                if (isHorizontal && index % 10 <= 6) { // Verifica si el barco cabe en la fila
-                    // Lógica para colocar el barco horizontalmente
-                } else if (!isHorizontal && index <= 59) { // Verifica si el barco cabe en la columna
-                    // Lógica para colocar el barco verticalmente
-                } else {
-                    alert("El barco no cabe en esta posición");
-                }
-            }
-        });
+                const shipLength = isHorizontal ? 5 : 4; // Cambia según el tipo de barco
 
-        cell.addEventListener("drop", function(event) {
-            event.preventDefault();
-            const data = event.dataTransfer.getData("text");
-            const ship = document.getElementById(data);
-            const startCell = event.target;
-
-            ship.style.display = "block"; // Muestra el barco cuando se suelta
-
-            if (startCell && startCell.classList.contains("position")) {
-                const index = Array.from(gridCells).indexOf(startCell);
-
-                if (index % 10 <= 6) { // Verifica si el barco cabe en la fila
+                if (isHorizontal && index % 10 <= 10 - shipLength) { // Verifica si el barco cabe en la fila
                     let canPlaceShip = true;
-                    for (let i = 0; i < 5; i++) {
+                    for (let i = 0; i < shipLength; i++) {
                         if (gridCells[index + i].classList.contains("occupied")) {
                             canPlaceShip = false;
                             break;
@@ -319,7 +301,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                     if (canPlaceShip) {
                         // Previsualizar el barco en la cuadrícula
-                        for (let i = 0; i < 5; i++) {
+                        for (let i = 0; i < shipLength; i++) {
                             const cell = gridCells[index + i];
                             if (cell) {
                                 cell.classList.add("preview");
@@ -329,12 +311,10 @@ document.addEventListener("DOMContentLoaded", function() {
                         setTimeout(() => {
                             const confirmPlacement = confirm("¿Quieres colocar el barco en esta posición?");
                             if (confirmPlacement) {
-                                const id = startCell.id;  
-                                const letra = id.charAt(id.length - 2);   
-                                const numero = id.charAt(id.length - 1); 
-                                console.log(letra+numero);
-                                generarBarcosPosicion("horizontal",letra, numero, "portaaviones");
-                                for (let i = 0; i < 5; i++) {
+                                const letra = startCell.id.charAt(startCell.id.length - 2);
+                                const numero = startCell.id.charAt(startCell.id.length - 1);
+                                generarBarcosPosicion("horizontal", letra, numero, "portaaviones"); // Cambia el tipo de barco según sea necesario
+                                for (let i = 0; i < shipLength; i++) {
                                     const cell = gridCells[index + i];
                                     if (cell) {
                                         cell.classList.remove("preview");
@@ -348,8 +328,57 @@ document.addEventListener("DOMContentLoaded", function() {
                                 ship.style.top = originalPosition.top;
 
                                 // Eliminar la previsualización
-                                for (let i = 0; i < 5; i++) {
+                                for (let i = 0; i < shipLength; i++) {
                                     const cell = gridCells[index + i];
+                                    if (cell) {
+                                        cell.classList.remove("preview");
+                                    }
+                                }
+                            }
+                        }, 0);
+                    } else {
+                        alert("No se puede colocar el barco en esta posición");
+                    }
+                } else if (!isHorizontal && index <= 59) { // Verifica si el barco cabe en la columna
+                    let canPlaceShip = true;
+                    for (let i = 0; i < shipLength; i++) {
+                        if (gridCells[index + i * 10].classList.contains("occupied")) {
+                            canPlaceShip = false;
+                            break;
+                        }
+                    }
+
+                    if (canPlaceShip) {
+                        // Previsualizar el barco en la cuadrícula
+                        for (let i = 0; i < shipLength; i++) {
+                            const cell = gridCells[index + i * 10];
+                            if (cell) {
+                                cell.classList.add("preview");
+                            }
+                        }
+
+                        setTimeout(() => {
+                            const confirmPlacement = confirm("¿Quieres colocar el barco en esta posición?");
+                            if (confirmPlacement) {
+                                const letra = startCell.id.charAt(startCell.id.length - 2);
+                                const numero = startCell.id.charAt(startCell.id.length - 1);
+                                generarBarcosPosicion("vertical", letra, numero, "portaaviones"); // Cambia el tipo de barco según sea necesario
+                                for (let i = 0; i < shipLength; i++) {
+                                    const cell = gridCells[index + i * 10];
+                                    if (cell) {
+                                        cell.classList.remove("preview");
+                                        cell.classList.add("occupied");
+                                    }
+                                }
+                                ship.style.display = "none"; // Oculta el barco una vez colocado
+                            } else {
+                                // Restaurar la posición original del barco
+                                ship.style.left = originalPosition.left;
+                                ship.style.top = originalPosition.top;
+
+                                // Eliminar la previsualización
+                                for (let i = 0; i < shipLength; i++) {
+                                    const cell = gridCells[index + i * 10];
                                     if (cell) {
                                         cell.classList.remove("preview");
                                     }
@@ -651,7 +680,7 @@ function generarBarcosPosicion(posicion,letras,numeros,tipoDeBarco){
             for(let i=0;i<5;i++){
                 let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","aircraft","title-"+numTitle,"vertical");
-                num++;
+                numeros++;
                 numTitle++;
             } 
         }
