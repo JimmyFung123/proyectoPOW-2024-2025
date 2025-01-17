@@ -311,8 +311,14 @@ document.addEventListener("DOMContentLoaded", function() {
                         setTimeout(() => {
                             const confirmPlacement = confirm("¿Quieres colocar el barco en esta posición?");
                             if (confirmPlacement) {
-                                const letra = startCell.id.charAt(startCell.id.length - 2);
-                                const numero = startCell.id.charAt(startCell.id.length - 1);
+                                let letra = startCell.id.charAt(startCell.id.length - 2);
+                                let numero = startCell.id.charAt(startCell.id.length - 1);
+                                if(letra === "1"){
+                                    letra = startCell.id.charAt(startCell.id.length - 3);
+                                    numero = "10";
+                                }
+                                console.log(letra);
+                                console.log(letra+numero);
                                 generarBarcosPosicion("horizontal", letra, numero, "portaaviones"); // Cambia el tipo de barco según sea necesario
                                 for (let i = 0; i < shipLength; i++) {
                                     const cell = gridCells[index + i];
