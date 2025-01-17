@@ -550,3 +550,7 @@ footer{
     bottom: 0;
     background-color: white;
 }
+
+.preview {
+    opacity: 0.1; /* Establece la opacidad al 50% */
+}

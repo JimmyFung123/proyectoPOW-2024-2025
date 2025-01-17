@@ -255,6 +255,37 @@ document.addEventListener("DOMContentLoaded", function() {
     const gridCells = document.getElementsByClassName("position grid");
     const ships = document.querySelectorAll(".ship"); // Selecciona todos los barcos
     let originalPosition = {};
+    let shipLength;
+    let tipo = "";
+    ships.forEach(ship => {
+        ship.addEventListener("dragstart", function(event) {
+            const clases = event.target.classList; // Obtiene todas las clases del barco
+
+            if (clases.contains("aircraft")) {
+                tipo = "aircraft";
+                ship = document.getElementById("ship-0");
+                shipLength = 5;
+            } else if (clases.contains("battleship")) {
+                tipo = "battleship";
+                ship = document.getElementById("ship-1");
+                shipLength = 4;
+            } else if (clases.contains("cruiser")) {
+                tipo = "cruiser";
+                ship = document.getElementById("ship-2");
+                shipLength = 3;
+            } else if (clases.contains("submarine")) {
+                tipo = "submarine";
+                ship = document.getElementById("ship-3");
+                shipLength = 3;
+            } else if (clases.contains("destroyer")) {
+                tipo = "destroyer";
+                ship = document.getElementById("ship-4");
+                shipLength = 2;
+            }
+            //console.log(tipo); // Muestra el tipo de barco encontrado en la consola
+        });
+    });
+
 
     ships.forEach(ship => {
         ship.addEventListener("dragstart", function(event) {
@@ -288,7 +319,6 @@ document.addEventListener("DOMContentLoaded", function() {
             if (startCell && startCell.classList.contains("position")) {
                 const index = Array.from(gridCells).indexOf(startCell);
                 const isHorizontal = ship.id.includes("horizontal");
-                const shipLength = isHorizontal ? 5 : 4; // Cambia según el tipo de barco
 
                 if (isHorizontal && index % 10 <= 10 - shipLength) { // Verifica si el barco cabe en la fila
                     let canPlaceShip = true;
@@ -319,7 +349,7 @@ document.addEventListener("DOMContentLoaded", function() {
                                 }
                                 console.log(letra);
                                 console.log(letra+numero);
-                                generarBarcosPosicion("horizontal", letra, numero, "portaaviones"); // Cambia el tipo de barco según sea necesario
+                                generarBarcosPosicion("horizontal", letra, numero, tipo); // Cambia el tipo de barco según sea necesario
                                 for (let i = 0; i < shipLength; i++) {
                                     const cell = gridCells[index + i];
                                     if (cell) {
@@ -368,7 +398,7 @@ document.addEventListener("DOMContentLoaded", function() {
                             if (confirmPlacement) {
                                 const letra = startCell.id.charAt(startCell.id.length - 2);
                                 const numero = startCell.id.charAt(startCell.id.length - 1);
-                                generarBarcosPosicion("vertical", letra, numero, "portaaviones"); // Cambia el tipo de barco según sea necesario
+                                generarBarcosPosicion("vertical", letra, numero, tipo); // Cambia el tipo de barco según sea necesario
                                 for (let i = 0; i < shipLength; i++) {
                                     const cell = gridCells[index + i * 10];
                                     if (cell) {
@@ -603,42 +633,42 @@ function generarTablaJugador4(){
 }
 
 function generarBarcosPosicion(posicion,letras,numeros,tipoDeBarco){
+    console.log(tipoDeBarco);
     if(posicion == "horizontal"){
-        num=0;
         numTitle=1;
-        if(tipoDeBarco == "destructor"){
+        if(tipoDeBarco == "destroyer"){
             for(let i=0;i<2;i++){
                 let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","destroyer","title-"+numTitle);
-                num++;
+                letras = siguienteLetra(letras);
                 numTitle++;
             }
         }
-        else if(tipoDeBarco == "submarino"){
+        else if(tipoDeBarco == "submarine"){
             for(let i=0;i<3;i++){
                 let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","submarine","title-"+numTitle);
-                num++;
+                letras = siguienteLetra(letras);
                 numTitle++;
             }
         }
-        else if(tipoDeBarco == "crusero"){
+        else if(tipoDeBarco == "cruiser"){
             for(let i=0;i<3;i++){
                 let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","cruiser","title-"+numTitle);
-                num++;
+                letras = siguienteLetra(letras);
                 numTitle++;
             }
         }
-        else if(tipoDeBarco == "acorazado"){
+        else if(tipoDeBarco == "battleship"){
             for(let i=0;i<4;i++){
                 let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","battle","title-"+numTitle);
-                num++;
+                letras = siguienteLetra(letras);
                 numTitle++;
             } 
         }
-        else if(tipoDeBarco == "portaaviones"){
+        else if(tipoDeBarco == "aircraft"){
             for(let i=0;i<5;i++){
                 let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","aircraft","title-"+numTitle);
@@ -648,41 +678,40 @@ function generarBarcosPosicion(posicion,letras,numeros,tipoDeBarco){
         }
     }
     else if(posicion == "vertical"){
-        num=0;
         numTitle=1;
-        if(tipoDeBarco == "destructor"){
+        if(tipoDeBarco == "destroyer"){
             for(let i=0;i<2;i++){
                 let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","destroyer","title-"+numTitle,"vertical");
-                num++;
+                numeros++;
                 numTitle++;
             }
         }
-        else if(tipoDeBarco == "submarino"){
+        else if(tipoDeBarco == "submarine"){
             for(let i=0;i<3;i++){
                 let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","submarine","title-"+numTitle,"vertical");
-                num++;
+                numeros++;
                 numTitle++;
             }
         }
-        else if(tipoDeBarco == "crusero"){
+        else if(tipoDeBarco == "cruiser"){
             for(let i=0;i<3;i++){
                 let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","cruiser","title-"+numTitle,"vertical");
-                num++;
+                numeros++;
                 numTitle++;
             }
         }
-        else if(tipoDeBarco == "acorazado"){
+        else if(tipoDeBarco == "battleship"){
             for(let i=0;i<4;i++){
                 let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","battle","title-"+numTitle,"vertical");
-                num++;
+                numeros++;
                 numTitle++;
             } 
         }
-        else if(tipoDeBarco == "portaaviones"){
+        else if(tipoDeBarco == "aircraft"){
             for(let i=0;i<5;i++){
                 let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","aircraft","title-"+numTitle,"vertical");
