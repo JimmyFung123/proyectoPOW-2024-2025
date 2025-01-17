@@ -184,7 +184,7 @@ function cambioDeEscenario(){
 
     let barcosH3 = ["Destroyer ship","Submarine","Cruiser ship","Battle ship","Aircraft carrier"];
 
-    let links = ["/client/images/ship5.png","/client/images/ship4.png","/client/images/ship3.png","/client/images/ship1.png","/client/images/ship0.png" ];
+    let links = ["../images/ship5.png","../images/ship4.png","../images/ship3.png","../images/ship1.png","../images/ship0.png" ];
 
     let num = 0;
     let num2 = 4;
@@ -248,8 +248,124 @@ function cambioDeEscenario(){
 
     const link = document.getElementById("estilos");
     link.removeAttribute("href");
-    link.setAttribute("href","/client/styles/battleship1vs3.css");
+    link.setAttribute("href","../styles/battleship1vs3.css");
 }
+
+document.addEventListener("DOMContentLoaded", function() {
+    const gridCells = document.getElementsByClassName("position grid");
+    const ship = document.getElementById("ship-0");
+    let originalPosition = { left: ship.style.left, top: ship.style.top };
+
+    ship.addEventListener("dragstart", function(event) {
+        originalPosition = { left: ship.style.left, top: ship.style.top };
+        event.dataTransfer.setData("text/plain", event.target.id);
+        setTimeout(() => {
+            ship.style.display = "none"; // Esconde el barco mientras se arrastra
+        }, 0);
+    });
+
+    ship.addEventListener("dragend", function(event) {
+        ship.style.display = "block"; // Muestra el barco después de arrastrar
+        ship.style.left = originalPosition.left;
+        ship.style.top = originalPosition.top;
+    });
+
+    Array.from(gridCells).forEach(cell => {
+        cell.addEventListener("dragover", function(event) {
+            event.preventDefault();
+        });
+
+        cell.addEventListener("drop", function(event) {
+            event.preventDefault();
+            const data = event.dataTransfer.getData("text");
+            const ship = document.getElementById(data);
+            const startCell = event.target;
+        
+            ship.style.display = "block"; // Muestra el barco cuando se suelta
+        
+            if (startCell && startCell.classList.contains("position")) {
+                const index = Array.from(gridCells).indexOf(startCell);
+                const isHorizontal = ship.id.includes("horizontal");
+        
+                if (isHorizontal && index % 10 <= 6) { // Verifica si el barco cabe en la fila
+                    // Lógica para colocar el barco horizontalmente
+                } else if (!isHorizontal && index <= 59) { // Verifica si el barco cabe en la columna
+                    // Lógica para colocar el barco verticalmente
+                } else {
+                    alert("El barco no cabe en esta posición");
+                }
+            }
+        });
+
+        cell.addEventListener("drop", function(event) {
+            event.preventDefault();
+            const data = event.dataTransfer.getData("text");
+            const ship = document.getElementById(data);
+            const startCell = event.target;
+
+            ship.style.display = "block"; // Muestra el barco cuando se suelta
+
+            if (startCell && startCell.classList.contains("position")) {
+                const index = Array.from(gridCells).indexOf(startCell);
+
+                if (index % 10 <= 6) { // Verifica si el barco cabe en la fila
+                    let canPlaceShip = true;
+                    for (let i = 0; i < 5; i++) {
+                        if (gridCells[index + i].classList.contains("occupied")) {
+                            canPlaceShip = false;
+                            break;
+                        }
+                    }
+
+                    if (canPlaceShip) {
+                        // Previsualizar el barco en la cuadrícula
+                        for (let i = 0; i < 5; i++) {
+                            const cell = gridCells[index + i];
+                            if (cell) {
+                                cell.classList.add("preview");
+                            }
+                        }
+
+                        setTimeout(() => {
+                            const confirmPlacement = confirm("¿Quieres colocar el barco en esta posición?");
+                            if (confirmPlacement) {
+                                const id = startCell.id;  
+                                const letra = id.charAt(id.length - 2);   
+                                const numero = id.charAt(id.length - 1); 
+                                console.log(letra+numero);
+                                generarBarcosPosicion("horizontal",letra, numero, "portaaviones");
+                                for (let i = 0; i < 5; i++) {
+                                    const cell = gridCells[index + i];
+                                    if (cell) {
+                                        cell.classList.remove("preview");
+                                        cell.classList.add("occupied");
+                                    }
+                                }
+                                ship.style.display = "none"; // Oculta el barco una vez colocado
+                            } else {
+                                // Restaurar la posición original del barco
+                                ship.style.left = originalPosition.left;
+                                ship.style.top = originalPosition.top;
+
+                                // Eliminar la previsualización
+                                for (let i = 0; i < 5; i++) {
+                                    const cell = gridCells[index + i];
+                                    if (cell) {
+                                        cell.classList.remove("preview");
+                                    }
+                                }
+                            }
+                        }, 0);
+                    } else {
+                        alert("No se puede colocar el barco en esta posición");
+                    }
+                } else {
+                    alert("El barco no cabe en esta posición");
+                }
+            }
+        });
+    });
+});
 
 function generarTablaJugador1(){
     const div = document.getElementById("boards-1");
@@ -265,8 +381,6 @@ function generarTablaJugador1(){
                 const div1 = document.createElement("div");
                 div1.setAttribute("class","game board header ally row-0 col-"+numCol);
                 div1.setAttribute("id",idArrayHeader[num]);
-                div1.setAttribute("ondrop","drop(event)");
-                div1.setAttribute("ondragover","allowDrop(event)");
                 if(j>0){
                     div1.innerHTML = letterArrayHeader[num];
                     num++;
@@ -288,7 +402,7 @@ function generarTablaJugador1(){
                     div.appendChild(div1);
                 }
                 else if(j>0){
-                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("class","position grid row-"+numRow+" col-"+numCol);
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div.appendChild(div1);
                 }
@@ -300,28 +414,6 @@ function generarTablaJugador1(){
             numCol=0;
             num2=0;
         }
-    }
-}
-
-function allowDrop(event) {
-    event.preventDefault(); // Previene el comportamiento por defecto para permitir el drop
-}
-
-function drag(event) {
-    event.dataTransfer.setData("text", event.target.id); // Guarda el ID del barco que se está arrastrando
-}
-
-function drop(event) {
-    event.preventDefault(); // Previene el comportamiento por defecto
-    const data = event.dataTransfer.getData("text"); // Obtiene el ID del barco arrastrado
-    const shipElement = document.getElementById(data); // Obtiene el elemento del barco
-
-    // Verifica si el espacio donde se suelta está vacío
-    if (event.target.classList.contains("position")) {
-        // Clona el barco y lo coloca en la posición
-        const shipClone = shipElement.cloneNode(true);
-        shipClone.removeAttribute("draggable"); // Elimina la capacidad de arrastrar del barco clonado
-        event.target.appendChild(shipClone); // Agrega el barco a la posición
     }
 }
 
@@ -475,14 +567,13 @@ function generarTablaJugador4(){
     }
 }
 
-
 function generarBarcosPosicion(posicion,letras,numeros,tipoDeBarco){
     if(posicion == "horizontal"){
         num=0;
         numTitle=1;
         if(tipoDeBarco == "destructor"){
             for(let i=0;i<2;i++){
-                let casilla = document.getElementById("p1@"+letras[num]+numeros);
+                let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","destroyer","title-"+numTitle);
                 num++;
                 numTitle++;
@@ -490,7 +581,7 @@ function generarBarcosPosicion(posicion,letras,numeros,tipoDeBarco){
         }
         else if(tipoDeBarco == "submarino"){
             for(let i=0;i<3;i++){
-                let casilla = document.getElementById("p1@"+letras[num]+numeros);
+                let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","submarine","title-"+numTitle);
                 num++;
                 numTitle++;
@@ -498,7 +589,7 @@ function generarBarcosPosicion(posicion,letras,numeros,tipoDeBarco){
         }
         else if(tipoDeBarco == "crusero"){
             for(let i=0;i<3;i++){
-                let casilla = document.getElementById("p1@"+letras[num]+numeros);
+                let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","cruiser","title-"+numTitle);
                 num++;
                 numTitle++;
@@ -506,7 +597,7 @@ function generarBarcosPosicion(posicion,letras,numeros,tipoDeBarco){
         }
         else if(tipoDeBarco == "acorazado"){
             for(let i=0;i<4;i++){
-                let casilla = document.getElementById("p1@"+letras[num]+numeros);
+                let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","battle","title-"+numTitle);
                 num++;
                 numTitle++;
@@ -514,9 +605,9 @@ function generarBarcosPosicion(posicion,letras,numeros,tipoDeBarco){
         }
         else if(tipoDeBarco == "portaaviones"){
             for(let i=0;i<5;i++){
-                let casilla = document.getElementById("p1@"+letras[num]+numeros);
+                let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","aircraft","title-"+numTitle);
-                num++;
+                letras = siguienteLetra(letras);
                 numTitle++;
             } 
         }
@@ -526,7 +617,7 @@ function generarBarcosPosicion(posicion,letras,numeros,tipoDeBarco){
         numTitle=1;
         if(tipoDeBarco == "destructor"){
             for(let i=0;i<2;i++){
-                let casilla = document.getElementById("p1@"+letras+numeros[num]);
+                let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","destroyer","title-"+numTitle,"vertical");
                 num++;
                 numTitle++;
@@ -534,7 +625,7 @@ function generarBarcosPosicion(posicion,letras,numeros,tipoDeBarco){
         }
         else if(tipoDeBarco == "submarino"){
             for(let i=0;i<3;i++){
-                let casilla = document.getElementById("p1@"+letras+numeros[num]);
+                let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","submarine","title-"+numTitle,"vertical");
                 num++;
                 numTitle++;
@@ -542,7 +633,7 @@ function generarBarcosPosicion(posicion,letras,numeros,tipoDeBarco){
         }
         else if(tipoDeBarco == "crusero"){
             for(let i=0;i<3;i++){
-                let casilla = document.getElementById("p1@"+letras+numeros[num]);
+                let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","cruiser","title-"+numTitle,"vertical");
                 num++;
                 numTitle++;
@@ -550,7 +641,7 @@ function generarBarcosPosicion(posicion,letras,numeros,tipoDeBarco){
         }
         else if(tipoDeBarco == "acorazado"){
             for(let i=0;i<4;i++){
-                let casilla = document.getElementById("p1@"+letras+numeros[num]);
+                let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","battle","title-"+numTitle,"vertical");
                 num++;
                 numTitle++;
@@ -558,13 +649,20 @@ function generarBarcosPosicion(posicion,letras,numeros,tipoDeBarco){
         }
         else if(tipoDeBarco == "portaaviones"){
             for(let i=0;i<5;i++){
-                let casilla = document.getElementById("p1@"+letras+numeros[num]);
+                let casilla = document.getElementById("p1@"+letras+numeros);
                 casilla.classList.add("type","aircraft","title-"+numTitle,"vertical");
                 num++;
                 numTitle++;
             } 
         }
     }
+}
+
+function siguienteLetra(letra) {
+    const codigoAscii = letra.charCodeAt(0); // Obtiene el código ASCII de la letra
+    let siguienteCodigoAscii;
+    siguienteCodigoAscii = codigoAscii + 1; // Incrementa el código ASCII para obtener la siguiente letra
+    return String.fromCharCode(siguienteCodigoAscii); 
 }
 
 /*function generarTodosLosBarcos(){
