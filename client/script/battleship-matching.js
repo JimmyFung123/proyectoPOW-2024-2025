@@ -148,6 +148,7 @@ function generarTablaJugador4(){
     }
 }
 
+let listaDeJugadores = "";
 
 const socket = new WebSocket("ws://localhost:3000/batalla");
 
@@ -156,27 +157,59 @@ console.log(socket.url);
 socket.addEventListener("open",function(event){
     console.log("Connected to server");
 })
+
+let bool = false;
+let bool2 = false;
+
+let arrayDeNicknames = [];
+let arrayDeIds = [];
+
+function disparo(){
+    const divClick = document.getElementById("p2@a1");
+    if (divClick) {
+        divClick.addEventListener("click", function(event) {
+            const celdaId = event.target.id; 
+        });
+    }
+}
+
 socket.addEventListener("message",function(event){
     const message = JSON.parse(event.data);
-    if(message.type === "gameStarted"){
-        
-    }
-    if(message.playerCount == "2" && message.type === "gameStarted"){
+    if(message.playerCount == "2" && message.type === "gameStarted" && bool == false){
+        bool = true;
         cambioDeEscenario();
         generarTablaJugador2();
+        recibirAlosJugadores();
+        disparo();
     }else if(message.playerCount == "3" && message.type === "gameStarted"){
+        bool = true;
         cambioDeEscenario();
         generarTablaJugador2();
         generarTablaJugador3();
     }else if(message.playerCount == "4" && message.type === "gameStarted"){
+        bool = true;
         cambioDeEscenario();
         generarTablaJugador2();
         generarTablaJugador3();
         generarTablaJugador4();
     }
 
+    if (message.type === "gameCallNames" && bool2 === false) {
+        listaDeJugadores = message.players;
+        bool2 = true;
+        listaDeJugadores.forEach(jugador => {
+            let nombreJugador = jugador.nickname; 
+            let idJugador = jugador.playerID; 
+            arrayDeNicknames.push(nombreJugador);
+            arrayDeIds.push(idJugador);
+        });
+    }
     console.log("Received message:",message);
 })
+
+function asignarZonas(){
+    let 
+}
 
 socket.addEventListener("error",function(){
     console.error("WebSocket error");
@@ -215,6 +248,18 @@ boton.addEventListener("click",function(event){
         }
     }
 })
+
+document.addEventListener("DOMContentLoaded", function() {
+    const div = document.getElementById("p2@a1");
+
+    if (div) {
+        div.addEventListener("click", function(event) {
+            const celdaId = event.target.id; // Obtiene el id de la celda (td) que contiene el div
+            console.log("Has hecho clic en el div dentro de la celda con id: " + celdaId);
+            // Aquí puedes añadir la lógica que necesitas cuando se hace clic
+        });
+    }
+});
 
 function revisarLosBarcos(elementos, barcosArray) {
     let cantidad = 0;
@@ -288,9 +333,12 @@ btnJoin.addEventListener("click",function(event){{
 const btnCancelJoin = document.getElementById("btn-2");
 
 const btnJoinConfirm = document.getElementById("btn-4");
+
+let inputId = "";
+
 btnJoinConfirm.addEventListener("click",function(event){
     event.preventDefault();
-    let inputId = document.getElementById("game-id-input").value.trim();
+    inputId = document.getElementById("game-id-input").value.trim();
     console.log(inputId);
     if(inputId){
         socket.send(JSON.stringify({ type: 'join', gameId: inputId, playerName: username }));
@@ -310,6 +358,14 @@ btnJoinConfirm.addEventListener("click",function(event){
         });
     }
 });
+
+function recibirAlosJugadores(){
+    if(gameId === ""){
+        socket.send(JSON.stringify({ type: 'listAllPlayers',gameId: inputId}));
+    }else if(inputId === ""){ 
+        socket.send(JSON.stringify({ type: 'listAllPlayers',gameId: gameId}));
+    }
+}
 
 btnCancelJoin.addEventListener("click",function(event){
     event.preventDefault();

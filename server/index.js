@@ -35,6 +35,9 @@ function handleMessage(socket, message) {
         case 'leave':
             handleLeaveGame(socket, message.gameId);
             break;
+        case 'listAllPlayers':
+            handlePlayers(socket,message.gameId);
+            break;
         default:
             sendMessage(socket, { type: 'error', message: 'Unknown message type' });
     }
@@ -129,6 +132,38 @@ function handleMove(socket, gameId, move, target) {
     });
     sendMessage(socket, { type: 'move', gameId, move, target });
     game.turn = (game.turn + 1) % game.players.length;
+}
+
+function handlePlayers(socket, gameId){
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (!game.started) {
+        sendMessage(socket, { type: 'error', message: 'Game not started' });
+        return;
+    }
+
+    const playerList = game.players.map(player => ({
+        playerID: player.playerID,
+        nickname: player.nickname
+    }));
+
+    game.players.forEach((player) => {
+        sendMessage(player.socket, {
+            type: 'gameCallNames',
+            gameId,
+            playerCount: game.players.length,
+            players: playerList // Enviar la lista de jugadores
+        });
+    });
+    sendMessage(socket, {
+        type: 'gameCallNames',
+        gameId,
+        playerCount: game.players.length,
+        players: playerList // Enviar la lista de jugadores
+    });
 }
 
 function empezarTemporizador(game) {
