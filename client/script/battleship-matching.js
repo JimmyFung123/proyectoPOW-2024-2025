@@ -257,30 +257,31 @@ document.addEventListener("DOMContentLoaded", function() {
     let originalPosition = {};
     let shipLength;
     let tipo = "";
+    let shipId;
     ships.forEach(ship => {
         ship.addEventListener("dragstart", function(event) {
             const clases = event.target.classList; // Obtiene todas las clases del barco
 
             if (clases.contains("aircraft")) {
                 tipo = "aircraft";
-                ship = document.getElementById("ship-0");
                 shipLength = 5;
+                shipId = "ship-0"
             } else if (clases.contains("battleship")) {
                 tipo = "battleship";
-                ship = document.getElementById("ship-1");
                 shipLength = 4;
+                shipId = "ship-1"
             } else if (clases.contains("cruiser")) {
                 tipo = "cruiser";
-                ship = document.getElementById("ship-2");
                 shipLength = 3;
+                shipId = "ship-2"
             } else if (clases.contains("submarine")) {
                 tipo = "submarine";
-                ship = document.getElementById("ship-3");
                 shipLength = 3;
+                shipId = "ship-3"
             } else if (clases.contains("destroyer")) {
                 tipo = "destroyer";
-                ship = document.getElementById("ship-4");
                 shipLength = 2;
+                shipId = "ship-4"
             }
             //console.log(tipo); // Muestra el tipo de barco encontrado en la consola
         });
@@ -341,14 +342,14 @@ document.addEventListener("DOMContentLoaded", function() {
                         setTimeout(() => {
                             const confirmPlacement = confirm("¿Quieres colocar el barco en esta posición?");
                             if (confirmPlacement) {
+                                const div = document.getElementById(tipo + "-seccion"); 
+                                div.classList.add("hidden");
                                 let letra = startCell.id.charAt(startCell.id.length - 2);
                                 let numero = startCell.id.charAt(startCell.id.length - 1);
                                 if(letra === "1"){
                                     letra = startCell.id.charAt(startCell.id.length - 3);
                                     numero = "10";
                                 }
-                                console.log(letra);
-                                console.log(letra+numero);
                                 generarBarcosPosicion("horizontal", letra, numero, tipo); // Cambia el tipo de barco según sea necesario
                                 for (let i = 0; i < shipLength; i++) {
                                     const cell = gridCells[index + i];
@@ -375,7 +376,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     } else {
                         alert("No se puede colocar el barco en esta posición");
                     }
-                } else if (!isHorizontal && index <= 59) { // Verifica si el barco cabe en la columna
+                } else if (!isHorizontal && Math.floor(index / 10) <= 10 - shipLength){
                     let canPlaceShip = true;
                     for (let i = 0; i < shipLength; i++) {
                         if (gridCells[index + i * 10].classList.contains("occupied")) {
@@ -396,6 +397,8 @@ document.addEventListener("DOMContentLoaded", function() {
                         setTimeout(() => {
                             const confirmPlacement = confirm("¿Quieres colocar el barco en esta posición?");
                             if (confirmPlacement) {
+                                const div = document.getElementById(tipo + "-seccion"); 
+                                div.classList.add("hidden");
                                 const letra = startCell.id.charAt(startCell.id.length - 2);
                                 const numero = startCell.id.charAt(startCell.id.length - 1);
                                 generarBarcosPosicion("vertical", letra, numero, tipo); // Cambia el tipo de barco según sea necesario
@@ -405,7 +408,7 @@ document.addEventListener("DOMContentLoaded", function() {
                                         cell.classList.remove("preview");
                                         cell.classList.add("occupied");
                                     }
-                                }
+                                }   
                                 ship.style.display = "none"; // Oculta el barco una vez colocado
                             } else {
                                 // Restaurar la posición original del barco
@@ -727,6 +730,13 @@ function siguienteLetra(letra) {
     let siguienteCodigoAscii;
     siguienteCodigoAscii = codigoAscii + 1; // Incrementa el código ASCII para obtener la siguiente letra
     return String.fromCharCode(siguienteCodigoAscii); 
+}
+
+function ocultarImagenPorId(id) {
+    const imagen = document.getElementById(id);
+    if (imagen) {
+        imagen.style.display = "none"; // Oculta la imagen
+    }
 }
 
 /*function generarTodosLosBarcos(){
