@@ -313,9 +313,11 @@ socket.addEventListener("message",function(event){
     }
 
     if(message.type === "turnChanged"){
-        currentPlayer = message.currentPlayer; // Actualiza el jugador actual
-        currentPlayerId = message.currentPlayerId; // Actualiza el jugador actual
+        currentPlayer = message.currentPlayer; 
+        currentPlayerId = message.currentPlayerId; 
         console.log(`Es el turno de: ${currentPlayer}`);
+        const messageToBoard = document.getElementById("message");
+        messageToBoard.innerText = "Es el turno de " + currentPlayer + "#" + currentPlayerId;
     }
 
     if(message.type === "move"){
@@ -627,27 +629,7 @@ function cambioDeEscenario(){
     etiquetasSection.appendChild(etiquetasContent);
 
     let num = 0;
-    let num2 = 4;
 
-    for(let i=0;i<5;i++){
-        let etiquetasListar = document.createElement("li");
-        etiquetasListar.setAttribute("class","ships "+barcos[num]);
-        let etiquetasEnListar = document.createElement("h3");
-        etiquetasEnListar.innerText = barcosH3[num];
-        etiquetasListar.appendChild(etiquetasEnListar);
-        etiquetasEnListar = document.createElement("p");
-        etiquetasEnListar.setAttribute("class","damage-indicator");
-        etiquetasEnListar.innerText = "no damage";
-        etiquetasListar.appendChild(etiquetasEnListar);
-        etiquetasEnListar = document.createElement("img");
-        etiquetasEnListar.setAttribute("id","ship-"+num2);
-        etiquetasEnListar.setAttribute("src",links[num]);
-        etiquetasEnListar.setAttribute("alt",barcos[num]);
-        etiquetasListar.appendChild(etiquetasEnListar);
-        etiquetasContent.appendChild(etiquetasListar);
-        num++;
-        num2--;
-    }
     etiquetaMain.appendChild(etiquetasSection);
 
     etiquetasSection = document.createElement("section");
