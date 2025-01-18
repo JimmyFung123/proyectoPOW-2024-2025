@@ -732,21 +732,4 @@ function siguienteLetra(letra) {
     return String.fromCharCode(siguienteCodigoAscii); 
 }
 
-function ocultarImagenPorId(id) {
-    const imagen = document.getElementById(id);
-    if (imagen) {
-        imagen.style.display = "none"; // Oculta la imagen
-    }
-}
-
-/*function generarTodosLosBarcos(){
-    //generarBarcosPosicion("horizontal",["a","b"],"2","destructor");
-    generarBarcosPosicion("vertical","a",["3","4"],"destructor");
-    generarBarcosPosicion("horizontal",["a","b","c"],"6","submarino");
-    generarBarcosPosicion("vertical","g",["3","4","5"],"crusero");
-    generarBarcosPosicion("vertical","i",["6","7","8","9"],"acorazado");
-    generarBarcosPosicion("horizontal",["d","e","f","g","h"],"1","portaaviones");
-}*/
-
 generarTablaJugador1();
-//generarTodosLosBarcos();
