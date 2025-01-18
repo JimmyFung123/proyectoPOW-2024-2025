@@ -10,7 +10,7 @@ function generarTablaJugador2(){
         if(i==0){
             for(let j=0;j<11;j++){
                 const div1 = document.createElement("div");
-                div1.setAttribute("class","game board header enemy-1 row-0 col-"+numCol);
+                div1.setAttribute("class","game board header enemy-1 row-0 col-"+numCol+" player2");
                 div1.setAttribute("id",idArrayHeader[num]);
                 if(j>0){
                     div1.innerHTML = letterArrayHeader[num];
@@ -27,13 +27,13 @@ function generarTablaJugador2(){
             for(let j=0;j<11;j++){
                 const div1 = document.createElement("div");
                 if(j==0){
-                    div1.setAttribute("class","game board header enemy-1 row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("class","game board header enemy-1 row-"+numRow+" col-"+numCol+" player2");
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div1.innerHTML = num;
                     div.appendChild(div1);
                 }
                 else if(j>0){
-                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol+" player2");
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div.appendChild(div1);
                 }
@@ -60,7 +60,7 @@ function generarTablaJugador3(){
         if(i==0){
             for(let j=0;j<11;j++){
                 const div1 = document.createElement("div");
-                div1.setAttribute("class","game board header enemy-2 row-0 col-"+numCol);
+                div1.setAttribute("class","game board header enemy-2 row-0 col-"+numCol+" player3");
                 div1.setAttribute("id",idArrayHeader[num]);
                 if(j>0){
                     div1.innerHTML = letterArrayHeader[num];
@@ -77,13 +77,13 @@ function generarTablaJugador3(){
             for(let j=0;j<11;j++){
                 const div1 = document.createElement("div");
                 if(j==0){
-                    div1.setAttribute("class","game board header enemy-2 row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("class","game board header enemy-2 row-"+numRow+" col-"+numCol+" player3");
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div1.innerHTML = num;
                     div.appendChild(div1);
                 }
                 else if(j>0){
-                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol+" player3");
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div.appendChild(div1);
                 }
@@ -110,7 +110,7 @@ function generarTablaJugador4(){
         if(i==0){
             for(let j=0;j<11;j++){
                 const div1 = document.createElement("div");
-                div1.setAttribute("class","game board header enemy-3 row-0 col-"+numCol);
+                div1.setAttribute("class","game board header enemy-3 row-0 col-"+numCol+" player4");
                 div1.setAttribute("id",idArrayHeader[num]);
                 if(j>0){
                     div1.innerHTML = letterArrayHeader[num];
@@ -127,13 +127,13 @@ function generarTablaJugador4(){
             for(let j=0;j<11;j++){
                 const div1 = document.createElement("div");
                 if(j==0){
-                    div1.setAttribute("class","game board header enemy-3 row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("class","game board header enemy-3 row-"+numRow+" col-"+numCol+" player4");
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div1.innerHTML = num;
                     div.appendChild(div1);
                 }
                 else if(j>0){
-                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol+" player4");
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div.appendChild(div1);
                 }
@@ -164,13 +164,14 @@ let bool2 = false;
 let arrayDeNicknames = [];
 let arrayDeIds = [];
 
-function disparo(){
-    const divClick = document.getElementById("p2@a1");
-    if (divClick) {
-        divClick.addEventListener("click", function(event) {
-            const celdaId = event.target.id; 
+function disparo() {
+    const celdas = document.querySelectorAll(".player2");
+    Array.from(celdas).forEach(celda => {
+        celda.addEventListener("click", function(event) {
+            const celdaId = event.target.id;
+            console.log("Has hecho clic en la celda con id: " + celdaId);
         });
-    }
+    });
 }
 
 socket.addEventListener("message",function(event){
@@ -203,6 +204,15 @@ socket.addEventListener("message",function(event){
             arrayDeNicknames.push(nombreJugador);
             arrayDeIds.push(idJugador);
         });
+        const matchIndex = arrayDeNicknames.indexOf(username);
+        document.getElementById("info-1").textContent = arrayDeNicknames[matchIndex];
+        document.getElementById("info-2").textContent = arrayDeNicknames[(matchIndex + 1) % arrayDeNicknames.length];
+        if (arrayDeNicknames.length >= 3) {
+            document.getElementById("info-3").textContent = arrayDeNicknames[(matchIndex + 2) % arrayDeNicknames.length];
+        }
+        if (arrayDeNicknames.length >= 4) {
+            document.getElementById("info-4").textContent = arrayDeNicknames[(matchIndex + 3) % arrayDeNicknames.length];
+        }    
     }
     console.log("Received message:",message);
 })
@@ -439,6 +449,7 @@ function cambioDeEscenario(){
 
     let etiquetasContent = document.createElement("span");
     etiquetasContent.setAttribute("class","info");
+    etiquetasContent.setAttribute("id","info-2");
     etiquetasContent.innerText = "Enemy 1";
     etiquetasSection.appendChild(etiquetasContent);
 
