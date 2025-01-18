@@ -21,10 +21,10 @@ function generatePlayerId(){
 function handleMessage(socket, message) {
     switch (message.type) {
         case 'create':
-            handleCreateGame(socket, message.playerName);
+            handleCreateGame(socket, message.playerName, message.playerid);
             break;
         case 'join':
-            handleJoinGame(socket, message.gameId, message.playerName);
+            handleJoinGame(socket, message.gameId, message.playerName, message.playerid);
             break;
         case 'start':
             handleStartGame(socket, message.gameId);
@@ -49,16 +49,16 @@ function sendMessage(socket, message) {
     console.log(`Sent to ${socket}: ${messageString}`);
 }
 
-function handleCreateGame(socket,playerNickname) {
+function handleCreateGame(socket,playerNickname,playerid) {
     const gameId = generateGameId();
-    const playerId = generatePlayerId();
+    const playerId = playerid;
     games[gameId] = { id: gameId, players: [{socket,nickname:playerNickname,playerID:playerId}], started: false, turn: 0 };
     sendMessage(socket, { type: 'gameCreated', gameId, playerNickname, playerId });
 }
 
-function handleJoinGame(socket, gameId, playerName) {
+function handleJoinGame(socket, gameId, playerName, playerid) {
     const game = games[gameId];
-    const playerId = generatePlayerId();
+    const playerId = playerid;
     if (!game) {
         sendMessage(socket, { type: 'error', message: 'Game not found' });
         return;
@@ -150,7 +150,7 @@ function handleStartGame(socket, gameId) {
     });
     sendMessage(socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId});
 
-    empezarTemporizador(game);
+    //empezarTemporizador(game);
 }
 
 function handleMove(socket, gameId, move, target) {
@@ -171,12 +171,11 @@ function handleMove(socket, gameId, move, target) {
         return;
     }
 
-    resetearTemporizador(game);
+    //resetearTemporizador(game);
 
     game.players.forEach((player) => {
         sendMessage(player.socket, { type: 'move', gameId, move, target });
     });
-    sendMessage(socket, { type: 'move', gameId, move, target });
     game.turn = (game.turn + 1) % game.players.length;
 
     const currentPlayer = game.players[game.turn].nickname;

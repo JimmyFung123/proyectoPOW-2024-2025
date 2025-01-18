@@ -168,6 +168,14 @@ let arrayDeIds = [];
 let inputId = "";
 let gameId = "";
 
+let idjugadorLocal = "";
+
+let username = "No tiene nombre";
+
+const barcosArray = ["destroyer","submarine","cruiser","battle","aircraft"];
+
+let arrayPosicionesBarcos = [];
+
 function extraerDigitos(cadena) {
     const penultimoDigito = cadena.charAt(cadena.length - 2);
 
@@ -203,6 +211,10 @@ function disparo() {
     });
 }
 
+function generatePlayerId(){
+    return Math.floor(Math.random() * 1000) + 1; 
+}
+
 socket.addEventListener("message",function(event){
     const message = JSON.parse(event.data);
     if(message.playerCount == "2" && message.type === "gameStarted" && bool == false){
@@ -210,12 +222,18 @@ socket.addEventListener("message",function(event){
         cambioDeEscenario();
         generarTablaJugador2();
         recibirAlosJugadores();
+        let boards = document.getElementById("p3");
+        boards.style.visibility = "hidden";
+        boards = document.getElementById("p4");
+        boards.style.visibility = "hidden";
     }else if(message.playerCount == "3" && message.type === "gameStarted"){
         bool = true;
         cambioDeEscenario();
         generarTablaJugador2();
         generarTablaJugador3();
         recibirAlosJugadores();
+        let boards = document.getElementById("p4");
+        boards.style.visibility = "hidden";
     }else if(message.playerCount == "4" && message.type === "gameStarted"){
         bool = true;
         cambioDeEscenario();
@@ -254,8 +272,13 @@ socket.addEventListener("message",function(event){
     if(message.type === "move"){
         let objective = message.target;
         let move = message.move;
-        console.log(objective);
-        console.log(move);
+        if(objective == username) {
+            console.log("me dispararon en el"+move);
+            
+        }else{
+            console.log("no me dispararon");
+        }
+        
     }
     console.log("Received message:",message);
 })
@@ -276,20 +299,12 @@ const nicknameForm = document.getElementById("name-form");
 const chooser = document.getElementById("chooser");
 const creator = document.getElementById("creator");
 
-let username = "No tiene nombre";
-
-const todosLosBarcos = document.querySelectorA
-
-const barcosArray = ["destroyer","submarine","cruiser","battle","aircraft"];
-
-let arrayPosicionesBarcos = [];
-
 boton.addEventListener("click",function(event){
     event.preventDefault();
     if(input.value){
         const barcos = document.querySelectorAll(".type");
         let cuentaFinal = revisarLosBarcos(barcos,barcosArray);
-        if(cuentaFinal == 5){
+        if(cuentaFinal == 0){
             arrayPosicionesBarcos = buscarCeldasPorBarcos();
             console.log(arrayPosicionesBarcos);
             username = input.value.trim();
@@ -343,7 +358,8 @@ const gameIdSpan = document.getElementById("game-id");
 
 btnCreate.addEventListener("click",function(event){
     event.preventDefault();
-    socket.send(JSON.stringify({ type: 'create', playerName: username }));
+    idjugadorLocal = generatePlayerId();
+    socket.send(JSON.stringify({ type: 'create', playerName: username, playerid:idjugadorLocal }));
     socket.addEventListener("message",function(event){
         let message = {};
         message = JSON.parse(event.data);
@@ -387,10 +403,11 @@ const btnJoinConfirm = document.getElementById("btn-4");
 
 btnJoinConfirm.addEventListener("click",function(event){
     event.preventDefault();
+    idjugadorLocal = generatePlayerId();
     inputId = document.getElementById("game-id-input").value.trim();
     console.log(inputId);
     if(inputId){
-        socket.send(JSON.stringify({ type: 'join', gameId: inputId, playerName: username }));
+        socket.send(JSON.stringify({ type: 'join', gameId: inputId, playerName: username, playerid:idjugadorLocal }));
         socket.addEventListener("message",function(event){
             let message = {};
             message = JSON.parse(event.data);
@@ -485,6 +502,7 @@ function cambioDeEscenario(){
 
     etiquetasSection = document.createElement("section");
     etiquetasSection.setAttribute("class","the-player-2");
+    etiquetasSection.setAttribute("id","p2");
 
     let etiquetasContent = document.createElement("span");
     etiquetasContent.setAttribute("class","info");
@@ -501,6 +519,7 @@ function cambioDeEscenario(){
 
     etiquetasSection = document.createElement("section");
     etiquetasSection.setAttribute("class","the-player-3");
+    etiquetasSection.setAttribute("id","p3");
 
     etiquetasContent = document.createElement("span");
     etiquetasContent.setAttribute("class","info");
@@ -517,6 +536,7 @@ function cambioDeEscenario(){
 
     etiquetasSection = document.createElement("section");
     etiquetasSection.setAttribute("class","the-player-4");
+    etiquetasSection.setAttribute("id","p4");
 
     etiquetasContent = document.createElement("span");
     etiquetasContent.setAttribute("class","info");
