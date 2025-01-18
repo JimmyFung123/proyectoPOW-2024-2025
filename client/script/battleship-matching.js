@@ -357,25 +357,25 @@ btnStart.addEventListener("click",function(event){
 
 function cambioDeEscenario(){
     let etiquetasSection = document.getElementById("ship-strategy");
-    etiquetasSection.remove();
+    etiquetasSection.classList.add("hidden");
 
     etiquetasSection = document.getElementById("power-ups-info");
-    etiquetasSection.remove();
+    etiquetasSection.classList.add("hidden");
 
     etiquetasSection = document.getElementById("name-form");
-    etiquetasSection.remove();
+    etiquetasSection.classList.add("hidden");
 
     etiquetasSection = document.getElementById("chooser");
-    etiquetasSection.remove();
+    etiquetasSection.classList.add("hidden");
 
     etiquetasSection = document.getElementById("creator");
-    etiquetasSection.remove();
+    etiquetasSection.classList.add("hidden");
 
     etiquetasSection = document.getElementById("joined");
-    etiquetasSection.remove();
+    etiquetasSection.classList.add("hidden");
 
     etiquetasSection = document.getElementById("matching");
-    etiquetasSection.remove();
+    etiquetasSection.classList.add("hidden");
 
     const etiquetaMain = document.getElementById("main");
 
@@ -470,7 +470,6 @@ function cambioDeEscenario(){
     }
 
     etiquetaMain.appendChild(etiquetasSection);
-
     const link = document.getElementById("estilos");
     link.removeAttribute("href");
     link.setAttribute("href","../styles/battleship1vs3.css");
