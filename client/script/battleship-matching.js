@@ -159,9 +159,8 @@ socket.addEventListener("open",function(event){
 socket.addEventListener("message",function(event){
     const message = JSON.parse(event.data);
     if(message.type === "gameStarted"){
-        cambioDeEscenario();
+        
     }
-
     if(message.playerCount == "2" && message.type === "gameStarted"){
         cambioDeEscenario();
         generarTablaJugador2();
@@ -357,25 +356,25 @@ btnStart.addEventListener("click",function(event){
 
 function cambioDeEscenario(){
     let etiquetasSection = document.getElementById("ship-strategy");
-    etiquetasSection.classList.add("hidden");
+    etiquetasSection.remove();
 
     etiquetasSection = document.getElementById("power-ups-info");
-    etiquetasSection.classList.add("hidden");
+    etiquetasSection.remove();
 
     etiquetasSection = document.getElementById("name-form");
-    etiquetasSection.classList.add("hidden");
+    etiquetasSection.remove();
 
     etiquetasSection = document.getElementById("chooser");
-    etiquetasSection.classList.add("hidden");
+    etiquetasSection.remove();
 
     etiquetasSection = document.getElementById("creator");
-    etiquetasSection.classList.add("hidden");
+    etiquetasSection.remove();
 
     etiquetasSection = document.getElementById("joined");
-    etiquetasSection.classList.add("hidden");
+    etiquetasSection.remove();
 
     etiquetasSection = document.getElementById("matching");
-    etiquetasSection.classList.add("hidden");
+    etiquetasSection.remove();
 
     const etiquetaMain = document.getElementById("main");
 
