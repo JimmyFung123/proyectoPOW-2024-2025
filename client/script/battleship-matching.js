@@ -1,3 +1,154 @@
+function generarTablaJugador2(){
+    const div = document.getElementById("boards-2");
+    let numCol = 0;
+    let numRow = 1;
+    let num = 0; 
+    let num2 = 0;
+    const idArrayHeader = ["p2@","p2@a","p2@b","p2@c","p2@d","p2@e","p2@f","p2@g","p2@h","p2@i","p2@j"];
+    const letterArrayHeader = ["A","B","C","D","E","F","G","H","I","J"];
+    for(let i=0;i<11;i++){
+        if(i==0){
+            for(let j=0;j<11;j++){
+                const div1 = document.createElement("div");
+                div1.setAttribute("class","game board header enemy-1 row-0 col-"+numCol);
+                div1.setAttribute("id",idArrayHeader[num]);
+                if(j>0){
+                    div1.innerHTML = letterArrayHeader[num];
+                    num++;
+                }
+                div.appendChild(div1);
+                numCol++;
+            }
+            num=1;
+            numCol=0;
+        }
+
+        if(i>0){
+            for(let j=0;j<11;j++){
+                const div1 = document.createElement("div");
+                if(j==0){
+                    div1.setAttribute("class","game board header enemy-1 row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("id",idArrayHeader[num2]+num);
+                    div1.innerHTML = num;
+                    div.appendChild(div1);
+                }
+                else if(j>0){
+                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("id",idArrayHeader[num2]+num);
+                    div.appendChild(div1);
+                }
+                numCol++;
+                num2++;
+            }
+            numRow++;
+            num++;
+            numCol=0;
+            num2=0;
+        }
+    }
+}
+
+function generarTablaJugador3(){
+    const div = document.getElementById("boards-3");
+    let numCol = 0;
+    let numRow = 1;
+    let num = 0; 
+    let num2 = 0;
+    const idArrayHeader = ["p3@","p3@a","p3@b","p3@c","p3@d","p3@e","p3@f","p3@g","p3@h","p3@i","p3@j"];
+    const letterArrayHeader = ["A","B","C","D","E","F","G","H","I","J"];
+    for(let i=0;i<11;i++){
+        if(i==0){
+            for(let j=0;j<11;j++){
+                const div1 = document.createElement("div");
+                div1.setAttribute("class","game board header enemy-2 row-0 col-"+numCol);
+                div1.setAttribute("id",idArrayHeader[num]);
+                if(j>0){
+                    div1.innerHTML = letterArrayHeader[num];
+                    num++;
+                }
+                div.appendChild(div1);
+                numCol++;
+            }
+            num=1;
+            numCol=0;
+        }
+
+        if(i>0){
+            for(let j=0;j<11;j++){
+                const div1 = document.createElement("div");
+                if(j==0){
+                    div1.setAttribute("class","game board header enemy-2 row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("id",idArrayHeader[num2]+num);
+                    div1.innerHTML = num;
+                    div.appendChild(div1);
+                }
+                else if(j>0){
+                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("id",idArrayHeader[num2]+num);
+                    div.appendChild(div1);
+                }
+                numCol++;
+                num2++;
+            }
+            numRow++;
+            num++;
+            numCol=0;
+            num2=0;
+        }
+    }
+}
+
+function generarTablaJugador4(){
+    const div = document.getElementById("boards-4");
+    let numCol = 0;
+    let numRow = 1;
+    let num = 0; 
+    let num2 = 0;
+    const idArrayHeader = ["p4@","p4@a","p4@b","p4@c","p4@d","p4@e","p4@f","p4@g","p4@h","p4@i","p4@j"];
+    const letterArrayHeader = ["A","B","C","D","E","F","G","H","I","J"];
+    for(let i=0;i<11;i++){
+        if(i==0){
+            for(let j=0;j<11;j++){
+                const div1 = document.createElement("div");
+                div1.setAttribute("class","game board header enemy-3 row-0 col-"+numCol);
+                div1.setAttribute("id",idArrayHeader[num]);
+                if(j>0){
+                    div1.innerHTML = letterArrayHeader[num];
+                    num++;
+                }
+                div.appendChild(div1);
+                numCol++;
+            }
+            num=1;
+            numCol=0;
+        }
+
+        if(i>0){
+            for(let j=0;j<11;j++){
+                const div1 = document.createElement("div");
+                if(j==0){
+                    div1.setAttribute("class","game board header enemy-3 row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("id",idArrayHeader[num2]+num);
+                    div1.innerHTML = num;
+                    div.appendChild(div1);
+                }
+                else if(j>0){
+                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("id",idArrayHeader[num2]+num);
+                    div.appendChild(div1);
+                }
+                numCol++;
+                num2++;
+            }
+            numRow++;
+            num++;
+            numCol=0;
+            num2=0;
+        }
+    }
+}
+
+
 const socket = new WebSocket("ws://localhost:3000/batalla");
 
 console.log(socket.url);
@@ -10,6 +161,21 @@ socket.addEventListener("message",function(event){
     if(message.type === "gameStarted"){
         cambioDeEscenario();
     }
+
+    if(message.playerCount == "2" && message.type === "gameStarted"){
+        cambioDeEscenario();
+        generarTablaJugador2();
+    }else if(message.playerCount == "3" && message.type === "gameStarted"){
+        cambioDeEscenario();
+        generarTablaJugador2();
+        generarTablaJugador3();
+    }else if(message.playerCount == "4" && message.type === "gameStarted"){
+        cambioDeEscenario();
+        generarTablaJugador2();
+        generarTablaJugador3();
+        generarTablaJugador4();
+    }
+
     console.log("Received message:",message);
 })
 
@@ -31,14 +197,46 @@ const creator = document.getElementById("creator");
 
 let username = "No tiene nombre";
 
+const todosLosBarcos = document.querySelectorA
+
+const barcosArray = ["destroyer","submarine","cruiser","battleship","aircraft"];
+
 boton.addEventListener("click",function(event){
     event.preventDefault();
     if(input.value){
-        nicknameForm.style.visibility = 'hidden';
-        chooser.style.visibility = 'visible';
-        username = input.value.trim();
+        const barcos = document.querySelectorAll(".type");
+        let cuentaFinal = revisarLosBarcos(barcos,barcosArray);
+        if(cuentaFinal == 0){
+            username = input.value.trim();
+            nicknameForm.style.visibility = 'hidden';
+            chooser.style.visibility = 'visible';
+        }else{
+            alert("Asegúrese de que todos sus barcos estén bien colocados.");
+            return;
+        }
     }
 })
+
+function revisarLosBarcos(elementos, barcosArray) {
+    let cantidad = 0;
+
+    elementos.forEach(elemento => {
+        const clases = elemento.className;
+        barcosArray.forEach(palabra => {
+            if (clases.includes(palabra)) {
+                cantidad++;
+                console.log(cantidad);
+                console.log(palabra);
+            }
+        });
+    });
+
+    if(cantidad===13){
+        return 5;
+    }else{
+        return 0;
+    }
+}
 
 const btnCreate = document.getElementById("create-game");
 const btnJoin = document.getElementById("join-game");
@@ -59,6 +257,17 @@ btnCreate.addEventListener("click",function(event){
         matching.style.visibility = 'hidden';
         creator.style.visibility = 'visible';
         gameIdSpan.innerText = gameId;
+        if(message.playerCount == "2"){
+            const contadorJugadores = document.getElementById("player-counter");
+            contadorJugadores.innerText = "2";
+        }
+        else if(message.playerCount == "3"){
+            const contadorJugadores = document.getElementById("player-counter");
+            contadorJugadores.innerText = "3";
+        }else if(message.playerCount == "4"){
+            const contadorJugadores = document.getElementById("player-counter");
+            contadorJugadores.innerText = "4";
+        }
         btnCancel.addEventListener("click",function(event){
             event.preventDefault();
             socket.send(JSON.stringify({ type: 'leave', gameId}));
@@ -77,33 +286,37 @@ btnJoin.addEventListener("click",function(event){{
     joined.style.visibility = 'visible';
 }});
 
+const btnCancelJoin = document.getElementById("btn-2");
+
 const btnJoinConfirm = document.getElementById("btn-4");
-    btnJoinConfirm.addEventListener("click",function(event){
-        event.preventDefault();
-        let inputId = document.getElementById("game-id-input").value.trim();
-        console.log(inputId);
-        if(inputId){
-            socket.send(JSON.stringify({ type: 'join', gameId: inputId, playerName: username }));
-            socket.addEventListener("message",function(event){
-                let message = {};
-                message = JSON.parse(event.data);
-                if(message.message === "Game not found"){
-                    alert("Game not found");
-                }else if(message.message === "Game is full"){
-                    alert("Game is full");
-                }else{
-                    joined.style.visibility = 'hidden';
-                    matching.style.visibility = 'visible';
-                    const btnCancelJoin = document.getElementById("btn-2");
-                    btnCancelJoin.addEventListener("click",function(event){
-                        event.preventDefault();
-                        socket.send(JSON.stringify({ type: 'leave', gameId: inputId}));
-                        window.location.reload();
-                    })
-                }
-            });
-        }
-    });
+btnJoinConfirm.addEventListener("click",function(event){
+    event.preventDefault();
+    let inputId = document.getElementById("game-id-input").value.trim();
+    console.log(inputId);
+    if(inputId){
+        socket.send(JSON.stringify({ type: 'join', gameId: inputId, playerName: username }));
+        socket.addEventListener("message",function(event){
+            let message = {};
+            message = JSON.parse(event.data);
+            if(message.message === "Game not found"){
+                alert("Game not found");
+            }else if(message.message === "Game is full"){
+                alert("Game is full");
+            }else{
+                joined.style.visibility = 'hidden';
+                matching.style.visibility = 'visible';
+                
+                
+            }
+        });
+    }
+});
+
+btnCancelJoin.addEventListener("click",function(event){
+    event.preventDefault();
+    socket.send(JSON.stringify({ type: 'leave', gameId: inputId}));
+    window.location.reload();
+})
 
 const btnReturnChooser = document.getElementById("btn-5");
 
@@ -138,9 +351,6 @@ btnStart.addEventListener("click",function(event){
             alert("Not enough players to start");
             console.log("Not enough players to start");
             gameIdSpan.innerText = gameId;
-        }else{
-            //alert("Game Started");
-            cambioDeEscenario();
         }
     });
 });
@@ -170,9 +380,24 @@ function cambioDeEscenario(){
     const etiquetaMain = document.getElementById("main");
 
     etiquetasSection = document.createElement("section");
+    etiquetasSection.setAttribute("class","the-player-2");
+
+    let etiquetasContent = document.createElement("span");
+    etiquetasContent.setAttribute("class","info");
+    etiquetasContent.innerText = "Enemy 1";
+    etiquetasSection.appendChild(etiquetasContent);
+
+    etiquetasContent = document.createElement("section");
+    etiquetasContent.setAttribute("class","player-2 game board");
+    etiquetasContent.setAttribute("id","boards-2");
+    etiquetasSection.appendChild(etiquetasContent);
+
+    etiquetaMain.appendChild(etiquetasSection);
+
+    etiquetasSection = document.createElement("section");
     etiquetasSection.setAttribute("class","player-1 ships section");
 
-    let etiquetasContent = document.createElement("h2");
+    etiquetasContent = document.createElement("h2");
     etiquetasContent.innerText = "All ships status";
     etiquetasSection.appendChild(etiquetasContent);
 
@@ -471,156 +696,6 @@ function generarTablaJugador1(){
                 }
                 else if(j>0){
                     div1.setAttribute("class","position grid row-"+numRow+" col-"+numCol);
-                    div1.setAttribute("id",idArrayHeader[num2]+num);
-                    div.appendChild(div1);
-                }
-                numCol++;
-                num2++;
-            }
-            numRow++;
-            num++;
-            numCol=0;
-            num2=0;
-        }
-    }
-}
-
-function generarTablaJugador2(){
-    const div = document.getElementById("boards-2");
-    let numCol = 0;
-    let numRow = 1;
-    let num = 0; 
-    let num2 = 0;
-    const idArrayHeader = ["p2@","p2@a","p2@b","p2@c","p2@d","p2@e","p2@f","p2@g","p2@h","p2@i","p2@j"];
-    const letterArrayHeader = ["A","B","C","D","E","F","G","H","I","J"];
-    for(let i=0;i<11;i++){
-        if(i==0){
-            for(let j=0;j<11;j++){
-                const div1 = document.createElement("div");
-                div1.setAttribute("class","game board header enemy-1 row-0 col-"+numCol);
-                div1.setAttribute("id",idArrayHeader[num]);
-                if(j>0){
-                    div1.innerHTML = letterArrayHeader[num];
-                    num++;
-                }
-                div.appendChild(div1);
-                numCol++;
-            }
-            num=1;
-            numCol=0;
-        }
-
-        if(i>0){
-            for(let j=0;j<11;j++){
-                const div1 = document.createElement("div");
-                if(j==0){
-                    div1.setAttribute("class","game board header enemy-1 row-"+numRow+" col-"+numCol);
-                    div1.setAttribute("id",idArrayHeader[num2]+num);
-                    div1.innerHTML = num;
-                    div.appendChild(div1);
-                }
-                else if(j>0){
-                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol);
-                    div1.setAttribute("id",idArrayHeader[num2]+num);
-                    div.appendChild(div1);
-                }
-                numCol++;
-                num2++;
-            }
-            numRow++;
-            num++;
-            numCol=0;
-            num2=0;
-        }
-    }
-}
-
-function generarTablaJugador3(){
-    const div = document.getElementById("boards-3");
-    let numCol = 0;
-    let numRow = 1;
-    let num = 0; 
-    let num2 = 0;
-    const idArrayHeader = ["p3@","p3@a","p3@b","p3@c","p3@d","p3@e","p3@f","p3@g","p3@h","p3@i","p3@j"];
-    const letterArrayHeader = ["A","B","C","D","E","F","G","H","I","J"];
-    for(let i=0;i<11;i++){
-        if(i==0){
-            for(let j=0;j<11;j++){
-                const div1 = document.createElement("div");
-                div1.setAttribute("class","game board header enemy-2 row-0 col-"+numCol);
-                div1.setAttribute("id",idArrayHeader[num]);
-                if(j>0){
-                    div1.innerHTML = letterArrayHeader[num];
-                    num++;
-                }
-                div.appendChild(div1);
-                numCol++;
-            }
-            num=1;
-            numCol=0;
-        }
-
-        if(i>0){
-            for(let j=0;j<11;j++){
-                const div1 = document.createElement("div");
-                if(j==0){
-                    div1.setAttribute("class","game board header enemy-2 row-"+numRow+" col-"+numCol);
-                    div1.setAttribute("id",idArrayHeader[num2]+num);
-                    div1.innerHTML = num;
-                    div.appendChild(div1);
-                }
-                else if(j>0){
-                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol);
-                    div1.setAttribute("id",idArrayHeader[num2]+num);
-                    div.appendChild(div1);
-                }
-                numCol++;
-                num2++;
-            }
-            numRow++;
-            num++;
-            numCol=0;
-            num2=0;
-        }
-    }
-}
-
-function generarTablaJugador4(){
-    const div = document.getElementById("boards-4");
-    let numCol = 0;
-    let numRow = 1;
-    let num = 0; 
-    let num2 = 0;
-    const idArrayHeader = ["p4@","p4@a","p4@b","p4@c","p4@d","p4@e","p4@f","p4@g","p4@h","p4@i","p4@j"];
-    const letterArrayHeader = ["A","B","C","D","E","F","G","H","I","J"];
-    for(let i=0;i<11;i++){
-        if(i==0){
-            for(let j=0;j<11;j++){
-                const div1 = document.createElement("div");
-                div1.setAttribute("class","game board header enemy-3 row-0 col-"+numCol);
-                div1.setAttribute("id",idArrayHeader[num]);
-                if(j>0){
-                    div1.innerHTML = letterArrayHeader[num];
-                    num++;
-                }
-                div.appendChild(div1);
-                numCol++;
-            }
-            num=1;
-            numCol=0;
-        }
-
-        if(i>0){
-            for(let j=0;j<11;j++){
-                const div1 = document.createElement("div");
-                if(j==0){
-                    div1.setAttribute("class","game board header enemy-3 row-"+numRow+" col-"+numCol);
-                    div1.setAttribute("id",idArrayHeader[num2]+num);
-                    div1.innerHTML = num;
-                    div.appendChild(div1);
-                }
-                else if(j>0){
-                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol);
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div.appendChild(div1);
                 }

@@ -99,7 +99,7 @@ function handleStartGame(socket, gameId) {
     game.started = true;
     game.players.forEach((player) => {
         if (player.socket !== socket) {
-            sendMessage(player.socket, { type: 'gameStarted', gameId, playerNickname });
+            sendMessage(player.socket, { type: 'gameStarted', gameId, playerNickname,playerCount:game.players.length });
         }
     });
     sendMessage(socket, { type: 'gameStarted', gameId, playerNickname });
