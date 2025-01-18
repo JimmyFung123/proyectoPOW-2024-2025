@@ -178,7 +178,7 @@ const barcosArray = ["destroyer","submarine","cruiser","battle","aircraft"];
 let arrayPosicionesBarcos = [];
 
 let objective = "";
-let move
+let move = "";
 
 function extraerDigitos(cadena) {
     const penultimoDigito = cadena.charAt(cadena.length - 2);
@@ -187,6 +187,49 @@ function extraerDigitos(cadena) {
         return cadena.slice(-3); // Extrae los últimos tres caracteres
     } else {
         return cadena.slice(-2); // Extrae los últimos dos caracteres
+    }
+}
+
+function compararYAnadirHit(objective,mover) {
+    const info1 = document.getElementById("info-1").textContent.slice(-3); 
+    const info2 = document.getElementById("info-2").textContent.slice(-3);
+    const info3 = document.getElementById("info-3").textContent.slice(-3);
+    const info4 = document.getElementById("info-4").textContent.slice(-3);
+    const numeros = objective.slice(-3);
+    console.log(objective);
+    console.log(mover);
+    console.log(numeros);
+    let celdaId = "";
+    let variable = "";
+    if(info1 == numeros){
+        variable = 1;
+        celdaId = "p"+variable+"@"+mover;
+        const anadir = document.getElementById(celdaId);
+        if (anadir) {
+            anadir.classList.add("hit");
+        }
+    }
+    else if (info2 == numeros) {
+        variable = 2;
+        celdaId = "p"+variable+"@"+mover;
+        const anadir = document.getElementById(celdaId);
+        if (anadir) {
+            anadir.classList.add("hit");
+        }
+    } else if (info3 == numeros) {
+        variable = 3;
+        celdaId = "p"+variable+"@"+mover;
+        const anadir = document.getElementById(celdaId);
+        if (anadir) {
+            anadir.classList.add("hit");
+        }
+    } else if (info4 == numeros) {
+        variable = 4;
+        celdaId = "p"+variable+"@"+mover;
+        const anadir = document.getElementById(celdaId);
+        if (anadir) {
+            anadir.classList.add("hit");
+        }
     }
 }
 
@@ -206,6 +249,7 @@ function disparo() {
                 }else if(inputId === ""){ 
                     socket.send(JSON.stringify({ type: 'move', gameId: gameId, move: casilla , playerName: objetivo}));
                 }
+                compararYAnadirHit(objetivo,casilla);
                 console.log("Has hecho clic en la celda con id: " + celdaId);
             }else{
                 console.log("no es tu turno");
@@ -230,7 +274,7 @@ socket.addEventListener("message",function(event){
         boards.style.visibility = "hidden";
         boards = document.getElementById("p4");
         boards.style.visibility = "hidden";
-    }else if(message.playerCount == "3" && message.type === "gameStarted"){
+    }else if(message.playerCount == "3" && message.type === "gameStarted" && bool == false){
         bool = true;
         cambioDeEscenario();
         generarTablaJugador2();
@@ -238,7 +282,7 @@ socket.addEventListener("message",function(event){
         recibirAlosJugadores();
         let boards = document.getElementById("p4");
         boards.style.visibility = "hidden";
-    }else if(message.playerCount == "4" && message.type === "gameStarted"){
+    }else if(message.playerCount == "4" && message.type === "gameStarted" && bool == false){
         bool = true;
         cambioDeEscenario();
         generarTablaJugador2();
@@ -278,9 +322,11 @@ socket.addEventListener("message",function(event){
         objective = message.target;
         move = message.move;
         if(objective == username) {
-            console.log("Le dispararon a "+ objective);   
+            console.log("Le dispararon a "+ objective);
+            compararYAnadirHit(objective,move);   
         }else{
             console.log("Le dispararon a "+ objective);
+            compararYAnadirHit(objective,move); 
         }
         const resultado = buscarCoincidencia(move);
         if (resultado) {
@@ -289,6 +335,7 @@ socket.addEventListener("message",function(event){
             console.log("Buen tiro, al agua");
         }
     }
+
     console.log("Received message:",message);
 })
 
@@ -1016,40 +1063,6 @@ function buscarCoincidencia(stringBuscado) {
         }
     }
     return null;
-}
-
-function compararYAnadirHit() {
-    const info2 = document.getElementById("info-2").textContent.slice(-3);
-    const info3 = document.getElementById("info-3").textContent.slice(-3);
-    const info4 = document.getElementById("info-4").textContent.slice(-3);
-    const numeros = objective.slice(-3);
-    console.log(objective);
-    console.log(move);
-    console.log(numeros);
-    let celdaId = "";
-    let variable = "";
-    if (info2 == numeros) {
-        variable = 2;
-        celdaId = "p"+variable+"@"+move;
-        const anadir = document.getElementById(celdaId);
-        if (anadir) {
-            anadir.classList.add("hit");
-        }
-    } else if (info3 == numeros) {
-        variable = 3;
-        celdaId = "p"+variable+"@"+move;
-        const anadir = document.getElementById(celdaId);
-        if (anadir) {
-            anadir.classList.add("hit");
-        }
-    } else if (info4 == numeros) {
-        variable = 4;
-        celdaId = "p"+variable+"@"+move;
-        const anadir = document.getElementById(celdaId);
-        if (anadir) {
-            anadir.classList.add("hit");
-        }
-    }
 }
 
 generarTablaJugador1();
