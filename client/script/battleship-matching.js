@@ -256,14 +256,14 @@ btnCreate.addEventListener("click",function(event){
         matching.style.visibility = 'hidden';
         creator.style.visibility = 'visible';
         gameIdSpan.innerText = gameId;
-        if(message.playerCount == "2"){
+        if(message.playerCount == "2" && message.type === "playerJoined"){
             const contadorJugadores = document.getElementById("player-counter");
             contadorJugadores.innerText = "2";
         }
-        else if(message.playerCount == "3"){
+        else if(message.playerCount == "3" && message.type === "playerJoined" ){
             const contadorJugadores = document.getElementById("player-counter");
             contadorJugadores.innerText = "3";
-        }else if(message.playerCount == "4"){
+        }else if(message.playerCount == "4" && message.type === "playerJoined"){
             const contadorJugadores = document.getElementById("player-counter");
             contadorJugadores.innerText = "4";
         }

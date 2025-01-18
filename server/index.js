@@ -102,7 +102,7 @@ function handleStartGame(socket, gameId) {
             sendMessage(player.socket, { type: 'gameStarted', gameId, playerNickname,playerCount:game.players.length });
         }
     });
-    sendMessage(socket, { type: 'gameStarted', gameId, playerNickname });
+    sendMessage(socket, { type: 'gameStarted', gameId, playerNickname, playerCount:game.players.length});
 }
 
 function handleMove(socket, gameId, move, target) {
