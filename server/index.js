@@ -30,7 +30,7 @@ function handleMessage(socket, message) {
             handleStartGame(socket, message.gameId);
             break;
         case 'move':
-            handleMove(socket, message.gameId, message.move);
+            handleMove(socket, message.gameId, message.move, message.playerName);
             break;
         case 'leave':
             handleLeaveGame(socket, message.gameId);
@@ -70,7 +70,7 @@ function handleJoinGame(socket, gameId, playerName) {
     game.players.push({socket , nickname: playerName, playerID:playerId});
     game.players.forEach((player) => {
         if (player.socket !== socket) {
-            sendMessage(player.socket, { type: 'playerJoined', gameId, playerCount: game.players.length, playerName, playerId});
+            sendMessage(player.socket, { type: 'playerJoined', gameId, playerCount: game.players.length, playerName, playerId });
         }
     });
     sendMessage(socket, { type: 'playerJoined', gameId, playerCount: game.players.length, playerName, playerId });
@@ -102,14 +102,28 @@ function handleStartGame(socket, gameId) {
     game.started = true;
     game.players.forEach((player) => {
         if (player.socket !== socket) {
-            sendMessage(player.socket, { type: 'gameStarted', gameId, playerNickname,playerCount:game.players.length });
+            sendMessage(player.socket, { type: 'gameStarted', gameId, playerNickname, playerCount: game.players.length });
         }
     });
-    sendMessage(socket, { type: 'gameStarted', gameId, playerNickname, playerCount:game.players.length});
+    sendMessage(socket, { type: 'gameStarted', gameId, playerNickname, playerCount: game.players.length });
+
+    // Elegir un jugador aleatorio para el primer turno
+     game.turn = Math.floor(Math.random() * game.players.length);
+    // Notificar a todos los jugadores quién tiene el primer turno
+    const currentPlayer = game.players[game.turn].nickname;
+    const currentPlayerId = game.players[game.turn].playerID;
+
+    game.players.forEach((player) => {
+        sendMessage(player.socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId});
+    });
+    sendMessage(socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId});
 }
 
 function handleMove(socket, gameId, move, target) {
     const game = games[gameId];
+    console.log(gameId);
+    console.log(move);
+    console.log(target);
     if (!game) {
         sendMessage(socket, { type: 'error', message: 'Game not found' });
         return;
@@ -118,20 +132,24 @@ function handleMove(socket, gameId, move, target) {
         sendMessage(socket, { type: 'error', message: 'Game not started' });
         return;
     }
-    if (game.players[game.turn] !== socket) {
+    if (game.players[game.turn].socket !== socket) {
         sendMessage(socket, { type: 'error', message: 'Not your turn' });
         return;
     }
 
-    resetearTemporizador(game);
-
     game.players.forEach((player) => {
-        if (player.socket !== socket) {
-            sendMessage(player, { type: 'move', gameId, move, target});
-        }
+        sendMessage(player.socket, { type: 'move', gameId, move, target });
     });
     sendMessage(socket, { type: 'move', gameId, move, target });
     game.turn = (game.turn + 1) % game.players.length;
+
+    const currentPlayer = game.players[game.turn].nickname;
+    const currentPlayerId = game.players[game.turn].playerID;
+
+    game.players.forEach((player) => {
+        sendMessage(player.socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId });
+    });
+    sendMessage(socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId });
 }
 
 function handlePlayers(socket, gameId){
@@ -165,25 +183,6 @@ function handlePlayers(socket, gameId){
         players: playerList // Enviar la lista de jugadores
     });
 }
-
-function empezarTemporizador(game) {
-    if (game.turnTimer) {
-        clearTimeout(game.turnTimer);
-    }
-
-    game.turnTimer = setTimeout(() => {
-        const jugadorActual = game.players[game.turn];
-        sendMessage(jugadorActual.socket, { type: 'error', message: 'Time is up! Passing turn.' });
-        game.turn = (game.turn + 1) % game.players.length;
-        startTurnTimer(game); 
-    }, 60000);
-}
-
-function resetearTemporizador(game) {
-    clearTimeout(game.turnTimer);
-    empezarTemporizador(game);
-}
-
 
 function handleLeaveGame(socket, gameId) {
     if (!gameId) {

@@ -10,7 +10,7 @@ function generarTablaJugador2(){
         if(i==0){
             for(let j=0;j<11;j++){
                 const div1 = document.createElement("div");
-                div1.setAttribute("class","game board header enemy-1 row-0 col-"+numCol+" player2");
+                div1.setAttribute("class","game board header enemy-1 row-0 col-"+numCol);
                 div1.setAttribute("id",idArrayHeader[num]);
                 if(j>0){
                     div1.innerHTML = letterArrayHeader[num];
@@ -27,13 +27,13 @@ function generarTablaJugador2(){
             for(let j=0;j<11;j++){
                 const div1 = document.createElement("div");
                 if(j==0){
-                    div1.setAttribute("class","game board header enemy-1 row-"+numRow+" col-"+numCol+" player2");
+                    div1.setAttribute("class","game board header enemy-1 row-"+numRow+" col-"+numCol);
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div1.innerHTML = num;
                     div.appendChild(div1);
                 }
                 else if(j>0){
-                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol+" player2");
+                    div1.setAttribute("class","position enemy row-"+numRow+" col-"+numCol);
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div.appendChild(div1);
                 }
@@ -60,7 +60,7 @@ function generarTablaJugador3(){
         if(i==0){
             for(let j=0;j<11;j++){
                 const div1 = document.createElement("div");
-                div1.setAttribute("class","game board header enemy-2 row-0 col-"+numCol+" player3");
+                div1.setAttribute("class","game board header enemy-2 row-0 col-"+numCol);
                 div1.setAttribute("id",idArrayHeader[num]);
                 if(j>0){
                     div1.innerHTML = letterArrayHeader[num];
@@ -77,13 +77,13 @@ function generarTablaJugador3(){
             for(let j=0;j<11;j++){
                 const div1 = document.createElement("div");
                 if(j==0){
-                    div1.setAttribute("class","game board header enemy-2 row-"+numRow+" col-"+numCol+" player3");
+                    div1.setAttribute("class","game board header enemy-2 row-"+numRow+" col-"+numCol);
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div1.innerHTML = num;
                     div.appendChild(div1);
                 }
                 else if(j>0){
-                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol+" player3");
+                    div1.setAttribute("class","position enemy row-"+numRow+" col-"+numCol);
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div.appendChild(div1);
                 }
@@ -110,7 +110,7 @@ function generarTablaJugador4(){
         if(i==0){
             for(let j=0;j<11;j++){
                 const div1 = document.createElement("div");
-                div1.setAttribute("class","game board header enemy-3 row-0 col-"+numCol+" player4");
+                div1.setAttribute("class","game board header enemy-3 row-0 col-"+numCol);
                 div1.setAttribute("id",idArrayHeader[num]);
                 if(j>0){
                     div1.innerHTML = letterArrayHeader[num];
@@ -127,13 +127,13 @@ function generarTablaJugador4(){
             for(let j=0;j<11;j++){
                 const div1 = document.createElement("div");
                 if(j==0){
-                    div1.setAttribute("class","game board header enemy-3 row-"+numRow+" col-"+numCol+" player4");
+                    div1.setAttribute("class","game board header enemy-3 row-"+numRow+" col-"+numCol);
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div1.innerHTML = num;
                     div.appendChild(div1);
                 }
                 else if(j>0){
-                    div1.setAttribute("class","position row-"+numRow+" col-"+numCol+" player4");
+                    div1.setAttribute("class","position enemy row-"+numRow+" col-"+numCol);
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div.appendChild(div1);
                 }
@@ -149,6 +149,7 @@ function generarTablaJugador4(){
 }
 
 let listaDeJugadores = "";
+let currentPlayer = "";
 
 const socket = new WebSocket("ws://localhost:3000/batalla");
 
@@ -164,11 +165,39 @@ let bool2 = false;
 let arrayDeNicknames = [];
 let arrayDeIds = [];
 
+let inputId = "";
+let gameId = "";
+
+function extraerDigitos(cadena) {
+    const penultimoDigito = cadena.charAt(cadena.length - 2);
+
+    if (penultimoDigito === '1') {
+        return cadena.slice(-3); // Extrae los últimos tres caracteres
+    } else {
+        return cadena.slice(-2); // Extrae los últimos dos caracteres
+    }
+}
+
 function disparo() {
-    const celdas = document.querySelectorAll(".player2");
+    const celdas = document.querySelectorAll(".enemy");
     Array.from(celdas).forEach(celda => {
         celda.addEventListener("click", function(event) {
             const celdaId = event.target.id;
+            if(username === currentPlayer){
+                let casilla = extraerDigitos(celdaId);
+                let objetivo = document.getElementById("info-"+celdaId[1]).textContent;
+                console.log(objetivo);
+                console.log(currentPlayer);
+                console.log(casilla);
+                if(gameId === ""){
+                    socket.send(JSON.stringify({ type: 'move', gameId: inputId, move: casilla , playerName: objetivo}));
+                }else if(inputId === ""){ 
+                    socket.send(JSON.stringify({ type: 'move', gameId: gameId, move: casilla , playerName: objetivo}));
+                }
+                console.log("Has hecho clic en la celda con id: " + celdaId);
+            }else{
+                console.log("no es tu turno");
+            }
             console.log("Has hecho clic en la celda con id: " + celdaId);
         });
     });
@@ -181,18 +210,19 @@ socket.addEventListener("message",function(event){
         cambioDeEscenario();
         generarTablaJugador2();
         recibirAlosJugadores();
-        disparo();
     }else if(message.playerCount == "3" && message.type === "gameStarted"){
         bool = true;
         cambioDeEscenario();
         generarTablaJugador2();
         generarTablaJugador3();
+        recibirAlosJugadores();
     }else if(message.playerCount == "4" && message.type === "gameStarted"){
         bool = true;
         cambioDeEscenario();
         generarTablaJugador2();
         generarTablaJugador3();
         generarTablaJugador4();
+        recibirAlosJugadores();
     }
 
     if (message.type === "gameCallNames" && bool2 === false) {
@@ -212,14 +242,23 @@ socket.addEventListener("message",function(event){
         }
         if (arrayDeNicknames.length >= 4) {
             document.getElementById("info-4").textContent = arrayDeNicknames[(matchIndex + 3) % arrayDeNicknames.length];
-        }    
+        }  
+        disparo(); 
+    }
+
+    if(message.type === "turnChanged"){
+        currentPlayer = message.currentPlayer; // Actualiza el jugador actual
+        console.log(`Es el turno de: ${currentPlayer}`);
+    }
+
+    if(message.type === "move"){
+        let objective = message.target;
+        let move = message.move;
+        console.log(objective);
+        console.log(move);
     }
     console.log("Received message:",message);
 })
-
-function asignarZonas(){
-    let 
-}
 
 socket.addEventListener("error",function(){
     console.error("WebSocket error");
@@ -296,9 +335,7 @@ const btnCreate = document.getElementById("create-game");
 const btnJoin = document.getElementById("join-game");
 const btnCancel = document.getElementById("btn-3");
 
-
 const gameIdSpan = document.getElementById("game-id");
-let gameId = "";
 
 btnCreate.addEventListener("click",function(event){
     event.preventDefault();
@@ -343,8 +380,6 @@ btnJoin.addEventListener("click",function(event){{
 const btnCancelJoin = document.getElementById("btn-2");
 
 const btnJoinConfirm = document.getElementById("btn-4");
-
-let inputId = "";
 
 btnJoinConfirm.addEventListener("click",function(event){
     event.preventDefault();
@@ -456,6 +491,38 @@ function cambioDeEscenario(){
     etiquetasContent = document.createElement("section");
     etiquetasContent.setAttribute("class","player-2 game board");
     etiquetasContent.setAttribute("id","boards-2");
+    etiquetasSection.appendChild(etiquetasContent);
+
+    etiquetaMain.appendChild(etiquetasSection);
+
+    etiquetasSection = document.createElement("section");
+    etiquetasSection.setAttribute("class","the-player-3");
+
+    etiquetasContent = document.createElement("span");
+    etiquetasContent.setAttribute("class","info");
+    etiquetasContent.setAttribute("id","info-3");
+    etiquetasContent.innerText = "Enemy 2";
+    etiquetasSection.appendChild(etiquetasContent);
+
+    etiquetasContent = document.createElement("section");
+    etiquetasContent.setAttribute("class","player-3 game board");
+    etiquetasContent.setAttribute("id","boards-3");
+    etiquetasSection.appendChild(etiquetasContent);
+
+    etiquetaMain.appendChild(etiquetasSection);
+
+    etiquetasSection = document.createElement("section");
+    etiquetasSection.setAttribute("class","the-player-4");
+
+    etiquetasContent = document.createElement("span");
+    etiquetasContent.setAttribute("class","info");
+    etiquetasContent.setAttribute("id","info-4");
+    etiquetasContent.innerText = "Enemy 3";
+    etiquetasSection.appendChild(etiquetasContent);
+
+    etiquetasContent = document.createElement("section");
+    etiquetasContent.setAttribute("class","player-4 game board");
+    etiquetasContent.setAttribute("id","boards-4");
     etiquetasSection.appendChild(etiquetasContent);
 
     etiquetaMain.appendChild(etiquetasSection);
