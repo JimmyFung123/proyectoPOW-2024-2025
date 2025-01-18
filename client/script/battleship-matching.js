@@ -611,18 +611,20 @@ function cambioDeEscenario(){
     etiquetasSection.setAttribute("class","player-1 ships section");
 
     etiquetasContent = document.createElement("h2");
-    etiquetasContent.innerText = "All ships status";
+    etiquetasContent.innerText = "Battle Radio";
     etiquetasSection.appendChild(etiquetasContent);
 
-    etiquetasContent = document.createElement("ol");
-    etiquetasContent.setAttribute("class","player-1 ships status list");
+    etiquetasContent = document.createElement("p");
+    etiquetasContent.setAttribute("class","message radio");
+    etiquetasContent.setAttribute("id","message");
+    etiquetasContent.innerText = "no message available";
     etiquetasSection.appendChild(etiquetasContent);
 
-    let barcos = ["destroyer","submarine","cruiser","battleship","aircraft-carrier"];
-
-    let barcosH3 = ["Destroyer ship","Submarine","Cruiser ship","Battle ship","Aircraft carrier"];
-
-    let links = ["../images/ship5.png","../images/ship4.png","../images/ship3.png","../images/ship1.png","../images/ship0.png" ];
+    etiquetasContent = document.createElement("p");
+    etiquetasContent.setAttribute("class","notice radio");
+    etiquetasContent.setAttribute("id","notice");
+    etiquetasContent.innerText = "no notice available";
+    etiquetasSection.appendChild(etiquetasContent);
 
     let num = 0;
     let num2 = 4;
