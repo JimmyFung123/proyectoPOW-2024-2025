@@ -280,14 +280,18 @@ let username = "No tiene nombre";
 
 const todosLosBarcos = document.querySelectorA
 
-const barcosArray = ["destroyer","submarine","cruiser","battleship","aircraft"];
+const barcosArray = ["destroyer","submarine","cruiser","battle","aircraft"];
+
+let arrayPosicionesBarcos = [];
 
 boton.addEventListener("click",function(event){
     event.preventDefault();
     if(input.value){
         const barcos = document.querySelectorAll(".type");
         let cuentaFinal = revisarLosBarcos(barcos,barcosArray);
-        if(cuentaFinal == 0){
+        if(cuentaFinal == 5){
+            arrayPosicionesBarcos = buscarCeldasPorBarcos();
+            console.log(arrayPosicionesBarcos);
             username = input.value.trim();
             nicknameForm.style.visibility = 'hidden';
             chooser.style.visibility = 'visible';
@@ -324,7 +328,7 @@ function revisarLosBarcos(elementos, barcosArray) {
         });
     });
 
-    if(cantidad===13){
+    if(cantidad===17){
         return 5;
     }else{
         return 0;
@@ -937,6 +941,38 @@ function siguienteLetra(letra) {
     let siguienteCodigoAscii;
     siguienteCodigoAscii = codigoAscii + 1; // Incrementa el código ASCII para obtener la siguiente letra
     return String.fromCharCode(siguienteCodigoAscii); 
+}
+
+function buscarCeldasPorBarcos() {
+    const tiposDeBarcos = ["destroyer", "submarine", "cruiser", "battle", "aircraft"];
+    const celdasPorTipo = {
+        destroyer: [],
+        submarine: [],
+        cruiser: [],
+        battle: [],
+        aircraft: []
+    };
+    let celdas = document.querySelectorAll(".grid");
+    celdas.forEach(celda => {
+        tiposDeBarcos.forEach(tipo => {
+            if (celda.classList.contains(tipo)) {
+                const idCelda = celda.id;
+                const penultimoDigito = idCelda.charAt(idCelda.length - 2);
+                let posicion;
+                if (penultimoDigito === '1') {
+                    posicion = idCelda.slice(-3);
+                } else {
+                    posicion = idCelda.slice(-2);
+                }
+                if (celdasPorTipo[tipo]) { 
+                    celdasPorTipo[tipo].push(posicion); 
+                } else { 
+                    console.log(`Tipo de barco desconocido: ${tipo}`); 
+                }
+            }
+        });
+    });
+    return celdasPorTipo;
 }
 
 generarTablaJugador1();
