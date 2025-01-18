@@ -209,7 +209,6 @@ main {
     background-color: lightgreen;
 }
 
-
 ul{
     color: white;
 }
@@ -218,8 +217,8 @@ ul{
     position: relative;
     grid-column: 3/4; 
     grid-row: 1/2;
-    width: 360px;
-    height: 100px;
+    width: 350px;
+    height: 115px;
     background-color: aqua;
     border: solid black 5px;
     top: 48px;
@@ -474,4 +473,23 @@ ul{
 
 .hidden {
     display: none;
+}
+
+.no-click {
+    position: relative;
+    pointer-events: none;
+    color: red;
+    font-size: 5px;
+    text-align: center;
+    line-height: 100px; 
+}
+
+.no-click::before {
+    content: "X";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: red; 
+    font-size: 36px; 
 }

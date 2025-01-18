@@ -207,6 +207,7 @@ function compararYAnadirHit(objective,mover) {
         const anadir = document.getElementById(celdaId);
         if (anadir) {
             anadir.classList.add("hit");
+            anadir.classList.add("no-click");
         }
     }
     else if (info2 == numeros) {
@@ -215,6 +216,7 @@ function compararYAnadirHit(objective,mover) {
         const anadir = document.getElementById(celdaId);
         if (anadir) {
             anadir.classList.add("hit");
+            anadir.classList.add("no-click");
         }
     } else if (info3 == numeros) {
         variable = 3;
@@ -222,6 +224,7 @@ function compararYAnadirHit(objective,mover) {
         const anadir = document.getElementById(celdaId);
         if (anadir) {
             anadir.classList.add("hit");
+            anadir.classList.add("no-click");
         }
     } else if (info4 == numeros) {
         variable = 4;
@@ -229,6 +232,7 @@ function compararYAnadirHit(objective,mover) {
         const anadir = document.getElementById(celdaId);
         if (anadir) {
             anadir.classList.add("hit");
+            anadir.classList.add("no-click");
         }
     }
 }
@@ -245,9 +249,9 @@ function disparo() {
                 console.log(currentPlayer);
                 console.log(casilla);
                 if(gameId === ""){
-                    socket.send(JSON.stringify({ type: 'move', gameId: inputId, move: casilla , playerName: objetivo}));
+                    socket.send(JSON.stringify({ type: 'move', gameId: inputId, move: casilla , playerName: objetivo, autor:currentPlayer, autorId:currentPlayerId}));
                 }else if(inputId === ""){ 
-                    socket.send(JSON.stringify({ type: 'move', gameId: gameId, move: casilla , playerName: objetivo}));
+                    socket.send(JSON.stringify({ type: 'move', gameId: gameId, move: casilla , playerName: objetivo, autor:currentPlayer, autorId:currentPlayerId}));
                 }
                 compararYAnadirHit(objetivo,casilla);
                 console.log("Has hecho clic en la celda con id: " + celdaId);
@@ -323,6 +327,7 @@ socket.addEventListener("message",function(event){
     if(message.type === "move"){
         objective = message.target;
         move = message.move;
+        let jugadorAutor = message.autor;
         if(objective == username) {
             console.log("Le dispararon a "+ objective);
             compararYAnadirHit(objective,move);   
@@ -332,9 +337,13 @@ socket.addEventListener("message",function(event){
         }
         const resultado = buscarCoincidencia(move);
         if (resultado) {
-            console.log("Se acerto a un barco, en la posición: "+ arrayPosicionesBarcos[resultado.tipo][resultado.indice]);
+            const messageToBoard = document.getElementById("notice");
+            messageToBoard.style.visibility = "visible";
+            messageToBoard.innerText = "El jugador " + jugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y dio en un barco";
         } else {
-            console.log("Buen tiro, al agua");
+            const messageToBoard = document.getElementById("notice");
+            messageToBoard.style.visibility = "visible";
+            messageToBoard.innerText = "El jugador " + jugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y cayo al agua";
         }
     }
 
