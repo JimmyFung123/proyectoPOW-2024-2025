@@ -150,6 +150,7 @@ function generarTablaJugador4(){
 
 let listaDeJugadores = "";
 let currentPlayer = "";
+let currentPlayerId = "";
 
 const socket = new WebSocket("ws://localhost:3000/batalla");
 
@@ -191,7 +192,7 @@ function disparo() {
     Array.from(celdas).forEach(celda => {
         celda.addEventListener("click", function(event) {
             const celdaId = event.target.id;
-            if(username === currentPlayer){
+            if(username+"#"+idjugadorLocal === currentPlayer+"#"+currentPlayerId){
                 let casilla = extraerDigitos(celdaId);
                 let objetivo = document.getElementById("info-"+celdaId[1]).textContent;
                 console.log(objetivo);
@@ -207,12 +208,13 @@ function disparo() {
                 console.log("no es tu turno");
             }
             console.log("Has hecho clic en la celda con id: " + celdaId);
+
         });
     });
 }
 
 function generatePlayerId(){
-    return Math.floor(Math.random() * 1000) + 1; 
+    return Math.floor(Math.random() * 999) + 100; 
 }
 
 socket.addEventListener("message",function(event){
@@ -253,19 +255,20 @@ socket.addEventListener("message",function(event){
             arrayDeIds.push(idJugador);
         });
         const matchIndex = arrayDeNicknames.indexOf(username);
-        document.getElementById("info-1").textContent = arrayDeNicknames[matchIndex];
-        document.getElementById("info-2").textContent = arrayDeNicknames[(matchIndex + 1) % arrayDeNicknames.length];
+        document.getElementById("info-1").textContent = arrayDeNicknames[matchIndex]+"#"+arrayDeIds[matchIndex];
+        document.getElementById("info-2").textContent = arrayDeNicknames[(matchIndex + 1) % arrayDeNicknames.length]+"#"+arrayDeIds[(matchIndex + 1) % arrayDeIds.length];
         if (arrayDeNicknames.length >= 3) {
-            document.getElementById("info-3").textContent = arrayDeNicknames[(matchIndex + 2) % arrayDeNicknames.length];
+            document.getElementById("info-3").textContent = arrayDeNicknames[(matchIndex + 2) % arrayDeNicknames.length]+"#"+arrayDeIds[(matchIndex + 2) % arrayDeIds.length];
         }
         if (arrayDeNicknames.length >= 4) {
-            document.getElementById("info-4").textContent = arrayDeNicknames[(matchIndex + 3) % arrayDeNicknames.length];
-        }  
-        disparo(); 
+            document.getElementById("info-4").textContent = arrayDeNicknames[(matchIndex + 3) % arrayDeNicknames.length]+"#"+arrayDeIds[(matchIndex + 3) % arrayDeIds.length];
+        }      
+        disparo();
     }
 
     if(message.type === "turnChanged"){
         currentPlayer = message.currentPlayer; // Actualiza el jugador actual
+        currentPlayerId = message.currentPlayerId; // Actualiza el jugador actual
         console.log(`Es el turno de: ${currentPlayer}`);
     }
 
@@ -273,12 +276,16 @@ socket.addEventListener("message",function(event){
         let objective = message.target;
         let move = message.move;
         if(objective == username) {
-            console.log("me dispararon en el"+move);
-            
+            console.log("Le dispararon a "+ objective);   
         }else{
-            console.log("no me dispararon");
+            console.log("Le dispararon a "+ objective);
         }
-        
+        const resultado = buscarCoincidencia(move);
+        if (resultado) {
+            console.log("Se acerto a un barco, en la posición: "+ arrayPosicionesBarcos[resultado.tipo][resultado.indice]);
+        } else {
+            console.log("Buen tiro, al agua");
+        }
     }
     console.log("Received message:",message);
 })
@@ -994,5 +1001,21 @@ function buscarCeldasPorBarcos() {
     });
     return celdasPorTipo;
 }
+
+function buscarCoincidencia(stringBuscado) {
+    for (let tipo in arrayPosicionesBarcos) {
+        const posiciones = arrayPosicionesBarcos[tipo];
+        const indice = posiciones.indexOf(stringBuscado);
+        if (indice !== -1) {
+            return {
+                tipo: tipo,
+                indice: indice
+            };
+        }
+    }
+    return null;
+}
+
+
 
 generarTablaJugador1();
