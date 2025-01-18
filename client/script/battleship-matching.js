@@ -177,6 +177,9 @@ const barcosArray = ["destroyer","submarine","cruiser","battle","aircraft"];
 
 let arrayPosicionesBarcos = [];
 
+let objective = "";
+let move
+
 function extraerDigitos(cadena) {
     const penultimoDigito = cadena.charAt(cadena.length - 2);
 
@@ -193,7 +196,7 @@ function disparo() {
         celda.addEventListener("click", function(event) {
             const celdaId = event.target.id;
             if(username+"#"+idjugadorLocal === currentPlayer+"#"+currentPlayerId){
-                let casilla = extraerDigitos(celdaId);
+                casilla = extraerDigitos(celdaId);
                 let objetivo = document.getElementById("info-"+celdaId[1]).textContent;
                 console.log(objetivo);
                 console.log(currentPlayer);
@@ -208,13 +211,12 @@ function disparo() {
                 console.log("no es tu turno");
             }
             console.log("Has hecho clic en la celda con id: " + celdaId);
-
         });
     });
 }
 
 function generatePlayerId(){
-    return Math.floor(Math.random() * 999) + 100; 
+    return Math.floor(Math.random() * 899) + 100; 
 }
 
 socket.addEventListener("message",function(event){
@@ -273,8 +275,8 @@ socket.addEventListener("message",function(event){
     }
 
     if(message.type === "move"){
-        let objective = message.target;
-        let move = message.move;
+        objective = message.target;
+        move = message.move;
         if(objective == username) {
             console.log("Le dispararon a "+ objective);   
         }else{
@@ -1016,6 +1018,38 @@ function buscarCoincidencia(stringBuscado) {
     return null;
 }
 
-
+function compararYAnadirHit() {
+    const info2 = document.getElementById("info-2").textContent.slice(-3);
+    const info3 = document.getElementById("info-3").textContent.slice(-3);
+    const info4 = document.getElementById("info-4").textContent.slice(-3);
+    const numeros = objective.slice(-3);
+    console.log(objective);
+    console.log(move);
+    console.log(numeros);
+    let celdaId = "";
+    let variable = "";
+    if (info2 == numeros) {
+        variable = 2;
+        celdaId = "p"+variable+"@"+move;
+        const anadir = document.getElementById(celdaId);
+        if (anadir) {
+            anadir.classList.add("hit");
+        }
+    } else if (info3 == numeros) {
+        variable = 3;
+        celdaId = "p"+variable+"@"+move;
+        const anadir = document.getElementById(celdaId);
+        if (anadir) {
+            anadir.classList.add("hit");
+        }
+    } else if (info4 == numeros) {
+        variable = 4;
+        celdaId = "p"+variable+"@"+move;
+        const anadir = document.getElementById(celdaId);
+        if (anadir) {
+            anadir.classList.add("hit");
+        }
+    }
+}
 
 generarTablaJugador1();
