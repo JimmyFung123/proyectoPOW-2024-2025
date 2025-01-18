@@ -14,10 +14,6 @@ function generateGameId() {
     return Math.random().toString(36).substring(2, 10);
 }
 
-function generatePlayerId(){
-    return Math.floor(Math.random() * 1000) + 1; 
-}
-
 function handleMessage(socket, message) {
     switch (message.type) {
         case 'create':
@@ -77,20 +73,16 @@ function handleJoinGame(socket, gameId, playerName, playerid) {
 }
 
 function empezarTemporizador(game) {
-    // Limpiar el temporizador anterior si existe
     if (game.turnTimer) {
         clearTimeout(game.turnTimer);
     }
 
-    // Iniciar un nuevo temporizador
     game.turnTimer = setTimeout(() => {
         const jugadorActual = game.players[game.turn];
         sendMessage(jugadorActual.socket, { type: 'error', message: 'Time is up! Passing turn.' });
         
-        // Pasar el turno al siguiente jugador
         game.turn = (game.turn + 1) % game.players.length;
 
-        // Notificar a todos los jugadores sobre el cambio de turno
         const currentPlayer = game.players[game.turn].nickname;
         const currentPlayerId = game.players[game.turn].playerID;
 
@@ -98,9 +90,8 @@ function empezarTemporizador(game) {
             sendMessage(player.socket, { type: 'turnChanged', gameId: game.id, currentPlayer, currentPlayerId });
         });
 
-        // Reiniciar el temporizador para el nuevo turno
         empezarTemporizador(game);
-    }, 60000); // 60 segundos
+    }, 60000);
 }
 
 function resetearTemporizador(game) {
@@ -139,9 +130,9 @@ function handleStartGame(socket, gameId) {
     });
     sendMessage(socket, { type: 'gameStarted', gameId, playerNickname, playerCount: game.players.length });
 
-    // Elegir un jugador aleatorio para el primer turno
+    
     game.turn = Math.floor(Math.random() * game.players.length);
-    // Notificar a todos los jugadores quién tiene el primer turno
+
     const currentPlayer = game.players[game.turn].nickname;
     const currentPlayerId = game.players[game.turn].playerID;
 
@@ -150,7 +141,7 @@ function handleStartGame(socket, gameId) {
     });
     sendMessage(socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId});
 
-    //empezarTemporizador(game);
+    empezarTemporizador(game);
 }
 
 function handleMove(socket, gameId, move, target) {
@@ -171,7 +162,7 @@ function handleMove(socket, gameId, move, target) {
         return;
     }
 
-    //resetearTemporizador(game);
+    resetearTemporizador(game);
 
     game.players.forEach((player) => {
         sendMessage(player.socket, { type: 'move', gameId, move, target });
@@ -208,14 +199,14 @@ function handlePlayers(socket, gameId){
             type: 'gameCallNames',
             gameId,
             playerCount: game.players.length,
-            players: playerList // Enviar la lista de jugadores
+            players: playerList 
         });
     });
     sendMessage(socket, {
         type: 'gameCallNames',
         gameId,
         playerCount: game.players.length,
-        players: playerList // Enviar la lista de jugadores
+        players: playerList 
     });
 }
 
@@ -250,8 +241,17 @@ function handleLeaveGame(socket, gameId) {
         game.players.forEach((player) =>
             sendMessage(player.socket, { type: 'playerLeft', gameId, playerCount: game.players.length, playerNickname, playerID }),
         );
-    }
+        sendMessage(socket, { type: 'playerLeft', gameId, playerCount: game.players.length, playerNickname, playerID }),
 
+        game.turn = 0; 
+
+        const currentPlayer = game.players[game.turn].nickname;
+        const currentPlayerId = game.players[game.turn].playerID;
+
+        game.players.forEach((player) => {
+            sendMessage(player.socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId });
+        });
+    }
     sendMessage(socket, { type: 'leftGame', gameId, playerNickname });
 }
 
