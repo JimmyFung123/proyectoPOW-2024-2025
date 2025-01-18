@@ -76,6 +76,38 @@ function handleJoinGame(socket, gameId, playerName) {
     sendMessage(socket, { type: 'playerJoined', gameId, playerCount: game.players.length, playerName, playerId });
 }
 
+function empezarTemporizador(game) {
+    // Limpiar el temporizador anterior si existe
+    if (game.turnTimer) {
+        clearTimeout(game.turnTimer);
+    }
+
+    // Iniciar un nuevo temporizador
+    game.turnTimer = setTimeout(() => {
+        const jugadorActual = game.players[game.turn];
+        sendMessage(jugadorActual.socket, { type: 'error', message: 'Time is up! Passing turn.' });
+        
+        // Pasar el turno al siguiente jugador
+        game.turn = (game.turn + 1) % game.players.length;
+
+        // Notificar a todos los jugadores sobre el cambio de turno
+        const currentPlayer = game.players[game.turn].nickname;
+        const currentPlayerId = game.players[game.turn].playerID;
+
+        game.players.forEach((player) => {
+            sendMessage(player.socket, { type: 'turnChanged', gameId: game.id, currentPlayer, currentPlayerId });
+        });
+
+        // Reiniciar el temporizador para el nuevo turno
+        empezarTemporizador(game);
+    }, 60000); // 60 segundos
+}
+
+function resetearTemporizador(game) {
+    clearTimeout(game.turnTimer);
+    empezarTemporizador(game);
+}
+
 function handleStartGame(socket, gameId) {
     const game = games[gameId];
     if (!game) {
@@ -108,7 +140,7 @@ function handleStartGame(socket, gameId) {
     sendMessage(socket, { type: 'gameStarted', gameId, playerNickname, playerCount: game.players.length });
 
     // Elegir un jugador aleatorio para el primer turno
-     game.turn = Math.floor(Math.random() * game.players.length);
+    game.turn = Math.floor(Math.random() * game.players.length);
     // Notificar a todos los jugadores quién tiene el primer turno
     const currentPlayer = game.players[game.turn].nickname;
     const currentPlayerId = game.players[game.turn].playerID;
@@ -117,6 +149,8 @@ function handleStartGame(socket, gameId) {
         sendMessage(player.socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId});
     });
     sendMessage(socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId});
+
+    empezarTemporizador(game);
 }
 
 function handleMove(socket, gameId, move, target) {
@@ -136,6 +170,8 @@ function handleMove(socket, gameId, move, target) {
         sendMessage(socket, { type: 'error', message: 'Not your turn' });
         return;
     }
+
+    resetearTemporizador(game);
 
     game.players.forEach((player) => {
         sendMessage(player.socket, { type: 'move', gameId, move, target });
