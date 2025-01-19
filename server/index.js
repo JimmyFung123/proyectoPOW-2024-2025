@@ -66,6 +66,8 @@ function handleNotificationLoser(socket, gameId, playerNickname, playerId){
         return;
     }
 
+    console.log(playerId);
+
     game.players.forEach((player) => {
         sendMessage(player.socket, { type: 'notificationLoser', gameId, playerNickname, playerId});
     });
@@ -334,11 +336,11 @@ function handleLeaveGame(socket, gameId) {
         delete games[gameId];
     } else {
         game.players.forEach((player) =>
-            sendMessage(player.socket, { type: 'playerLeft', gameId, playerCount: game.players.length, playerNickname, playerID }),
+            sendMessage(player.socket, { type: 'playerLeft', gameId, playerCount: game.players.length, playerNickname, playerID, start:game.started}),
         );
     }
 
-    sendMessage(socket, { type: 'leftGame', gameId, playerNickname });
+    sendMessage(socket, { type: 'leftGame', gameId, playerNickname, start:game.started });
 }
 
 function handleDisconnect(socket) {

@@ -184,11 +184,23 @@ let clasesDeBarcos = ["destroyer", "submarine", "cruiser", "battle", "aircraft"]
 let clasesDeBarcosDestruidos = [];
 
 function perdedorAnunciar(nickname,idNickname){
-    socket.send(JSON.stringify({ type: 'notifyLoser', gameId: inputId, playerName: nickname , playerId: idNickname, shipDestroyed:barcoEnviar}));
+    console.log(idNickname);
+    console.log(idjugadorLocal);
+    if(gameId == ""){
+        socket.send(JSON.stringify({ type: 'notifyLoser', gameId: inputId, playerName: nickname , playerId: idNickname}));
+    }else{
+        socket.send(JSON.stringify({ type: 'notifyLoser', gameId: gameId, playerName: nickname , playerId: idNickname}));
+    }
+    let nicknameFull = nickname+"#"+idNickname;
     const messageToBoard = document.getElementById("notice");
     messageToBoard.style.visibility = "visible";
-    messageToBoard.innerText = "El jugador " + nickname + " ha perdido";
-    console.log("El jugador " + nickname + " ha perdido");
+    messageToBoard.innerText = "El jugador " + nicknameFull + " ha perdido";
+    console.log("El jugador " + nicknameFull + " ha perdido");
+    if(gameId == ""){
+        socket.send(JSON.stringify({ type: 'leave', gameId: inputId}));
+    }else{
+        socket.send(JSON.stringify({ type: 'leave', gameId}));
+    }
 }
 
 function enviarBarcosDestruidosAlServidor(barcosDestruidos,nickname,idNickname){
@@ -400,12 +412,15 @@ socket.addEventListener("message",function(event){
             compararYAnadirHit(objective,move); 
         }
         buscarBarcosDestruidos();
+        console.log(clasesDeBarcos);
         if(!estaVacio(clasesDeBarcos)){
             console.log(clasesDeBarcos);
             enviarBarcosDestruidosAlServidor(clasesDeBarcosDestruidos,username,idjugadorLocal);
             clasesDeBarcosDestruidos = [];
         }else{
             perdedorAnunciar(username,idjugadorLocal);
+            alert("Perdiste");
+            window.location.reload();
         }
     }
 
@@ -440,7 +455,7 @@ socket.addEventListener("message",function(event){
 
     if(message.type == "notificationLoser"){
         let playerLoser = message.playerNickname;
-        let playerLoserId = message.playerID;
+        let playerLoserId = message.playerId;
         let playerLoserTotal = playerLoser+"#"+playerLoserId;
         const messageToBoard = document.getElementById("notice");
         messageToBoard.style.visibility = "visible";
@@ -452,10 +467,10 @@ socket.addEventListener("message",function(event){
         let playerLeft = message.playerNickname;
         let playerLeftId = message.playerID;
         let playerLeftTotal = playerLeft+"#"+playerLeftId;
-        const info1 = document.getElementById("info-1"); 
-        const info2 = document.getElementById("info-2");
-        const info3 = document.getElementById("info-3");
-        const info4 = document.getElementById("info-4");
+        let info1 = document.getElementById("info-1"); 
+        let info2 = document.getElementById("info-2");
+        let info3 = document.getElementById("info-3");
+        let info4 = document.getElementById("info-4");
         if(info2 || info3 || info4){
             info1 = document.getElementById("info-1").textContent;
             info2 = document.getElementById("info-2").textContent;
@@ -575,7 +590,7 @@ btnCreate.addEventListener("click",function(event){
         }else if(message.playerCount == "4" && message.type === "playerJoined"){
             const contadorJugadores = document.getElementById("player-counter");
             contadorJugadores.innerText = "4";
-        }else if(message.playerCount == "1" && message.type === "playerLeft"){
+        }else if(message.playerCount == "1" && message.type === "playerLeft" && message.start === "false"){
             const contadorJugadores = document.getElementById("player-counter");
             contadorJugadores.innerText = "1";
         }
