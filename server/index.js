@@ -44,9 +44,47 @@ function handleMessage(socket, message) {
         case 'notifyFail':
             handleNotificationFail(socket,message.gameId,message.move, message.playerName, message.autor, message.autorId);
             break
+        case 'notifyDestroy':
+            handleNotificationShipDestroyed(socket, message.gameId, message.playerName, message.playerId, message.shipDestroyed);
+            break;
+        case 'notifyLoser':
+            handleNotificationLoser(socket, message.gameId, message.playerName, message.playerId);
+            break;
         default:
             sendMessage(socket, { type: 'error', message: 'Unknown message type' });
     }
+}
+
+function handleNotificationLoser(socket, gameId, playerNickname, playerId){
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (!game.started) {
+        sendMessage(socket, { type: 'error', message: 'Game not started' });
+        return;
+    }
+
+    game.players.forEach((player) => {
+        sendMessage(player.socket, { type: 'notificationLoser', gameId, playerNickname, playerId});
+    });
+}
+
+function handleNotificationShipDestroyed(socket, gameId, playerNickname, playerId, shipDestroyed){
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (!game.started) {
+        sendMessage(socket, { type: 'error', message: 'Game not started' });
+        return;
+    }
+
+    game.players.forEach((player) => {
+        sendMessage(player.socket, { type: 'notificationDestroy', gameId, playerNickname, playerId, shipDestroyed});
+    });
 }
 
 function sendMessage(socket, message) {

@@ -180,6 +180,35 @@ let arrayPosicionesBarcos = [];
 let objective = "";
 let move = "";
 
+let clasesDeBarcos = ["destroyer", "submarine", "cruiser", "battle", "aircraft"];
+let clasesDeBarcosDestruidos = [];
+
+function perdedorAnunciar(nickname,idNickname){
+    socket.send(JSON.stringify({ type: 'notifyLoser', gameId: inputId, playerName: nickname , playerId: idNickname, shipDestroyed:barcoEnviar}));
+    const messageToBoard = document.getElementById("notice");
+    messageToBoard.style.visibility = "visible";
+    messageToBoard.innerText = "El jugador " + nickname + " ha perdido";
+    console.log("El jugador " + nickname + " ha perdido");
+}
+
+function enviarBarcosDestruidosAlServidor(barcosDestruidos,nickname,idNickname){
+    if(!barcosDestruidos || barcosDestruidos.length === 0){
+        console.log("no se murio ningun barco o se reinicio el array de barcos destruidos");
+    }else{
+        let indexDestruidos = 0;
+        indexDestruidos = barcosDestruidos.length - 1;
+        let barcoEnviar = barcosDestruidos[indexDestruidos];
+        if(gameId === ""){
+            socket.send(JSON.stringify({ type: 'notifyDestroy', gameId: inputId, playerName: nickname , playerId: idNickname, shipDestroyed:barcoEnviar}));
+        }else if(inputId === ""){
+            socket.send(JSON.stringify({ type: 'notifyDestroy', gameId: gameId, playerName: nickname , playerId: idNickname, shipDestroyed:barcoEnviar}));
+        }
+        const messageToBoard = document.getElementById("notice");
+        messageToBoard.style.visibility = "visible";
+        messageToBoard.innerText = "El jugador " + nickname+"#"+idNickname + " tiene  el "+ barcoEnviar + " destruido";
+    }
+}
+
 function extraerDigitos(cadena) {
     const penultimoDigito = cadena.charAt(cadena.length - 2);
 
@@ -302,13 +331,16 @@ socket.addEventListener("message",function(event){
             arrayDeIds.push(idJugador);
         });
         const matchIndex = arrayDeNicknames.indexOf(username);
-        document.getElementById("info-1").textContent = arrayDeNicknames[matchIndex]+"#"+arrayDeIds[matchIndex];
-        document.getElementById("info-2").textContent = arrayDeNicknames[(matchIndex + 1) % arrayDeNicknames.length]+"#"+arrayDeIds[(matchIndex + 1) % arrayDeIds.length];
+        const matchIndex2 = arrayDeIds.indexOf(idjugadorLocal);
+        if(arrayDeNicknames[matchIndex] == username && arrayDeIds[matchIndex2] == idjugadorLocal){
+            document.getElementById("info-1").textContent = arrayDeNicknames[matchIndex]+"#"+arrayDeIds[matchIndex2];
+        }
+        document.getElementById("info-2").textContent = arrayDeNicknames[(matchIndex + 1) % arrayDeNicknames.length]+"#"+arrayDeIds[(matchIndex2 + 1) % arrayDeIds.length];
         if (arrayDeNicknames.length >= 3) {
-            document.getElementById("info-3").textContent = arrayDeNicknames[(matchIndex + 2) % arrayDeNicknames.length]+"#"+arrayDeIds[(matchIndex + 2) % arrayDeIds.length];
+            document.getElementById("info-3").textContent = arrayDeNicknames[(matchIndex + 2) % arrayDeNicknames.length]+"#"+arrayDeIds[(matchIndex2 + 2) % arrayDeIds.length];
         }
         if (arrayDeNicknames.length >= 4) {
-            document.getElementById("info-4").textContent = arrayDeNicknames[(matchIndex + 3) % arrayDeNicknames.length]+"#"+arrayDeIds[(matchIndex + 3) % arrayDeIds.length];
+            document.getElementById("info-4").textContent = arrayDeNicknames[(matchIndex + 3) % arrayDeNicknames.length]+"#"+arrayDeIds[(matchIndex2 + 3) % arrayDeIds.length];
         }      
         disparo();
     }
@@ -368,6 +400,13 @@ socket.addEventListener("message",function(event){
             compararYAnadirHit(objective,move); 
         }
         buscarBarcosDestruidos();
+        if(!estaVacio(clasesDeBarcos)){
+            console.log(clasesDeBarcos);
+            enviarBarcosDestruidosAlServidor(clasesDeBarcosDestruidos,username,idjugadorLocal);
+            clasesDeBarcosDestruidos = [];
+        }else{
+            
+        }
     }
 
     if(message.type == "notificationHit"){
@@ -390,31 +429,51 @@ socket.addEventListener("message",function(event){
         messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ notifyMove + " a " + notifyObjective + " y hacia el mar";
     }
 
+    if(message.type == "notificationDestroy"){
+        let notifyNickname = message.playerNickname;
+        let notifyIdNickname = message.playerId;
+        let notifyShip = message.shipDestroyed;
+        const messageToBoard = document.getElementById("notice");
+        messageToBoard.style.visibility = "visible";
+        messageToBoard.innerText = "El jugador " + notifyNickname+"#"+notifyIdNickname + " tiene  el "+ notifyShip + " destruido";
+    }
+
+    if(message.type == "notificationLoser"){
+        let playerLoser = message.playerNickname;
+        let playerLoserId = message.playerID;
+        let playerLoserTotal = playerLoser+"#"+playerLoserId;
+        const messageToBoard = document.getElementById("notice");
+        messageToBoard.style.visibility = "visible";
+        messageToBoard.innerText = "El jugador " +  playerLoserTotal + " ha perdido";
+        console.log("El jugador " +  playerLoserTotal + " ha perdido");
+    }
+
     if(message.type == "playerLeft"){
         let playerLeft = message.playerNickname;
         let playerLeftId = message.playerID;
         let playerLeftTotal = playerLeft+"#"+playerLeftId;
-        const info1 = document.getElementById("info-1").textContent; 
-        const info2 = document.getElementById("info-2").textContent;
-        const info3 = document.getElementById("info-3").textContent;
-        const info4 = document.getElementById("info-4").textContent;
-        console
-        if(info1 == playerLeftTotal){
-            const desactivar = document.getElementsById("p1");
-            desactivar.style.visibility = "hidden";
-            debugger;
-        }else if(info2 == playerLeftTotal){
-            const desactivar = document.getElementById("p2");
-            desactivar.style.visibility = "hidden";
-            debugger;
-        }else if(info3 == playerLeftTotal){
-            const desactivar = document.getElementById("p3");
-            desactivar.style.visibility = "hidden";
-            debugger;
-        }else if(info4 == playerLeftTotal){
-            const desactivar = document.getElementById("p4");
-            desactivar.style.visibility = "hidden";
-            debugger;
+        const info1 = document.getElementById("info-1"); 
+        const info2 = document.getElementById("info-2");
+        const info3 = document.getElementById("info-3");
+        const info4 = document.getElementById("info-4");
+        if(info2 || info3 || info4){
+            info1 = document.getElementById("info-1").textContent;
+            info2 = document.getElementById("info-2").textContent;
+            info3 = document.getElementById("info-3").textContent;
+            info4 = document.getElementById("info-4").textContent;
+            if(info1 == playerLeftTotal && info1){
+                const desactivar = document.getElementsById("p1");
+                desactivar.style.visibility = "hidden";
+            }else if(info2 == playerLeftTotal && info2){
+                const desactivar = document.getElementById("p2");
+                desactivar.style.visibility = "hidden";
+            }else if(info3 == playerLeftTotal && info3){
+                const desactivar = document.getElementById("p3");
+                desactivar.style.visibility = "hidden";
+            }else if(info4 == playerLeftTotal && info4){
+                const desactivar = document.getElementById("p4");
+                desactivar.style.visibility = "hidden";
+            }
         }
     }
 
@@ -1133,9 +1192,6 @@ function buscarCoincidencia(stringBuscado) {
     return null;
 }
 
-let clasesDeBarcos = ["destroyer", "submarine", "cruiser", "battle", "aircraft"];
-let clasesDeBarcosDestruidos = [];
-
 function buscarBarcosDestruidos() {
     const celdasOcupadas = document.querySelectorAll(".occupied");
     let barcoEncontrado = false;
@@ -1151,7 +1207,7 @@ function buscarBarcosDestruidos() {
         if (barcoEncontrado && !vivo) {
             console.log(`Barco ${clase} esta destruido`);
             clasesDeBarcos = clasesDeBarcos.filter(item => item !== clase);
-            clasesDeBarcosDestruidos = clasesDeBarcosDestruidos.push(clase);
+            clasesDeBarcosDestruidos.push(clase);
             console.log(clasesDeBarcosDestruidos);
         }
         vivo = false;
