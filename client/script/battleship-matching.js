@@ -1134,6 +1134,7 @@ function buscarCoincidencia(stringBuscado) {
 }
 
 let clasesDeBarcos = ["destroyer", "submarine", "cruiser", "battle", "aircraft"];
+let clasesDeBarcosDestruidos = [];
 
 function buscarBarcosDestruidos() {
     const celdasOcupadas = document.querySelectorAll(".occupied");
@@ -1150,10 +1151,16 @@ function buscarBarcosDestruidos() {
         if (barcoEncontrado && !vivo) {
             console.log(`Barco ${clase} esta destruido`);
             clasesDeBarcos = clasesDeBarcos.filter(item => item !== clase);
+            clasesDeBarcosDestruidos = clasesDeBarcosDestruidos.push(clase);
+            console.log(clasesDeBarcosDestruidos);
         }
         vivo = false;
         barcoEncontrado = false;
     });
+}
+
+function estaVacio(array) {
+    return Array.isArray(array) && array.length === 0;
 }
 
 generarTablaJugador1();
