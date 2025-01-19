@@ -823,6 +823,7 @@ function cambioDeEscenario(){
 
     etiquetasSection = document.createElement("section");
     etiquetasSection.setAttribute("class","player-1 power ups section");
+    etiquetasSection.setAttribute("id","powers");
 
     etiquetasContent = document.createElement("h2");
     etiquetasContent.innerHTML = "Special Attacks points:<span id='MisPuntos' >0</span>";
@@ -1331,7 +1332,6 @@ function comprobarLabel(ultimosTresCaracteres) {
 }
 
 let clasesBarcosFastRepair = clasesDeBarcos;
-
 
 function FastRepair() {
     const celdasOcupadas = document.querySelectorAll('.grid.occupied');
