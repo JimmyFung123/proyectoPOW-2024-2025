@@ -245,9 +245,6 @@ function disparo() {
             if(username+"#"+idjugadorLocal === currentPlayer+"#"+currentPlayerId){
                 casilla = extraerDigitos(celdaId);
                 let objetivo = document.getElementById("info-"+celdaId[1]).textContent;
-                console.log(objetivo);
-                console.log(currentPlayer);
-                console.log(casilla);
                 if(gameId === ""){
                     socket.send(JSON.stringify({ type: 'move', gameId: inputId, move: casilla , playerName: objetivo, autor:currentPlayer, autorId:currentPlayerId}));
                 }else if(inputId === ""){ 
@@ -337,23 +334,43 @@ socket.addEventListener("message",function(event){
         objective = message.target;
         move = message.move;
         let jugadorAutor = message.autor;
-        if(objective == username) {
-            console.log("Le dispararon a "+ objective);
+        let usernameConId = username+"#"+idjugadorLocal;
+        console.log(usernameConId);
+        console.log(username);
+        if(objective == usernameConId) {
+            console.log("me dispararon");
             compararYAnadirHit(objective,move);   
+            const resultado = buscarCoincidencia(move);
+            console.log(resultado);
+            if (resultado) {
+                if(gameId === ""){
+                    socket.send(JSON.stringify({ type: 'notifyHit', gameId: inputId, move: move , playerName: objective, autor:jugadorAutor}));
+                }else if(inputId === ""){
+                    socket.send(JSON.stringify({ type: 'notifyHit', gameId: gameId, move: move , playerName: objective, autor:jugadorAutor}));
+                }
+                const messageToBoard = document.getElementById("notice");
+                messageToBoard.style.visibility = "visible";
+                messageToBoard.innerText = "El jugador " + jugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y dio en un barco";
+            } else {
+                const messageToBoard = document.getElementById("notice");
+                messageToBoard.style.visibility = "visible";
+                messageToBoard.innerText = "El jugador " + jugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y cayo al agua";
+            }
         }else{
             console.log("Le dispararon a "+ objective);
+            console.log("no me dispararon");
             compararYAnadirHit(objective,move); 
         }
-        const resultado = buscarCoincidencia(move);
-        if (resultado) {
-            const messageToBoard = document.getElementById("notice");
-            messageToBoard.style.visibility = "visible";
-            messageToBoard.innerText = "El jugador " + jugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y dio en un barco";
-        } else {
-            const messageToBoard = document.getElementById("notice");
-            messageToBoard.style.visibility = "visible";
-            messageToBoard.innerText = "El jugador " + jugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y cayo al agua";
-        }
+        
+    }
+
+    if(message.type == "notificationHit"){
+        let notifyObjective = message.target;
+        let notifyMove = message.move;
+        let jugadorAutor = message.autor;
+        const messageToBoard = document.getElementById("notice");
+        messageToBoard.style.visibility = "visible";
+        messageToBoard.innerText = "El jugador " + jugadorAutor + " ha hecho un disparo en "+ notifyMove + " a " + notifyObjective + " y dio en un barco";
     }
 
     if(message.type == "playerLeft"){
@@ -1091,6 +1108,27 @@ function buscarCoincidencia(stringBuscado) {
         }
     }
     return null;
+}
+
+
+function buscarBarcosDestruidos() {
+    const clasesDeBarcos = ["destroyer", "submarine", "cruiser", "battleship", "aircraft"];
+    const celdasOcupadas = document.querySelectorAll(".occupied");
+    let barcoEncontrado = false;
+    let vivo = false;
+    clasesDeBarcos.forEach(clase => {
+        celdasOcupadas.forEach(celda => {
+            if (celda.classList.contains(clase) && celda.classList.contains("hit")) {
+                barcoEncontrado = true;
+            } else {
+                barcoEncontrado = false;
+                vivo = true;
+            }
+        });
+        if (barcoEncontrado && !vivo) {
+            console.log(`Barco ${clase} esta destruido`);
+        }
+    });
 }
 
 generarTablaJugador1();

@@ -38,6 +38,9 @@ function handleMessage(socket, message) {
         case 'listAllPlayers':
             handlePlayers(socket,message.gameId);
             break;
+        case 'notifyHit':
+            handleNotificationHit(socket,message.gameId, message.move, message.playerName, message.autor,);
+            break;
         default:
             sendMessage(socket, { type: 'error', message: 'Unknown message type' });
     }
@@ -226,6 +229,23 @@ function handlePlayers(socket, gameId){
         playerCount: game.players.length,
         players: playerList 
     });
+}
+
+function handleNotificationHit(socket, gameId, move, target, autor){
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (!game.started) {
+        sendMessage(socket, { type: 'error', message: 'Game not started' });
+        return;
+    }
+
+    game.players.forEach((player) => {
+        sendMessage(player.socket, { type: 'notificationHit', gameId, move, target, autor });
+    });
+
 }
 
 function handleLeaveGame(socket, gameId) {
