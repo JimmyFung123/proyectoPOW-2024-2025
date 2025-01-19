@@ -173,6 +173,8 @@ let idjugadorLocal = "";
 
 let username = "No tiene nombre";
 
+let puntosDelJugador = 0;
+
 const barcosArray = ["destroyer","submarine","cruiser","battle","aircraft"];
 
 let arrayPosicionesBarcos = [];
@@ -406,6 +408,8 @@ socket.addEventListener("message",function(event){
                 messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y hacia el mar";
                 const label = comprobarLabel(objective.slice(-3));
                 document.getElementById("p"+label+"@"+move).classList.add('miss');
+                puntosDelJugador = puntosDelJugador + 1;
+                document.getElementById("MisPuntos").textContent = puntosDelJugador;
             }
         }else{
             console.log("Le dispararon a "+ objective);
@@ -434,6 +438,10 @@ socket.addEventListener("message",function(event){
         messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ notifyMove + " a " + notifyObjective + " y dio en un barco";
         const label = comprobarLabel(objective.slice(-3));
         document.getElementById("p"+label+"@"+move).classList.add('hit');
+        if (idjugadorAutor == idjugadorLocal){
+            puntosDelJugador = puntosDelJugador + 2;
+            document.getElementById("MisPuntos").textContent = puntosDelJugador;
+        }
     }
 
     if(message.type == "notificationFail"){
@@ -446,6 +454,10 @@ socket.addEventListener("message",function(event){
         messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ notifyMove + " a " + notifyObjective + " y hacia el mar";
         const label = comprobarLabel(objective.slice(-3));
         document.getElementById("p"+label+"@"+move).classList.add('miss');
+        if (idjugadorAutor == idjugadorLocal){
+            puntosDelJugador = puntosDelJugador + 1;
+            document.getElementById("MisPuntos").textContent = puntosDelJugador;
+        }
     }
 
     if(message.type == "notificationDestroy"){
@@ -531,7 +543,7 @@ boton.addEventListener("click",function(event){
     if(input.value){
         const barcos = document.querySelectorAll(".type");
         let cuentaFinal = revisarLosBarcos(barcos,barcosArray);
-        if(cuentaFinal == 5){
+        if(cuentaFinal == 0){
             arrayPosicionesBarcos = buscarCeldasPorBarcos();
             console.log(arrayPosicionesBarcos);
             username = input.value.trim();
@@ -543,18 +555,6 @@ boton.addEventListener("click",function(event){
         }
     }
 })
-
-document.addEventListener("DOMContentLoaded", function() {
-    const div = document.getElementById("p2@a1");
-
-    if (div) {
-        div.addEventListener("click", function(event) {
-            const celdaId = event.target.id; // Obtiene el id de la celda (td) que contiene el div
-            console.log("Has hecho clic en el div dentro de la celda con id: " + celdaId);
-            // Aquí puedes añadir la lógica que necesitas cuando se hace clic
-        });
-    }
-});
 
 function revisarLosBarcos(elementos, barcosArray) {
     let cantidad = 0;
@@ -812,7 +812,7 @@ function cambioDeEscenario(){
     etiquetasSection.setAttribute("class","player-1 power ups section");
 
     etiquetasContent = document.createElement("h2");
-    etiquetasContent.innerHTML = "Special Attacks points:<span>0</span>";
+    etiquetasContent.innerHTML = "Special Attacks points:<span id='MisPuntos' >0</span>";
     etiquetasSection.appendChild(etiquetasContent);
 
     etiquetasContent = document.createElement("ul");
