@@ -393,22 +393,28 @@ socket.addEventListener("message",function(event){
     if(message.type == "playerLeft"){
         let playerLeft = message.playerNickname;
         let playerLeftId = message.playerID;
-        const info1 = document.getElementById("info-1").textContent.slice(-3); 
-        const info2 = document.getElementById("info-2").textContent.slice(-3);
-        const info3 = document.getElementById("info-3").textContent.slice(-3);
-        const info4 = document.getElementById("info-4").textContent.slice(-3);
-        if(info1 == playerLeft+"#"+playerLeftId){
-            const desactivar = document.getElementsByClassName("the-player-1");
+        let playerLeftTotal = playerLeft+"#"+playerLeftId;
+        const info1 = document.getElementById("info-1").textContent; 
+        const info2 = document.getElementById("info-2").textContent;
+        const info3 = document.getElementById("info-3").textContent;
+        const info4 = document.getElementById("info-4").textContent;
+        console
+        if(info1 == playerLeftTotal){
+            const desactivar = document.getElementsById("p1");
             desactivar.style.visibility = "hidden";
-        }else if(info2 == playerLeft+"#"+playerLeftId){
+            debugger;
+        }else if(info2 == playerLeftTotal){
             const desactivar = document.getElementById("p2");
             desactivar.style.visibility = "hidden";
-        }else if(info3 == playerLeft+"#"+playerLeftId){
+            debugger;
+        }else if(info3 == playerLeftTotal){
             const desactivar = document.getElementById("p3");
             desactivar.style.visibility = "hidden";
-        }else if(info4 == playerLeft+"#"+playerLeftId){
-            const desactivar = document.getElementById("p3");
+            debugger;
+        }else if(info4 == playerLeftTotal){
+            const desactivar = document.getElementById("p4");
             desactivar.style.visibility = "hidden";
+            debugger;
         }
     }
 
