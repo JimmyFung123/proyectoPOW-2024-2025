@@ -218,7 +218,7 @@ ul{
     grid-column: 3/4; 
     grid-row: 1/2;
     width: 350px;
-    height: 115px;
+    height: 150px;
     background-color: aqua;
     border: solid black 5px;
     top: 48px;
@@ -244,6 +244,13 @@ ul{
 }
 
 .notice{
+    position: relative;
+    top: 40px;
+    left: 5px;
+    visibility: hidden;
+}
+
+.turn{
     position: relative;
     top: 20px;
     left: 5px;
@@ -437,6 +444,7 @@ ul{
     text-indent:150%;
     white-space:nowrap;
     overflow:hidden;
+    position: relative;
 }
 
 .type.aircraft.title-1{
@@ -479,7 +487,7 @@ ul{
     position: relative;
     pointer-events: none;
     color: red;
-    font-size: 5px;
+    font-size: 24px;
     text-align: center;
     line-height: 100px; 
 }
@@ -491,5 +499,27 @@ ul{
     left: 50%;
     transform: translate(-50%, -50%);
     color: red; 
-    font-size: 36px; 
+    font-size: 30px; 
 }
+
+.no-click.type.title-1{
+    background-color: red;
+}
+
+.no-click.type.title-2{
+    background-color: red;
+}
+
+.no-click.type.title-3{
+    background-color: red;
+}
+
+.no-click.type.title-4{
+    background-color: red;
+}
+
+.no-click.type.title-5{
+    background-color: red;
+}
+
+

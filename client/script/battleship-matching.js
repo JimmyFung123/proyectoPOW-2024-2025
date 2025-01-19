@@ -320,6 +320,15 @@ socket.addEventListener("message",function(event){
         currentPlayer = message.currentPlayer; 
         currentPlayerId = message.currentPlayerId; 
         console.log(`Es el turno de: ${currentPlayer}`);
+        if(username == currentPlayer){
+            const messageToBoard = document.getElementById("noticeTurn");
+            messageToBoard.style.visibility = "visible";
+            messageToBoard.innerText = "Es tu turno ";
+        }else{
+            const messageToBoard = document.getElementById("noticeTurn");
+            messageToBoard.innerText = "No es tu turno ";
+            messageToBoard.style.visibility = "visible";
+        }
         const messageToBoard = document.getElementById("message");
         messageToBoard.innerText = "Es el turno de " + currentPlayer + "#" + currentPlayerId;
     }
@@ -344,6 +353,28 @@ socket.addEventListener("message",function(event){
             const messageToBoard = document.getElementById("notice");
             messageToBoard.style.visibility = "visible";
             messageToBoard.innerText = "El jugador " + jugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y cayo al agua";
+        }
+    }
+
+    if(message.type == "playerLeft"){
+        let playerLeft = message.playerNickname;
+        let playerLeftId = message.playerID;
+        const info1 = document.getElementById("info-1").textContent.slice(-3); 
+        const info2 = document.getElementById("info-2").textContent.slice(-3);
+        const info3 = document.getElementById("info-3").textContent.slice(-3);
+        const info4 = document.getElementById("info-4").textContent.slice(-3);
+        if(info1 == playerLeft+"#"+playerLeftId){
+            const desactivar = document.getElementsByClassName("the-player-1");
+            desactivar.style.visibility = "hidden";
+        }else if(info2 == playerLeft+"#"+playerLeftId){
+            const desactivar = document.getElementById("p2");
+            desactivar.style.visibility = "hidden";
+        }else if(info3 == playerLeft+"#"+playerLeftId){
+            const desactivar = document.getElementById("p3");
+            desactivar.style.visibility = "hidden";
+        }else if(info4 == playerLeft+"#"+playerLeftId){
+            const desactivar = document.getElementById("p3");
+            desactivar.style.visibility = "hidden";
         }
     }
 
@@ -485,8 +516,6 @@ btnJoinConfirm.addEventListener("click",function(event){
             }else{
                 joined.style.visibility = 'hidden';
                 matching.style.visibility = 'visible';
-                
-                
             }
         });
     }
@@ -629,6 +658,12 @@ function cambioDeEscenario(){
     etiquetasContent.setAttribute("class","message radio");
     etiquetasContent.setAttribute("id","message");
     etiquetasContent.innerText = "no message available";
+    etiquetasSection.appendChild(etiquetasContent);
+
+    etiquetasContent = document.createElement("p");
+    etiquetasContent.setAttribute("class","turn");
+    etiquetasContent.setAttribute("id","noticeTurn");
+    etiquetasContent.innerText = "no notice available";
     etiquetasSection.appendChild(etiquetasContent);
 
     etiquetasContent = document.createElement("p");
