@@ -184,6 +184,9 @@ let move = "";
 
 let clasesDeBarcos = ["destroyer", "submarine", "cruiser", "battle", "aircraft"];
 let clasesDeBarcosDestruidos = [];
+let arrayDeBarcosArreglados = [];
+
+let turnosDelJugador = 0;
 
 function perdedorAnunciar(nickname,idNickname){
     console.log(idNickname);
@@ -368,6 +371,11 @@ socket.addEventListener("message",function(event){
                 const button5 = document.getElementById('button-5');
                 button5.addEventListener('click', FastRepair());
                 document.getElementById("MisPuntos").textContent = puntosDelJugador;
+                if(gameId === ""){
+                    socket.send(JSON.stringify({ type: 'notifyHit', gameId: inputId, move: move , playerName: objective, autor:jugadorAutor,autorId:idjugadorAutor}));
+                }else if(inputId === ""){
+                    socket.send(JSON.stringify({ type: 'notifyHit', gameId: gameId, move: move , playerName: objective, autor:jugadorAutor,autorId:idjugadorAutor}));
+                }
             }
         }else{
             const messageToBoard = document.getElementById("noticeTurn");
@@ -1323,11 +1331,16 @@ function comprobarLabel(ultimosTresCaracteres) {
 }
 
 let clasesBarcosFastRepair = clasesDeBarcos;
+
+
 function FastRepair() {
     const celdasOcupadas = document.querySelectorAll('.grid.occupied');
     celdasOcupadas.forEach(celda => {
         const tieneBarco = clasesBarcosFastRepair.some(clase => celda.classList.contains(clase));
         if (tieneBarco) {
+            const messageToBoard = document.getElementById("notice");
+            messageToBoard.style.visibility = "visible";
+            messageToBoard.innerText = "Elige un barco a reparar y sino dispara al enemigo";
             celda.addEventListener('click', () => {
                 let claseBarcoEncontrada = null;
                 for (const clase of clasesBarcosFastRepair) {
@@ -1350,7 +1363,9 @@ function FastRepair() {
                             if (!indicesAleatorios.includes(indice) && celdaAleatoria.classList.contains('no-click') && celdaAleatoria.classList.contains('hit')) {
                                 indicesAleatorios.push(indice);
                             }
+
                         }
+                        arrayDeBarcosArreglados = indicesAleatorios;
                         indicesAleatorios.forEach(indice => {
                             const celdaDestruida = celdasConBarco[indice];
                             celdaDestruida.classList.remove('no-click', 'hit');
