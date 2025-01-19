@@ -201,6 +201,7 @@ function perdedorAnunciar(nickname,idNickname){
     }else{
         socket.send(JSON.stringify({ type: 'leave', gameId}));
     }
+    mostrarMensajeExito();
 }
 
 function enviarBarcosDestruidosAlServidor(barcosDestruidos,nickname,idNickname){
@@ -419,8 +420,7 @@ socket.addEventListener("message",function(event){
             clasesDeBarcosDestruidos = [];
         }else{
             perdedorAnunciar(username,idjugadorLocal);
-            alert("Perdiste");
-            window.location.reload();
+            mostrarMensajeExito();
         }
     }
 
@@ -490,6 +490,17 @@ socket.addEventListener("message",function(event){
                 desactivar.style.visibility = "hidden";
             }
         }
+    }
+
+    if(message.type == "playerLeft"  &&  message.playerCount == "1"){
+        const playerList = message.players;
+        console.log(playerList);
+        const lastPlayer = playerList[0];
+        let lastPlayerTotal = lastPlayer.nickname+"#"+lastPlayer.playerID;
+        const messageToBoard = document.getElementById("notice");
+        messageToBoard.style.visibility = "visible";
+        messageToBoard.innerText = "El jugador " +  lastPlayerTotal + " ha ganado";
+        mostrarMensajeExito2();
     }
 
     console.log("Received message:",message);
@@ -1235,6 +1246,58 @@ function buscarBarcosDestruidos() {
 
 function estaVacio(array) {
     return Array.isArray(array) && array.length === 0;
+}
+
+function mostrarMensajeExito() {
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-box';
+
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Perdiste';
+
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove();
+        window.location.reload();  
+    });
+
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(okButton);
+
+    overlay.appendChild(messageBox);
+
+    document.body.appendChild(overlay);
+}
+
+function mostrarMensajeExito2() {
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-box';
+
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Ganaste';
+
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove();
+        window.location.reload();  
+    });
+
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(okButton);
+
+    overlay.appendChild(messageBox);
+
+    document.body.appendChild(overlay);
 }
 
 generarTablaJugador1();

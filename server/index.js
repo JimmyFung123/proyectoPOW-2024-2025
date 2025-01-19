@@ -335,8 +335,12 @@ function handleLeaveGame(socket, gameId) {
     if (game.players.length === 0) {
         delete games[gameId];
     } else {
+        const playerList = game.players.map(player => ({
+            playerID: player.playerID,
+            nickname: player.nickname
+        }));
         game.players.forEach((player) =>
-            sendMessage(player.socket, { type: 'playerLeft', gameId, playerCount: game.players.length, playerNickname, playerID, start:game.started}),
+            sendMessage(player.socket, { type: 'playerLeft', gameId, playerCount: game.players.length, playerNickname, playerID, start:game.started, players: playerList}),
         );
     }
 
