@@ -1110,9 +1110,9 @@ function buscarCoincidencia(stringBuscado) {
     return null;
 }
 
+let clasesDeBarcos = ["destroyer", "submarine", "cruiser", "battle", "aircraft"];
 
 function buscarBarcosDestruidos() {
-    const clasesDeBarcos = ["destroyer", "submarine", "cruiser", "battle", "aircraft"];
     const celdasOcupadas = document.querySelectorAll(".occupied");
     let barcoEncontrado = false;
     let vivo = false;
@@ -1120,13 +1120,13 @@ function buscarBarcosDestruidos() {
         celdasOcupadas.forEach(celda => {
             if (celda.classList.contains(clase) && celda.classList.contains("hit")) {
                 barcoEncontrado = true
-            } else {
+            } else if (celda.classList.contains(clase)){
                 vivo = true;
             }
         });
         if (barcoEncontrado && !vivo) {
             console.log(`Barco ${clase} esta destruido`);
-            vivo = false;
+            clasesDeBarcos = clasesDeBarcos.filter(item => item !== clase);
         }
         vivo = false;
         barcoEncontrado = false;
