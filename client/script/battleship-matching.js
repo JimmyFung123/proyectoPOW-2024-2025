@@ -334,6 +334,7 @@ socket.addEventListener("message",function(event){
         objective = message.target;
         move = message.move;
         let jugadorAutor = message.autor;
+        let idjugadorAutor = message.autorId;
         let usernameConId = username+"#"+idjugadorLocal;
         console.log(usernameConId);
         console.log(username);
@@ -344,17 +345,22 @@ socket.addEventListener("message",function(event){
             console.log(resultado);
             if (resultado) {
                 if(gameId === ""){
-                    socket.send(JSON.stringify({ type: 'notifyHit', gameId: inputId, move: move , playerName: objective, autor:jugadorAutor}));
+                    socket.send(JSON.stringify({ type: 'notifyHit', gameId: inputId, move: move , playerName: objective, autor:jugadorAutor,autorId:idjugadorAutor}));
                 }else if(inputId === ""){
-                    socket.send(JSON.stringify({ type: 'notifyHit', gameId: gameId, move: move , playerName: objective, autor:jugadorAutor}));
+                    socket.send(JSON.stringify({ type: 'notifyHit', gameId: gameId, move: move , playerName: objective, autor:jugadorAutor,autorId:idjugadorAutor}));
                 }
                 const messageToBoard = document.getElementById("notice");
                 messageToBoard.style.visibility = "visible";
-                messageToBoard.innerText = "El jugador " + jugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y dio en un barco";
+                messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y dio en un barco";
             } else {
+                if(gameId === ""){
+                    socket.send(JSON.stringify({ type: 'notifyFail', gameId: inputId, move: move , playerName: objective, autor:jugadorAutor,autorId:idjugadorAutor}));
+                }else if(inputId === ""){
+                    socket.send(JSON.stringify({ type: 'notifyFail', gameId: gameId, move: move , playerName: objective, autor:jugadorAutor,autorId:idjugadorAutor}));
+                }
                 const messageToBoard = document.getElementById("notice");
                 messageToBoard.style.visibility = "visible";
-                messageToBoard.innerText = "El jugador " + jugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y cayo al agua";
+                messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y cayo al agua";
             }
         }else{
             console.log("Le dispararon a "+ objective);
@@ -368,9 +374,20 @@ socket.addEventListener("message",function(event){
         let notifyObjective = message.target;
         let notifyMove = message.move;
         let jugadorAutor = message.autor;
+        let idjugadorAutor = message.autorId;
         const messageToBoard = document.getElementById("notice");
         messageToBoard.style.visibility = "visible";
-        messageToBoard.innerText = "El jugador " + jugadorAutor + " ha hecho un disparo en "+ notifyMove + " a " + notifyObjective + " y dio en un barco";
+        messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ notifyMove + " a " + notifyObjective + " y dio en un barco";
+    }
+
+    if(message.type == "notificationFail"){
+        let notifyObjective = message.target;
+        let notifyMove = message.move;
+        let jugadorAutor = message.autor;
+        let idjugadorAutor = message.autorId;
+        const messageToBoard = document.getElementById("notice");
+        messageToBoard.style.visibility = "visible";
+        messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ notifyMove + " a " + notifyObjective + " y hacia el mar";
     }
 
     if(message.type == "playerLeft"){

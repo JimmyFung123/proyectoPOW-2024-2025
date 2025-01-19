@@ -39,8 +39,11 @@ function handleMessage(socket, message) {
             handlePlayers(socket,message.gameId);
             break;
         case 'notifyHit':
-            handleNotificationHit(socket,message.gameId, message.move, message.playerName, message.autor,);
+            handleNotificationHit(socket,message.gameId, message.move, message.playerName, message.autor, message.autorId);
             break;
+        case 'notifyFail':
+            handleNotificationFail(socket,message.gameId,message.move, message.playerName, message.autor, message.autorId);
+            break
         default:
             sendMessage(socket, { type: 'error', message: 'Unknown message type' });
     }
@@ -231,7 +234,7 @@ function handlePlayers(socket, gameId){
     });
 }
 
-function handleNotificationHit(socket, gameId, move, target, autor){
+function handleNotificationHit(socket, gameId, move, target, autor, autorId){
     const game = games[gameId];
     if (!game) {
         sendMessage(socket, { type: 'error', message: 'Game not found' });
@@ -243,9 +246,25 @@ function handleNotificationHit(socket, gameId, move, target, autor){
     }
 
     game.players.forEach((player) => {
-        sendMessage(player.socket, { type: 'notificationHit', gameId, move, target, autor });
+        sendMessage(player.socket, { type: 'notificationHit', gameId, move, target, autor, autorId });
     });
 
+}
+
+function handleNotificationFail(socket, gameId, move, target, autor, autorId){
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (!game.started) {
+        sendMessage(socket, { type: 'error', message: 'Game not started' });
+        return;
+    }
+
+    game.players.forEach((player) => {
+        sendMessage(player.socket, { type: 'notificationFail', gameId, move, target, autor, autorId });
+    });
 }
 
 function handleLeaveGame(socket, gameId) {

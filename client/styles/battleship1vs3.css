@@ -217,7 +217,7 @@ ul{
     position: relative;
     grid-column: 3/4; 
     grid-row: 1/2;
-    width: 350px;
+    width: 370px;
     height: 160px;
     background-color: aqua;
     border: solid black 5px;
