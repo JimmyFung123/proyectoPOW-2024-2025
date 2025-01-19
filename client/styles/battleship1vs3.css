@@ -448,23 +448,23 @@ ul{
 }
 
 .type.aircraft.title-1{
-    background-position:21px calc(var(--position-height)*-0);
+    background-position: 5px -2px;
 }
 
 .type.aircraft.title-2{
-    background-position:-5px calc(var(--position-height)*0);
+    background-position: -10px -2px;
 }
 
 .type.aircraft.title-3{
-    background-position:-17px calc(var(--position-height)*0);
+    background-position: -20px -2px;
 }
 
 .type.aircraft.title-4{
-    background-position:-30px calc(var(--position-height)*0);
+    background-position: -30px -2px;
 }
 
 .type.aircraft.title-5{
-    background-position:-57px calc(var(--position-height)*0);
+    background-position: -40px -2px;
 }
 
 .type.aircraft.vertical{
