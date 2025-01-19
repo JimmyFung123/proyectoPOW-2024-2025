@@ -361,7 +361,7 @@ socket.addEventListener("message",function(event){
             console.log("no me dispararon");
             compararYAnadirHit(objective,move); 
         }
-        
+        buscarBarcosDestruidos();
     }
 
     if(message.type == "notificationHit"){
@@ -1112,22 +1112,24 @@ function buscarCoincidencia(stringBuscado) {
 
 
 function buscarBarcosDestruidos() {
-    const clasesDeBarcos = ["destroyer", "submarine", "cruiser", "battleship", "aircraft"];
+    const clasesDeBarcos = ["destroyer", "submarine", "cruiser", "battle", "aircraft"];
     const celdasOcupadas = document.querySelectorAll(".occupied");
     let barcoEncontrado = false;
     let vivo = false;
     clasesDeBarcos.forEach(clase => {
         celdasOcupadas.forEach(celda => {
             if (celda.classList.contains(clase) && celda.classList.contains("hit")) {
-                barcoEncontrado = true;
+                barcoEncontrado = true
             } else {
-                barcoEncontrado = false;
                 vivo = true;
             }
         });
         if (barcoEncontrado && !vivo) {
             console.log(`Barco ${clase} esta destruido`);
+            vivo = false;
         }
+        vivo = false;
+        barcoEncontrado = false;
     });
 }
 
