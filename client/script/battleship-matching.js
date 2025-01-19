@@ -405,7 +405,7 @@ socket.addEventListener("message",function(event){
             enviarBarcosDestruidosAlServidor(clasesDeBarcosDestruidos,username,idjugadorLocal);
             clasesDeBarcosDestruidos = [];
         }else{
-            
+            perdedorAnunciar(username,idjugadorLocal);
         }
     }
 
@@ -501,7 +501,7 @@ boton.addEventListener("click",function(event){
     if(input.value){
         const barcos = document.querySelectorAll(".type");
         let cuentaFinal = revisarLosBarcos(barcos,barcosArray);
-        if(cuentaFinal == 0){
+        if(cuentaFinal == 5){
             arrayPosicionesBarcos = buscarCeldasPorBarcos();
             console.log(arrayPosicionesBarcos);
             username = input.value.trim();
@@ -575,6 +575,9 @@ btnCreate.addEventListener("click",function(event){
         }else if(message.playerCount == "4" && message.type === "playerJoined"){
             const contadorJugadores = document.getElementById("player-counter");
             contadorJugadores.innerText = "4";
+        }else if(message.playerCount == "1" && message.type === "playerLeft"){
+            const contadorJugadores = document.getElementById("player-counter");
+            contadorJugadores.innerText = "1";
         }
         btnCancel.addEventListener("click",function(event){
             event.preventDefault();
