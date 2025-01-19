@@ -364,6 +364,11 @@ socket.addEventListener("message",function(event){
             const messageToBoard = document.getElementById("noticeTurn");
             messageToBoard.style.visibility = "visible";
             messageToBoard.innerText = "Es tu turno ";
+            if(puntosDelJugador >= 10){
+                const button5 = document.getElementById('button-5');
+                button5.addEventListener('click', FastRepair());
+                document.getElementById("MisPuntos").textContent = puntosDelJugador;
+            }
         }else{
             const messageToBoard = document.getElementById("noticeTurn");
             messageToBoard.innerText = "No es tu turno ";
@@ -832,6 +837,7 @@ function cambioDeEscenario(){
         etiquetasListar.setAttribute("class",powerUps[num]);
         let etiquetasEnListar = document.createElement("button");
         etiquetasEnListar.setAttribute("class","power-up-buttons");
+        etiquetasEnListar.setAttribute("id","button-"+i);
         etiquetasEnListar.innerHTML = powerType[num];
         let etiquetasSpan = document.createElement("span");
         etiquetasSpan.setAttribute("class","score");
@@ -1316,4 +1322,49 @@ function comprobarLabel(ultimosTresCaracteres) {
     return null; 
 }
 
+let clasesBarcosFastRepair = clasesDeBarcos;
+function FastRepair() {
+    const celdasOcupadas = document.querySelectorAll('.grid.occupied');
+    celdasOcupadas.forEach(celda => {
+        const tieneBarco = clasesBarcosFastRepair.some(clase => celda.classList.contains(clase));
+        if (tieneBarco) {
+            celda.addEventListener('click', () => {
+                let claseBarcoEncontrada = null;
+                for (const clase of clasesBarcosFastRepair) {
+                    if (celda.classList.contains(clase)) {
+                        claseBarcoEncontrada = clase;
+                        break; 
+                    }
+                }
+                if (claseBarcoEncontrada) {
+                    const celdasConBarco = document.querySelectorAll(`.grid.${claseBarcoEncontrada}`); 
+                    if (celdasConBarco.length < 4) {
+                        celdasConBarco.forEach(celda => {
+                            celda.classList.remove('no-click', 'hit');
+                        });
+                    } else {
+                        const indicesAleatorios = [];
+                        while (indicesAleatorios.length < 2) {
+                            const indice = Math.floor(Math.random() * celdasConBarco.length);
+                            const celdaAleatoria = celdasConBarco[indice];
+                            if (!indicesAleatorios.includes(indice) && celdaAleatoria.classList.contains('no-click') && celdaAleatoria.classList.contains('hit')) {
+                                indicesAleatorios.push(indice);
+                            }
+                        }
+                        indicesAleatorios.forEach(indice => {
+                            const celdaDestruida = celdasConBarco[indice];
+                            celdaDestruida.classList.remove('no-click', 'hit');
+                        });
+                    }
+                    const indice = clasesBarcosFastRepair.indexOf(claseBarcoEncontrada);
+                    if (indice !== -1) {
+                        clasesBarcosFastRepair.splice(indice, 1);
+                        puntosDelJugador = puntosDelJugador - 10;
+                        document.getElementById("MisPuntos").textContent = puntosDelJugador;
+                    }
+                } 
+            });
+        }
+    });
+}
 generarTablaJugador1();
