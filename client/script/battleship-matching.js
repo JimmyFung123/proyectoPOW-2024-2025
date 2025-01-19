@@ -248,7 +248,6 @@ function compararYAnadirHit(objective,mover) {
         celdaId = "p"+variable+"@"+mover;
         const anadir = document.getElementById(celdaId);
         if (anadir) {
-            anadir.classList.add("hit");
             anadir.classList.add("no-click");
         }
     }
@@ -257,7 +256,6 @@ function compararYAnadirHit(objective,mover) {
         celdaId = "p"+variable+"@"+mover;
         const anadir = document.getElementById(celdaId);
         if (anadir) {
-            anadir.classList.add("hit");
             anadir.classList.add("no-click");
         }
     } else if (info3 == numeros) {
@@ -265,7 +263,6 @@ function compararYAnadirHit(objective,mover) {
         celdaId = "p"+variable+"@"+mover;
         const anadir = document.getElementById(celdaId);
         if (anadir) {
-            anadir.classList.add("hit");
             anadir.classList.add("no-click");
         }
     } else if (info4 == numeros) {
@@ -273,7 +270,6 @@ function compararYAnadirHit(objective,mover) {
         celdaId = "p"+variable+"@"+mover;
         const anadir = document.getElementById(celdaId);
         if (anadir) {
-            anadir.classList.add("hit");
             anadir.classList.add("no-click");
         }
     }
@@ -397,6 +393,8 @@ socket.addEventListener("message",function(event){
                 const messageToBoard = document.getElementById("notice");
                 messageToBoard.style.visibility = "visible";
                 messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y dio en un barco";
+                const label = comprobarLabel(objective.slice(-3));
+                document.getElementById("p"+label+"@"+move).classList.add('hit');
             } else {
                 if(gameId === ""){
                     socket.send(JSON.stringify({ type: 'notifyFail', gameId: inputId, move: move , playerName: objective, autor:jugadorAutor,autorId:idjugadorAutor}));
@@ -405,12 +403,14 @@ socket.addEventListener("message",function(event){
                 }
                 const messageToBoard = document.getElementById("notice");
                 messageToBoard.style.visibility = "visible";
-                messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y cayo al agua";
+                messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ move + " a " + objective + " y hacia el mar";
+                const label = comprobarLabel(objective.slice(-3));
+                document.getElementById("p"+label+"@"+move).classList.add('miss');
             }
         }else{
             console.log("Le dispararon a "+ objective);
             console.log("no me dispararon");
-            compararYAnadirHit(objective,move); 
+            compararYAnadirHit(objective,move);
         }
         buscarBarcosDestruidos();
         console.log(clasesDeBarcos);
@@ -432,6 +432,8 @@ socket.addEventListener("message",function(event){
         const messageToBoard = document.getElementById("notice");
         messageToBoard.style.visibility = "visible";
         messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ notifyMove + " a " + notifyObjective + " y dio en un barco";
+        const label = comprobarLabel(objective.slice(-3));
+        document.getElementById("p"+label+"@"+move).classList.add('hit');
     }
 
     if(message.type == "notificationFail"){
@@ -442,6 +444,8 @@ socket.addEventListener("message",function(event){
         const messageToBoard = document.getElementById("notice");
         messageToBoard.style.visibility = "visible";
         messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ notifyMove + " a " + notifyObjective + " y hacia el mar";
+        const label = comprobarLabel(objective.slice(-3));
+        document.getElementById("p"+label+"@"+move).classList.add('miss');
     }
 
     if(message.type == "notificationDestroy"){
@@ -1298,6 +1302,18 @@ function mostrarMensajeExito2() {
     overlay.appendChild(messageBox);
 
     document.body.appendChild(overlay);
+}
+
+function comprobarLabel(ultimosTresCaracteres) {
+    const ids = ['info-1', 'info-2', 'info-3', 'info-4'];
+    for (let id of ids) {    
+        const label = document.getElementById(id); 
+        if (label && label.textContent.trim().endsWith(ultimosTresCaracteres)) {
+            return id.slice(-1); 
+        }
+    }
+    console.log("Hubo un error innesperado");
+    return null; 
 }
 
 generarTablaJugador1();
