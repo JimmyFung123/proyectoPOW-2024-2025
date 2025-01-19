@@ -11,9 +11,11 @@
     font-family: Arial, Helvetica;
 }
 
-body{
+body {
     position: relative;
-    min-height: 100vh; 
+    min-height: 98.4vh; 
+    display: flex; /* Usar flexbox para el layout */
+    flex-direction: column; /* Colocar elementos en columna */
     background-image: url('/client/images/fondo.jpg');
     background-repeat: no-repeat;
     background-size: cover;
@@ -35,17 +37,24 @@ header{
     background-size: cover;
 }
 
+@media (max-width: 600px) {
+    header {
+        font-size: 4vw; 
+        padding: 5% 0;
+    }
+}
+
 main {  
     display: grid;
-    grid-template-columns: 360px 370px 430px;
-    grid-template-rows: 360px 400px;
-    gap: 0px 0px;
-    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(1fr, 1fr));
+    grid-template-rows: auto;
+    gap: 10px;
+    padding: 10px; 
 }
 
 #logo{
-    width: 300px;
-    height: 70px;
+    width: 100%; /* Ajustado para que sea responsive */
+    max-width: 300px; 
 }
 
 .the-player-1 { 
@@ -55,7 +64,7 @@ main {
     left: 20px;
 }
 
-.player-1.board{
+/*.player-1.board{
     display: grid;
     grid-template-columns: repeat(11,1fr);
     grid-template-rows: repeat(11,1fr);
@@ -65,8 +74,30 @@ main {
     margin-left: 10px;
     width: 300px;
     height: 300px;
+    max-width: auto;
     background: aqua url('/client/images/sea.jpg') no-repeat;
     border: 1px solid black;
+}*/
+
+.player-1.board {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    grid-template-rows: repeat(11, 1fr);
+    margin: 10px; 
+    width: 80%; 
+    max-width: 300px; 
+    height: auto; 
+    aspect-ratio: 1;
+    background: aqua url('/client/images/sea.jpg') no-repeat; 
+    background-size: cover; 
+    border: 1px solid black;
+}
+
+/* Media query para pantallas más pequeñas */
+@media (max-width: 600px) {
+    .player-1.board {
+        width: 90%; 
+    }
 }
 
 .the-player-2{
@@ -87,8 +118,27 @@ main {
     margin-left: 10px;
     width: 300px;
     height: 300px;
-    background: red url('/client/images/sea.jpg') no-repeat;
     border: 1px solid black;
+}
+
+.player-2.board{
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    grid-template-rows: repeat(11, 1fr);
+    margin: 10px; 
+    width: 80%; 
+    max-width: 300px; 
+    height: auto; 
+    aspect-ratio: 1;
+    background: red url('/client/images/sea.jpg') no-repeat;
+    background-size: cover; 
+    border: 1px solid black;
+}
+
+@media (max-width: 600px) {
+    .player-2.board {
+        width: 90%; 
+    }
 }
 
 .the-player-3{
@@ -99,7 +149,7 @@ main {
     left: 20px;
 }
 
-.player-3.board{
+/*.player-3.board{
     display: grid;
     position: relative;
     grid-template-columns: repeat(11,1fr);
@@ -110,8 +160,29 @@ main {
     margin-left: 10px;
     width: 300px;
     height: 300px;
-    background: lightgreen url('/client/images/sea.jpg') no-repeat;
+    
     border: 1px solid black;
+}*/
+
+.player-3.board{
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(11, 1fr);
+    grid-template-rows: repeat(11, 1fr);
+    margin: 10px; 
+    width: 80%; 
+    max-width: 300px; 
+    height: auto; 
+    aspect-ratio: 1;
+    background: lightgreen url('/client/images/sea.jpg') no-repeat;
+    background-size: cover; 
+    border: 1px solid black;
+}
+
+@media (max-width: 600px) {
+    .player-3.board {
+        width: 90%; 
+    }
 }
 
 .the-player-4{
@@ -122,7 +193,7 @@ main {
     left: 25px;
 }
 
-.player-4.board{
+/*.player-4.board{
     display: grid;
     position: relative;
     grid-template-columns: repeat(11,1fr);
@@ -133,8 +204,29 @@ main {
     margin-left: 10px;
     width: 300px;
     height: 300px;
-    background: lightgreen url('/client/images/sea.jpg') no-repeat;
+    background: purple url('/client/images/sea.jpg') no-repeat;
     border: 1px solid black;
+}*/
+
+.player-4.board{
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(11, 1fr);
+    grid-template-rows: repeat(11, 1fr);
+    margin: 10px; 
+    width: 80%; 
+    max-width: 300px; 
+    height: auto; 
+    aspect-ratio: 1;
+    background: purple url('/client/images/sea.jpg') no-repeat;
+    background-size: cover; 
+    border: 1px solid black;
+}
+
+@media (max-width: 600px) {
+    .player-4.board {
+        width: 90%; 
+    }
 }
 
 .game.board.header{
@@ -181,11 +273,24 @@ main {
     grid-row: 1/2;
     top: 50px;
     left: 60px;
-    width: 200px;
-    height: 255px;
+    max-width: 200px;
+    width: 100%;
+    max-height: 255px;
+    height: auto;
     border: solid black 5px;
     background:  url('/client/images/radar-de-barco.jpg') no-repeat;
     background-size: cover;
+}
+
+/* Media query para pantallas pequeñas */
+@media (max-width: 600px) {
+    .player-1.power.ups.section {
+        top: 20px; /* Ajusta el espacio superior */
+        left: 20px; /* Ajusta el espacio izquierdo */
+        max-width: 90%; /* Cambia el ancho máximo */
+        max-height: 200px; /* Cambia la altura máxima */
+        border: solid black 3px; /* Ajusta el grosor del borde */
+    }
 }
 
 .power.ups.option{
@@ -217,12 +322,23 @@ ul{
     position: relative;
     grid-column: 3/4; 
     grid-row: 1/2;
-    width: 370px;
-    height: 160px;
+    width: 90%; /* Cambia a un porcentaje para que sea más flexible */
+    max-width: 340px; 
+    height: auto; 
+    max-height: 160px;
     background-color: aqua;
     border: solid black 5px;
     top: 48px;
     left: 38px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+    .player-1.ships.section {
+        width: 90%; 
+        left: 5%; 
+        max-width: none;
+    }
 }
 
 .player-1.ships.status.list{
@@ -238,23 +354,33 @@ ul{
 
 .message.radio{
     position: relative;
-    top: 10px;
     left: 5px;
-    font-weight: 700;
+    margin: 5px 0; 
+    font-size: 1rem; 
 }
 
 .notice{
     position: relative;
-    top: 40px;
+    top: 12px;
     left: 5px;
+    margin: 5px 0; 
+    font-size: 0.9rem; 
     visibility: hidden;
 }
 
 .turn{
     position: relative;
-    top: 20px;
+    top: 3px;
     left: 5px;
+    margin: 5px 0; 
+    font-size: 1rem; 
     visibility: hidden;
+}
+
+@media (max-width: 500px) {
+    .message, .turn, .notice {
+        font-size: 0.2rem; /* Reduce el tamaño de fuente en pantallas más pequeñas */
+    }
 }
 
 .ships.destroyer{
@@ -471,12 +597,19 @@ ul{
     transform: rotateZ(90deg);
 }
 
-.footer{
-    position:absolute;
+.footer {
+    position: absolute;
     width: 100%;
-    height: 20px;
+    height: 2vh; 
     bottom: 0;
     background-color: white;
+}
+
+@media (max-width: 600px) {
+    .footer {
+        height: 8vh; 
+        font-size: 0.8rem; 
+    }
 }
 
 .hidden {
@@ -520,6 +653,19 @@ ul{
 
 .no-click.type.title-5{
     background-color: red;
+}
+
+.hit {
+    background-color: red; 
+    border: 2px solid darkred; 
+    color: white; 
+    font-weight: bold; 
+}
+
+
+.miss {
+    border: 2px solid gray; 
+    color: black; 
 }
 
 .overlay {
