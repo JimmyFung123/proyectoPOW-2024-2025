@@ -198,6 +198,9 @@ let turnosRecargaEMP = 0;
 
 let usoMinaTurno = false;
 
+let posicionSonar = "";
+let estaUsandoPowerUp = false;
+
 function perdedorAnunciar(nickname,idNickname){
     console.log(idNickname);
     console.log(idjugadorLocal);
@@ -299,6 +302,7 @@ function disparo() {
             if(username+"#"+idjugadorLocal === currentPlayer+"#"+currentPlayerId){
                 casilla = extraerDigitos(celdaId);
 
+                objetivo = document.getElementById("info-"+celdaId[1]).textContent;
                 if (event.target.classList.contains('protected')) {
                     const messageToBoard = document.getElementById("notice");
                     messageToBoard.style.visibility = "visible";
@@ -311,7 +315,20 @@ function disparo() {
                     return; 
                 }
 
-                objetivo = document.getElementById("info-"+celdaId[1]).textContent;
+                if (event.target.classList.contains('Mine')) {
+                    const messageToBoard = document.getElementById("notice");
+                    messageToBoard.style.visibility = "visible";
+                    messageToBoard.innerText = "El disparo aterrizo en una mina.";
+                    let procesarDisparo = "p1@"+casilla;
+                    Explosion(procesarDisparo);
+                    if(gameId === ""){
+                        socket.send(JSON.stringify({ type: 'hitMine', gameId: inputId, move: casilla , playerName: objetivo, autor:currentPlayer, autorId:currentPlayerId}));
+                    }else if(inputId === ""){ 
+                        socket.send(JSON.stringify({ type: 'hitMine', gameId: gameId, move: casilla , playerName: objetivo, autor:currentPlayer, autorId:currentPlayerId}));
+                    }
+                    return;
+                }
+
                 if(gameId === ""){
                     socket.send(JSON.stringify({ type: 'move', gameId: inputId, move: casilla , playerName: objetivo, autor:currentPlayer, autorId:currentPlayerId}));
                 }else if(inputId === ""){ 
@@ -372,6 +389,44 @@ function seleccionarAtacarEnemigoConEMP(jugadorAtacante){
     }
 
     turnosRecargaEMP = turnosDelJugador + 10;
+}
+
+function dirigirSonar(jugadorAtacante){
+    const infoClick1 = document.getElementById("info-2");
+    const infoClick2 = document.getElementById("info-3");
+    const infoClick3 = document.getElementById("info-4");
+    if(infoClick1){
+        infoClick1.addEventListener("click",function(){
+            let info1 = infoClick1.textContent;
+            if(gameId === ""){
+                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: inputId, playerName: jugadorAtacante, powerUp:"sonar",target:info1}));
+            }else if(inputId === ""){
+                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: gameId, playerName: jugadorAtacante, powerUp:"sonar",target:info1}));
+            }
+        })
+    }
+    
+    if(infoClick2){
+        infoClick2.addEventListener("click",function(){
+            let info2 = infoClick2.textContent;
+            if(gameId === ""){
+                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: inputId, playerName: jugadorAtacante, powerUp:"sonar",target:info2}));
+            }else if(inputId === ""){
+                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: gameId, playerName: jugadorAtacante, powerUp:"sonar",target:info2}));
+            }
+        })
+    }
+    
+    if(infoClick3){
+        infoClick3.addEventListener("click",function(){
+            let info3 = infoClick3.textContent;
+            if(gameId === ""){
+                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: inputId, playerName: jugadorAtacante, powerUp:"sonar",target:info3}));
+            }else if(inputId === ""){
+                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: gameId, playerName: jugadorAtacante, powerUp:"sonar",target:info3}));
+            }
+        })
+    }
 }
 
 function StrikeEMP(){
@@ -437,18 +492,19 @@ socket.addEventListener("message",function(event){
         currentPlayer = message.currentPlayer; 
         currentPlayerId = message.currentPlayerId;
         currentPlayerTotal = currentPlayer+"#"+currentPlayerId; 
-        console.log(`Es el turno de: ${currentPlayer}`);
+        console.log(`Es el turno de: ${currentPlayerTotal}`);
         if(username == currentPlayer){
             const messageToBoard = document.getElementById("noticeTurn");
             messageToBoard.style.visibility = "visible";
             messageToBoard.innerText = "Es tu turno ";
-            if(puntosDelJugador >= 10){
+            if(puntosDelJugador >= 0){ //fast repair
                 const button5 = document.getElementById('button-5');
-                button5.addEventListener("click",FastRepair());
+                button5.addEventListener("click",FastRepair);
                 document.getElementById("MisPuntos").textContent = puntosDelJugador;
                 console.log(arrayDeBarcosArreglados);
             }
-                if(puntosDelJugador >= 25 && turnosDelJugador >= turnosRecargaEMP){ 
+
+            if(puntosDelJugador >= 0 && turnosDelJugador >= turnosRecargaEMP){ //EMP
                 const button6 = document.getElementById('button-6');
                 button6.addEventListener('click', function(event){
                     event.preventDefault();
@@ -459,17 +515,20 @@ socket.addEventListener("message",function(event){
                     puntosDelJugador = puntosDelJugador -25;
                     document.getElementById("MisPuntos").textContent = puntosDelJugador;
                 });
+
             }
             if(turnosDelJugador == turnosDelJugadorEnEMP){
                 const powersSection = document.getElementById('powers');
                 powersSection.classList.remove('hidden');
             }
+
             if(puntosDelJugador >= 0){ //DefensiveShield
                 const button3 = document.getElementById('button-3');
                 button3.addEventListener('click', () => DefensiveShield(currentPlayerTotal));
                 console.log(EscudoDefensivoActivo);
                 console.log(array3x3);
             } 
+
             if(turnosDelJugador == turnosDelJugadorEnShield){
                 const celdasProtegidas = document.querySelectorAll('.grid.protected');
                 celdasProtegidas.forEach(celda => {
@@ -481,9 +540,29 @@ socket.addEventListener("message",function(event){
                     socket.send(JSON.stringify({ type: 'diseableShield', gameId: gameId, playerName: currentPlayerTotal}));
                 }
             }
+
             if(puntosDelJugador >= 0){ //SeaMine
                 const button2 = document.getElementById('button-2');
                 button2.addEventListener('click', () => SeaMine(currentPlayerTotal));
+            }
+
+            if(puntosDelJugador >= 0){ //Sonar
+                const button0 = document.getElementById('button-0');
+                button0.addEventListener('click', function(event){
+                    event.preventDefault();
+                    const messageToBoard = document.getElementById("notice");
+                    messageToBoard.style.visibility = "visible";
+                    messageToBoard.innerText = "Pulsa en algun nombre al quien quieres aplicar el sonar";
+                    dirigirSonar(currentPlayerTotal);
+                    puntosDelJugador = puntosDelJugador - 5;
+                    document.getElementById("MisPuntos").textContent = puntosDelJugador;
+                })
+            }
+
+            if(puntosDelJugador >= 0){ //CruiserMisile
+                const button4 = document.getElementById('button-4');
+                button4.addEventListener("click", () => CruiserMisile(currentPlayerTotal));
+                document.getElementById("MisPuntos").textContent = puntosDelJugador;
             }
             console.log(turnosDelJugador);
             turnosDelJugador++;
@@ -553,6 +632,7 @@ socket.addEventListener("message",function(event){
     }
 
     if(message.type == "powerUp"){
+        debugger
         if(message.powerUp == "fast repair"){
             let arrayDeReparacion = message.move;
             let jugadorReparar = message.playerNickname;
@@ -670,6 +750,100 @@ socket.addEventListener("message",function(event){
             }
             
         }
+
+        if(message.powerUp == "sonar"){
+            let jugadorSonar = message.target;
+            let jugadorSonarAutor = message.playerNickname;
+            let gameid = message.gameId;
+            let usernameFull = username+"#"+idjugadorLocal;
+            if(jugadorSonar == usernameFull){
+                let messageToBoard = document.getElementById("notice");
+                messageToBoard.style.visibility = "visible";
+                messageToBoard.innerText = "El jugador " + jugadorSonarAutor + " ha activado el sonar para "+ jugadorSonar;
+                Sonar();
+                socket.send(JSON.stringify({ type: 'notifySonar', gameId: gameid, move: posicionSonar , playerName: jugadorSonar, autor:jugadorSonarAutor}));
+            }
+        }
+
+        if(message.powerUp == "cruiser misile"){
+            let jugadorAutor = message.playerNickname;
+            let jugadorTarget = message.target;
+            let move = message.move;
+            let usernameFull = username+"#"+idjugadorLocal;
+            console.log(usernameFull);
+            console.log(jugadorTarget);
+            if(jugadorTarget == usernameFull){
+                let info1 = document.getElementById("info-1");
+                if(info1 && info1.textContent == jugadorTarget){
+                    for(let casilla of move){
+                        casilla = casilla.replace("p2", "p1")
+                        console.log(casilla);
+                        if(casilla){
+                            if(document.getElementById(casilla).classList.contains('occupied')){
+                                document.getElementById(casilla).classList.add('hit');
+                                
+                            }else{
+                                document.getElementById(casilla).classList.add('miss');
+                            }
+                            document.getElementById(casilla).classList.add('no-click');
+                        }else{
+                            console.log("No se encontro la casilla");
+                        }
+                    }
+                }
+            }
+            let info2 = document.getElementById("info-2");
+            let info3 = document.getElementById("info-3");
+            let info4 = document.getElementById("info-4");
+            if(info2 && info2.textContent == jugadorTarget){
+                for(let casilla of move){
+                    if(casilla){
+                        if(document.getElementById(casilla).classList.contains('occupied')){
+                            document.getElementById(casilla).classList.add('hit');
+                            
+                        }else{
+                            document.getElementById(casilla).classList.add('miss');
+                        }
+                        document.getElementById(casilla).classList.add('no-click');
+                    }else{
+                        console.log("No se encontro la casilla");
+                    }
+                }
+            }
+            if(info3 && info3.textContent == jugadorTarget){
+                for(let casilla of move){
+                    if(casilla){
+                        if(document.getElementById(casilla).classList.contains('occupied')){
+                            document.getElementById(casilla).classList.add('hit');
+                            
+                        }else{
+                            document.getElementById(casilla).classList.add('miss');
+                        }
+                        document.getElementById(casilla).classList.add('no-click');
+                    }else{
+                        console.log("No se encontro la casilla");
+                    }
+                }
+            }
+            if(info4 && info4.textContent == jugadorTarget){
+                for(let casilla of move){
+                    if(casilla){
+                        if(document.getElementById(casilla).classList.contains('occupied')){
+                            document.getElementById(casilla).classList.add('hit');
+                            
+                        }else{
+                            document.getElementById(casilla).classList.add('miss');
+                        }
+                        document.getElementById(casilla).classList.add('no-click');
+                    }else{
+                        console.log("No se encontro la casilla");
+                    }
+                }
+            }
+            let messageToBoard = document.getElementById("notice");
+            messageToBoard.style.visibility = "visible";
+            messageToBoard.innerText = "El jugador " + jugadorAutor + " ha usado los misiles de los cruceros a "+ jugadorTarget;
+        }
     }
 
     if(message.type == "notificationHit"){
@@ -723,6 +897,46 @@ socket.addEventListener("message",function(event){
         console.log("El jugador " +  playerLoserTotal + " ha perdido");
     }
 
+    if(message.type == "notificationSonar"){
+        let notifyMove = message.move;
+        let jugadorAutor = message.autor;
+        let jugadorSonar = message.target;
+        let info2 = document.getElementById("info-2");
+        let info3 = document.getElementById("info-3");
+        let info4 = document.getElementById("info-4");
+        if(info2 && info2.textContent == jugadorSonar){
+            const encontrar = "p2@" + notifyMove; 
+            const casilla = document.getElementById(encontrar);
+            if (casilla) {
+                casilla.classList.add('sonar');
+            } else {
+                console.log("No se encontró la casilla con ID: " + encontrar);
+            }
+        }
+        if(info3 && info3.textContent == jugadorSonar){
+            const encontrar = "p3@" + notifyMove; 
+            const casilla = document.getElementById(encontrar);
+            if (casilla) {
+                casilla.classList.add('sonar');
+            } else {
+                console.log("No se encontró la casilla con ID: " + encontrar);
+            }
+        }
+        if(info4 && info4.textContent == jugadorSonar){
+            encontrar = "p4@"+notifyMove;
+            let casilla = document.getElementById(encontrar)
+            if(casilla){
+                casilla.classList.add('sonar');
+                encontrar = "";
+            }else{
+                console.log("No se encontro la casilla");
+            }
+        }
+        const messageToBoard = document.getElementById("notice");
+        messageToBoard.style.visibility = "visible";
+        messageToBoard.innerText = "El jugador " + jugadorAutor + " ha activado el sonar para "+ jugadorSonar;
+    }
+
     if(message.type == "notificationShield"){
         let notifyMove = message.move;
         let jugadorAutor = message.autor;
@@ -730,6 +944,55 @@ socket.addEventListener("message",function(event){
         const messageToBoard = document.getElementById("notice");
         messageToBoard.style.visibility = "visible";
         messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ notifyMove + " y encima de un escudo";
+    }
+
+    if(message.type == "notificationHitMine"){
+        let notifyMove = message.move;
+        let jugadorAutor = message.autor;
+        let idjugadorAutor = message.autorId;
+        let jugadorExplotado = message.target;
+        let usernameFull = username+"#"+idjugadorLocal;
+        if(usernameFull == jugadorExplotado){
+            if(document.getElementById("p1@"+notifyMove).classList.contains('occupied')){
+                document.getElementById("p1@"+notifyMove).classList.add('hit');
+            }else{
+                document.getElementById("p1@"+notifyMove).classList.add('miss');
+            }
+            document.getElementById("p1@"+notifyMove).classList.add('no-click');
+        }
+        let info2 = document.getElementById("info-2");
+        let info3 = document.getElementById("info-3");
+        let info4 = document.getElementById("info-4");
+        if(info2 && info2.textContent == jugadorExplotado){
+            if(document.getElementById("p2@"+notifyMove).classList.contains('occupied')){
+                document.getElementById("p2@"+notifyMove).classList.add('hit');
+                
+            }else{
+                document.getElementById("p2@"+notifyMove).classList.add('miss');
+            }
+            document.getElementById("p2@"+notifyMove).classList.add('no-click');
+        }
+
+        if(info3 && info3.textContent == jugadorAutorFull){
+            if(document.getElementById("p3@"+notifyMove).classList.contains('occupied')){
+                document.getElementById("p3@"+notifyMove).classList.add('hit');
+            }else{
+                document.getElementById("p3@"+notifyMove).classList.add('miss');
+            }
+            document.getElementById("p3@"+notifyMove).classList.add('no-click');
+        }
+
+        if(info4 && info4.textContent == jugadorAutorFull){
+            if(document.getElementById("p4@"+notifyMove).classList.contains('occupied')){
+                document.getElementById("p4@"+notifyMove).classList.add('hit');
+            }else{
+                document.getElementById("p4@"+notifyMove).classList.add('miss');
+            }
+            document.getElementById("p4@"+notifyMove).classList.add('no-click');
+        }
+        const messageToBoard = document.getElementById("notice");
+        messageToBoard.style.visibility = "visible";
+        messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ notifyMove + " y dio una mina de "+ jugadorExplotado;
     }
 
     if(message.type == "notificationDiseable"){
@@ -1807,6 +2070,147 @@ function SeaMine(nombreDelDefendido) {
                 messageToBoard.innerText = "Solo una mina por turno";
             }
         });
+    });
+}
+
+function Sonar() {
+    if (clasesDeBarcos.includes('submarine')) {
+        const celdasOcupadas = document.querySelectorAll('.grid.occupied');
+        const idsCeldasOcupadas = [];
+        celdasOcupadas.forEach(celda => {
+            idsCeldasOcupadas.push(celda.id);
+        });
+        let celdasValidas = idsCeldasOcupadas.filter(id => { 
+            const celda = document.getElementById(id); 
+            return !celda.classList.contains('hit') && !celda.classList.contains('protected') && !celda.classList.contains('sonar'); 
+        });
+        if (celdasValidas.length > 0) {
+            let indiceAleatorio = ''; 
+            let idSeleccionada = '';
+            indiceAleatorio = Math.floor(Math.random() * celdasValidas.length);
+            idSeleccionada = celdasValidas[indiceAleatorio];
+            const [jugador, posicion] = idSeleccionada.split('@');
+            document.getElementById(idSeleccionada).classList.add('sonar');
+            posicionSonar = posicion;
+            debugger; 
+        } else {
+            const messageToBoard = document.getElementById("notice");
+            messageToBoard.style.visibility = "visible";
+            messageToBoard.innerText = "Sonar no pudo encontrar mas barcos :(";
+        }
+    } else {
+        const messageToBoard = document.getElementById("notice");
+        messageToBoard.style.visibility = "visible";
+        messageToBoard.innerText = "Tu submarino ya esta destruido";
+    }
+}
+
+function Explosion(id){
+    const messageToBoard = document.getElementById("notice");
+    const [jugador, posicion] = id.split('@');
+    const letra = posicion.charAt(0); 
+    const numero = parseInt(posicion.slice(1)); 
+    let array=[];
+    const letraIndex = letra.charCodeAt(0) - 'a'.charCodeAt(0); 
+    const numeroIndex = numero - 1; 
+
+    const posicionesRelativas = [
+        [-1, -1], [-1, 0], [-1, 1],
+        [0, -1], [0, 0], [0, 1],
+        [1, -1], [1, 0], [1, 1]
+    ];
+    posicionesRelativas.forEach(([dx, dy]) => {
+        const nuevoX = letraIndex + dx;
+        const nuevoY = numeroIndex + dy;
+
+        if (nuevoX >= 0 && nuevoX < 10 && nuevoY >= 0 && nuevoY < 10) {
+            const nuevaLetra = String.fromCharCode('a'.charCodeAt(0) + nuevoX);
+            const nuevaNumero = nuevoY + 1; 
+            const nuevaID = `${jugador}@${nuevaLetra}${nuevaNumero}`; 
+            array.push(nuevaID);
+        }
+    });
+    console.log(array);
+    const arrayFiltrado = array.filter(id => { 
+        const celda = document.getElementById(id); 
+        return celda && !celda.classList.contains('hit') && !celda.classList.contains('protected'); 
+    });
+    console.log(arrayFiltrado);
+    if (array.length === 0) {
+        messageToBoard.style.visibility = "visible";
+        messageToBoard.innerText = "No se pudo destruir nada porque ya está todo destruido o porque está protegido.";
+    } else {
+        let indiceAleatorio = Math.floor(Math.random() * arrayFiltrado.length);
+        let elementoAleatorio = arrayFiltrado[indiceAleatorio];
+        let celdaAleatoriaEscogida = document.getElementById(elementoAleatorio);
+        celdaAleatoriaEscogida.classList.add("no-click");
+        if(celdaAleatoriaEscogida.classList.contains('occupied')){
+            celdaAleatoriaEscogida.classList.add('hit');
+        }
+    }
+    array=[];
+}
+
+function obtenerCeldasCircundantes(id) {
+    const [jugador, posicion] = id.split('@');
+    const letra = posicion.charAt(0); 
+    const numero = parseInt(posicion.slice(1)); 
+    let array=[];
+    const letraIndex = letra.charCodeAt(0) - 'a'.charCodeAt(0); 
+    const numeroIndex = numero - 1; 
+
+    const posicionesRelativas = [
+        [-1, -1], [-1, 0], [-1, 1],
+        [0, -1], [0, 0], [0, 1],
+        [1, -1], [1, 0], [1, 1]
+    ];
+    posicionesRelativas.forEach(([dx, dy]) => {
+        const nuevoX = letraIndex + dx;
+        const nuevoY = numeroIndex + dy;
+
+        if (nuevoX >= 0 && nuevoX < 10 && nuevoY >= 0 && nuevoY < 10) {
+            const nuevaLetra = String.fromCharCode('a'.charCodeAt(0) + nuevoX);
+            const nuevaNumero = nuevoY + 1; 
+            const nuevaID = `${jugador}@${nuevaLetra}${nuevaNumero}`; 
+            array.push(nuevaID);
+        }
+    });
+    const arrayFiltrado = array.filter(id => { 
+        const celda = document.getElementById(id); 
+        return celda && !celda.classList.contains('hit') && !celda.classList.contains('protected'); 
+    });
+    if (array.length === 0) {
+        messageToBoard.style.visibility = "visible";
+        messageToBoard.innerText = "No se pudo destruir nada porque ya está todo destruido o porque está protegido.";
+    } else {
+        return arrayFiltrado;
+    }
+}
+
+function CruiserMisile(nombreDelDefendido) {
+    estaUsandoPowerUp = true;
+    console.log(estaUsandoPowerUp);
+    document.querySelectorAll('.enemy').forEach(celda => { 
+        celda.addEventListener('click', function(event) {
+            event.preventDefault; 
+            const idCelda = event.target.id; 
+            const celdasAfectadas = obtenerCeldasCircundantes(idCelda);
+            let objetivo = "";
+            objetivo = document.getElementById("info-"+idCelda[1]).textContent;
+            for (const elemento of celdasAfectadas) { 
+                document.getElementById(elemento).classList.add('no-click');
+                if(document.getElementById(elemento).classList.contains('occupied')){
+                    document.getElementById(elemento).classList.add('hit');
+                }
+                console.log(elemento);
+            }
+            if(gameId === ""){
+                socket.send(JSON.stringify({ type: 'powerUp', gameId: inputId, playerName: nombreDelDefendido, powerUp:"cruiser misile", target:objetivo, move:celdasAfectadas ,ship:"none"}));
+            }else if(inputId === ""){
+                socket.send(JSON.stringify({ type: 'powerUp', gameId: gameId, playerName: nombreDelDefendido, powerUp:"cruiser misile", target:objetivo, move:celdasAfectadas ,ship:"none"}));
+            }
+            estaUsandoPowerUp = false;
+        }); 
     });
 }
 
