@@ -54,7 +54,7 @@ function handleMessage(socket, message) {
             handlePowerUps(socket, message.gameId, message.playerName, message.powerUp, message.target, message.move, message.ship);
             break;
         case 'powerUpMine':
-            handlePowerUpMine(socket,message.gameId,message.playerNickname,message.powerUp,message.move);
+            handlePowerUpMine(socket,message.gameId,message.playerName,message.powerUp,message.move);
             break;
         case 'hitShield':
             handleHitShield(socket, message.gameId, message.move, message.playerName, message.autor, message.autorId);

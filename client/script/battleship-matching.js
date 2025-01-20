@@ -592,6 +592,8 @@ socket.addEventListener("message",function(event){
         if(message.powerUp == "sea mine"){
             let jugadorShieded = message.playerNickname;
             let escudoArray = message.move;
+            console.log(escudoArray);
+            console.log(jugadorShieded);
             let encontrar = "";
             let info2 = document.getElementById("info-2");
             let info3 = document.getElementById("info-3");
@@ -600,7 +602,7 @@ socket.addEventListener("message",function(event){
                 const encontrar = "p2@" + escudoArray; 
                 const casilla = document.getElementById(encontrar);
                 if (casilla) {
-                    casilla.classList.add('protected');
+                    casilla.classList.add('Mine');
                 } else {
                     console.log("No se encontró la casilla con ID: " + encontrar);
                 }
@@ -609,7 +611,7 @@ socket.addEventListener("message",function(event){
                 encontrar = "p3@"+escudoArray;
                 let casilla = document.getElementById(encontrar)
                 if(casilla){
-                    casilla.classList.add('protected');
+                    casilla.classList.add('Mine');
                 }else{
                     console.log("No se encontro la casilla");
                 }
@@ -618,7 +620,7 @@ socket.addEventListener("message",function(event){
                 encontrar = "p4@"+escudoArray;
                 let casilla = document.getElementById(encontrar)
                 if(casilla){
-                    casilla.classList.add('protected');
+                    casilla.classList.add('Mine');
                 }else{
                     console.log("No se encontro la casilla");
                 }
@@ -741,7 +743,7 @@ socket.addEventListener("message",function(event){
                 let idCelda = celda.getAttribute("id");
                 let parteDeseada = idCelda.split('@')[0]; 
                 console.log(parteDeseada);
-                debugger
+              
                 if(parteDeseada == "p2"){
                     celda.classList.remove('protected');
                 }
@@ -753,7 +755,7 @@ socket.addEventListener("message",function(event){
                 let idCelda = celda.getAttribute("id");
                 let parteDeseada = idCelda.split('@')[0]; 
                 console.log(parteDeseada);
-                debugger
+  
                 if(parteDeseada == "p3"){
                     celda.classList.remove('protected');
                 }
@@ -765,7 +767,7 @@ socket.addEventListener("message",function(event){
                 let idCelda = celda.getAttribute("id");
                 let parteDeseada = idCelda.split('@')[0]; 
                 console.log(parteDeseada);
-                debugger
+
                 if(parteDeseada == "p4"){
                     celda.classList.remove('protected');
                 }
