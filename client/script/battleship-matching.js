@@ -188,6 +188,16 @@ let arrayDeBarcosArreglados = [];
 
 let turnosDelJugador = 0;
 
+let turnosDelJugadorEnEMP = 0;
+
+let array3x3 = [];
+let EscudoDefensivoActivo = false;
+let turnosDelJugadorEnShield = 0;
+
+let turnosRecargaEMP = 0;
+
+let usoMinaTurno = false;
+
 function perdedorAnunciar(nickname,idNickname){
     console.log(idNickname);
     console.log(idjugadorLocal);
@@ -287,6 +297,14 @@ function disparo() {
             const celdaId = event.target.id;
             if(username+"#"+idjugadorLocal === currentPlayer+"#"+currentPlayerId){
                 casilla = extraerDigitos(celdaId);
+
+                if (event.target.classList.contains('protected')) {
+                    const messageToBoard = document.getElementById("notice");
+                    messageToBoard.style.visibility = "visible";
+                    messageToBoard.innerText = "El disparo fue anulado porque el objetivo está protegido.";
+                    return; // Salir de la función para no procesar el disparo
+                }
+
                 let objetivo = document.getElementById("info-"+celdaId[1]).textContent;
                 if(gameId === ""){
                     socket.send(JSON.stringify({ type: 'move', gameId: inputId, move: casilla , playerName: objetivo, autor:currentPlayer, autorId:currentPlayerId}));
@@ -305,6 +323,56 @@ function disparo() {
 
 function generatePlayerId(){
     return Math.floor(Math.random() * 899) + 100; 
+}
+
+let empAttackActive = false;
+
+function seleccionarAtacarEnemigoConEMP(jugadorAtacante){
+    if (empAttackActive) return; 
+    const infoClick1 = document.getElementById("info-2");
+    const infoClick2 = document.getElementById("info-3");
+    const infoClick3 = document.getElementById("info-4");
+    if(infoClick1){
+        infoClick1.addEventListener("click",function(){
+            let info1 = infoClick1.textContent;
+            if(gameId === ""){
+                socket.send(JSON.stringify({ type: 'powerUp', gameId: inputId, playerName: jugadorAtacante, powerUp:"emp attack",target:info1, move:"none" ,ship:"none"}));
+            }else if(inputId === ""){
+                socket.send(JSON.stringify({ type: 'powerUp', gameId: gameId, playerName: jugadorAtacante, powerUp:"emp attack",target:info1, move:"none" ,ship:"none"}));
+            }
+        })
+    }
+    
+    if(infoClick2){
+        infoClick2.addEventListener("click",function(){
+            let info2 = infoClick2.textContent;
+            if(gameId === ""){
+                socket.send(JSON.stringify({ type: 'powerUp', gameId: inputId, playerName: jugadorAtacante, powerUp:"emp attack", target:info2, move:"none" ,ship:"none"}));
+            }else if(inputId === ""){
+                socket.send(JSON.stringify({ type: 'powerUp', gameId: gameId, playerName: jugadorAtacante, powerUp:"emp attack", target:info2, move:"none" ,ship:"none"}));
+            }
+        })
+    }
+    
+    if(infoClick3){
+        infoClick3.addEventListener("click",function(){
+            let info3 = infoClick3.textContent;
+            if(gameId === ""){
+                socket.send(JSON.stringify({ type: 'powerUp', gameId: inputId, playerName: jugadorAtacante, powerUp:"emp attack", target:info3, move:"none" ,ship:"none"}));
+            }else if(inputId === ""){
+                socket.send(JSON.stringify({ type: 'powerUp', gameId: gameId, playerName: jugadorAtacante, powerUp:"emp attack", target:info3, move:"none" ,ship:"none"}));
+            }
+        })
+    }
+
+    turnosRecargaEMP = turnosDelJugador + 10;
+}
+
+function StrikeEMP(){
+    const powersSection = document.getElementById('powers');
+    powersSection.classList.add('hidden');
+    turnosDelJugadorEnEMP = turnosDelJugador + 3;
+    console.log(turnosDelJugadorEnEMP);
 }
 
 socket.addEventListener("message",function(event){
@@ -361,7 +429,8 @@ socket.addEventListener("message",function(event){
 
     if(message.type === "turnChanged"){
         currentPlayer = message.currentPlayer; 
-        currentPlayerId = message.currentPlayerId; 
+        currentPlayerId = message.currentPlayerId;
+        currentPlayerTotal = currentPlayer+"#"+currentPlayerId; 
         console.log(`Es el turno de: ${currentPlayer}`);
         if(username == currentPlayer){
             const messageToBoard = document.getElementById("noticeTurn");
@@ -369,15 +438,46 @@ socket.addEventListener("message",function(event){
             messageToBoard.innerText = "Es tu turno ";
             if(puntosDelJugador >= 10){
                 const button5 = document.getElementById('button-5');
-                button5.addEventListener('click', FastRepair());
+                button5.addEventListener("click",FastRepair());
                 document.getElementById("MisPuntos").textContent = puntosDelJugador;
-                if(gameId === ""){
-                    socket.send(JSON.stringify({ type: 'notifyHit', gameId: inputId, move: move , playerName: objective, autor:jugadorAutor,autorId:idjugadorAutor}));
-                }else if(inputId === ""){
-                    socket.send(JSON.stringify({ type: 'notifyHit', gameId: gameId, move: move , playerName: objective, autor:jugadorAutor,autorId:idjugadorAutor}));
-                }
+                console.log(arrayDeBarcosArreglados);
             }
+                if(puntosDelJugador >= 25 && turnosDelJugador >= turnosRecargaEMP){ 
+                const button6 = document.getElementById('button-6');
+                button6.addEventListener('click', function(event){
+                    event.preventDefault();
+                    const messageToBoard = document.getElementById("notice");
+                    messageToBoard.style.visibility = "visible";
+                    messageToBoard.innerText = "Pulsa en algun nombre al quien quieres aplicar el PEM";
+                    seleccionarAtacarEnemigoConEMP(currentPlayerTotal);
+                    puntosDelJugador = puntosDelJugador -25;
+                    document.getElementById("MisPuntos").textContent = puntosDelJugador;
+                });
+            }
+            if(turnosDelJugador == turnosDelJugadorEnEMP){
+                const powersSection = document.getElementById('powers');
+                powersSection.classList.remove('hidden');
+            }
+            if(puntosDelJugador >= 0){ //DefensiveShield
+                const button3 = document.getElementById('button-3');
+                button3.addEventListener('click', DefensiveShield(currentPlayerTotal));
+                console.log(EscudoDefensivoActivo);
+                console.log(array3x3);
+            } 
+            if(turnosDelJugador == turnosDelJugadorEnShield){
+                const celdasProtegidas = document.querySelectorAll('.grid.protected');
+                celdasProtegidas.forEach(celda => {
+                    celda.classList.remove('protected');
+                });
+            }
+            if(puntosDelJugador >= 0){ //SeaMine
+                const button2 = document.getElementById('button-2');
+                button2.addEventListener('click', SeaMine);
+            }
+            console.log(turnosDelJugador);
+            turnosDelJugador++;
         }else{
+            usoMinaTurno = false;
             const messageToBoard = document.getElementById("noticeTurn");
             messageToBoard.innerText = "No es tu turno ";
             messageToBoard.style.visibility = "visible";
@@ -438,6 +538,91 @@ socket.addEventListener("message",function(event){
         }else{
             perdedorAnunciar(username,idjugadorLocal);
             mostrarMensajeExito();
+        }
+    }
+
+    if(message.type == "powerUp"){
+        if(message.powerUp == "fast repair"){
+            let arrayDeReparacion = message.move;
+            let jugadorReparar = message.playerNickname;
+            console.log(arrayDeReparacion);
+            let info2 = document.getElementById("info-2").textContent;
+            let info3 = document.getElementById("info-3").textContent;
+            let info4 = document.getElementById("info-4").textContent;
+            if(info2 == jugadorReparar){
+                let p2 = "p2";
+                repararEnOtroLado(arrayDeReparacion,p2);
+            }else if(info3 == jugadorReparar){
+                let p3 = "p3";
+                repararEnOtroLado(arrayDeReparacion,p3);
+            }else if(info4 == jugadorReparar){
+                let p4 = "p4";
+                repararEnOtroLado(arrayDeReparacion,p4);
+            }
+        }
+        
+        if(message.powerUp == "emp attack"){
+            let jugadorEMP = message.target
+            let jugadorEMPAutor = message.playerNickname;
+            let usernameFull = username+"#"+idjugadorLocal;
+            if(jugadorEMP == usernameFull){
+                let messageToBoard = document.getElementById("notice");
+                messageToBoard.style.visibility = "visible";
+                messageToBoard.innerText = "El jugador " + jugadorEMPAutor+"#"+ idjugadorLocal + " ha activado el EMP y afecto al juagador "+ jugadorEMP;
+                StrikeEMP();
+            }
+            else{
+                let messageToBoard = document.getElementById("notice");
+                messageToBoard.style.visibility = "visible";
+                messageToBoard.innerText = "El jugador " + jugadorEMPAutor+"#"+ idjugadorLocal + " ha activado el EMP y afecto al juagador "+ jugadorEMP;
+            }
+        }
+
+        if(message.powerUp == "defensive shield"){
+            let jugadorShieded = message.playerNickname;
+            let escudoArray = message.move;
+            let encontrar = "";
+            let info2 = document.getElementById("info-2");
+            let info3 = document.getElementById("info-3");
+            let info4 = document.getElementById("info-4");
+            console.log(info2.textContent);
+            console.log(escudoArray);
+            console.log(jugadorShieded);
+            if(info2 && info2.textContent == jugadorShieded){
+                for (let recorrer of escudoArray) {
+                    const encontrar = "p2@" + recorrer; 
+                    const casilla = document.getElementById(encontrar);
+                    if (casilla) {
+                        casilla.classList.add('protected');
+                    } else {
+                        console.log("No se encontró la casilla con ID: " + encontrar);
+                    }
+                }
+            }
+            if(info3 && info3.textContent == jugadorShieded){
+                for(let recorrer of escudoArray){
+                    encontrar = "p3@"+recorrer;
+                    let casilla = document.getElementById(encontrar)
+                    if(casilla){
+                        casilla.classList.add('protected');
+                    }else{
+                        console.log("No se encontro la casilla");
+                    }
+                }
+            }
+            if(info4 && info4.textContent == jugadorShieded){
+                for(let recorrer of escudoArray){
+                    encontrar = "p4@"+recorrer;
+                    let casilla = document.getElementById(encontrar)
+                    if(casilla){
+                        casilla.classList.add('protected');
+                        encontrar = "";
+                    }else{
+                        console.log("No se encontro la casilla");
+                    }
+                }
+            }
+            
         }
     }
 
@@ -1333,8 +1518,24 @@ function comprobarLabel(ultimosTresCaracteres) {
 
 let clasesBarcosFastRepair = clasesDeBarcos;
 
+function repararEnOtroLado(arrayDeReparar,jugadorP){
+    console.log(arrayDeReparar);
+    for(let i=0 ; i<arrayDeReparar.length; i++){
+        let casilla = document.getElementById(jugadorP+"@"+arrayDeReparar[i]);
+        if(casilla){
+            casilla.classList.remove("no-click");
+            casilla.classList.remove("hit");
+        }else{
+            console.log("La casilla no existe");
+        }
+       
+    }
+}
+
 function FastRepair() {
     const celdasOcupadas = document.querySelectorAll('.grid.occupied');
+    const indicesAleatorios = [];
+    let salir = false;
     celdasOcupadas.forEach(celda => {
         const tieneBarco = clasesBarcosFastRepair.some(clase => celda.classList.contains(clase));
         if (tieneBarco) {
@@ -1350,36 +1551,153 @@ function FastRepair() {
                     }
                 }
                 if (claseBarcoEncontrada) {
-                    const celdasConBarco = document.querySelectorAll(`.grid.${claseBarcoEncontrada}`); 
+                    const celdasConBarco = document.querySelectorAll(`.grid.${claseBarcoEncontrada}`);  
+                    let num=0;
+                    
+                    celdasConBarco.forEach(celda => {
+                        if (celda.classList.contains('no-click') && celda.classList.contains('hit')) {
+                            num++
+                        }
+                    });
                     if (celdasConBarco.length < 4) {
                         celdasConBarco.forEach(celda => {
-                            celda.classList.remove('no-click', 'hit');
-                        });
-                    } else {
-                        const indicesAleatorios = [];
-                        while (indicesAleatorios.length < 2) {
-                            const indice = Math.floor(Math.random() * celdasConBarco.length);
-                            const celdaAleatoria = celdasConBarco[indice];
-                            if (!indicesAleatorios.includes(indice) && celdaAleatoria.classList.contains('no-click') && celdaAleatoria.classList.contains('hit')) {
-                                indicesAleatorios.push(indice);
+                            if(num != 0){
+                                if (celda.classList.contains('no-click') && celda.classList.contains('hit')) {
+                                    indicesAleatorios.push(celda.getAttribute("id").split("@")[1]);
+                                    celda.classList.remove('no-click', 'hit');
+                                }
+                            } else {
+                                messageToBoard.style.visibility = "visible";
+                                messageToBoard.innerText = "Este barco no necesita reparaciones";
+                                salir = true;
                             }
-
-                        }
-                        arrayDeBarcosArreglados = indicesAleatorios;
-                        indicesAleatorios.forEach(indice => {
-                            const celdaDestruida = celdasConBarco[indice];
-                            celdaDestruida.classList.remove('no-click', 'hit');
                         });
+                        arrayDeBarcosArreglados = indicesAleatorios;
+                        console.log(arrayDeBarcosArreglados);
+                    } else {
+                        if(num != 0){
+                            if(num > 2){
+                                num = 2;
+                            }
+                            while (indicesAleatorios.length < num) {
+                                const indice = Math.floor(Math.random() * celdasConBarco.length);
+                                const celdaAleatoria = celdasConBarco[indice];
+                                if (!indicesAleatorios.includes(indice) && celdaAleatoria.classList.contains('no-click') && celdaAleatoria.classList.contains('hit')) {
+                                    indicesAleatorios.push(indice);
+                                    arrayDeBarcosArreglados.push(celdaAleatoria.getAttribute("id"));
+                                }
+                            }   
+                        } else {
+                            messageToBoard.style.visibility = "visible";
+                            messageToBoard.innerText = "Este barco no necesita reparaciones";
+                            salir = true;
+                        }
+                        if(salir == false){
+                            indicesAleatorios.forEach(indice => {
+                                const celdaDestruida = celdasConBarco[indice];
+                                celdaDestruida.classList.remove('no-click', 'hit');
+                            });
+                        }
                     }
-                    const indice = clasesBarcosFastRepair.indexOf(claseBarcoEncontrada);
-                    if (indice !== -1) {
-                        clasesBarcosFastRepair.splice(indice, 1);
-                        puntosDelJugador = puntosDelJugador - 10;
-                        document.getElementById("MisPuntos").textContent = puntosDelJugador;
+                    if(salir == false){
+                        const indice = clasesBarcosFastRepair.indexOf(claseBarcoEncontrada);
+                        if (indice !== -1) {
+                            console.log(arrayDeBarcosArreglados);
+                            clasesBarcosFastRepair.splice(indice, 1);
+                            puntosDelJugador = puntosDelJugador - 10;
+                            document.getElementById("MisPuntos").textContent = puntosDelJugador;
+                        }
+                        if(arrayDeBarcosArreglados.length > 0){
+                            if(gameId === ""){
+                                socket.send(JSON.stringify({ type: 'powerUp', gameId: inputId, playerName: currentPlayerTotal, powerUp:"fast repair",target:"none",   move:arrayDeBarcosArreglados ,ship:"none"}));
+                            }else if(inputId === ""){
+                                socket.send(JSON.stringify({ type: 'powerUp', gameId: gameId, playerName: currentPlayerTotal, powerUp:"fast repair",target:"none",   move:arrayDeBarcosArreglados ,ship:"none"}));
+                            }
+                        }
                     }
                 } 
             });
         }
+
     });
 }
+
+function DefensiveShield(nombreDelDefendido) {
+    const celdas = document.querySelectorAll('.grid');
+    celdas.forEach(celda => {
+        celda.addEventListener('click', () => {
+            if(!EscudoDefensivoActivo){
+                const id = celda.id; 
+                console.log("ID clicada:", id);
+                marcarCercanos(id,'protected');
+                EscudoDefensivoActivo = true;
+                turnosDelJugadorEnShield = turnosDelJugador + 3;
+                if(gameId === ""){
+                    socket.send(JSON.stringify({ type: 'powerUp', gameId: inputId, playerName: nombreDelDefendido, powerUp:"defensive shield", target:"none", move:array3x3 ,ship:"none"}));
+                }else if(inputId === ""){
+                    socket.send(JSON.stringify({ type: 'powerUp', gameId: gameId, playerName: nombreDelDefendido, powerUp:"defensive shield", target:"none", move:array3x3 ,ship:"none"}));
+                }
+            } else {
+                const messageToBoard = document.getElementById("notice");
+                messageToBoard.style.visibility = "visible";
+                messageToBoard.innerText = "Solo se puede usar una vez por partida ";
+            }
+        });
+    });
+}
+
+function marcarCercanos(id,clase) {
+    array3x3 = [];
+    const [jugador, posicion] = id.split('@');
+    const letra = posicion.charAt(0); 
+    const numero = parseInt(posicion.slice(1)); 
+
+    const letraIndex = letra.charCodeAt(0) - 'a'.charCodeAt(0); 
+    const numeroIndex = numero - 1; 
+
+    const posicionesRelativas = [
+        [-1, -1], [-1, 0], [-1, 1],
+        [0, -1], [0, 0], [0, 1],
+        [1, -1], [1, 0], [1, 1]
+    ];
+
+    posicionesRelativas.forEach(([dx, dy]) => {
+        const nuevoX = letraIndex + dx;
+        const nuevoY = numeroIndex + dy;
+
+        if (nuevoX >= 0 && nuevoX < 10 && nuevoY >= 0 && nuevoY < 10) {
+            const nuevaLetra = String.fromCharCode('a'.charCodeAt(0) + nuevoX);
+            const nuevaNumero = nuevoY + 1; 
+            const nuevaID = `${jugador}@${nuevaLetra}${nuevaNumero}`; 
+
+            const celdaCercana = document.getElementById(nuevaID);
+            if (celdaCercana) {
+                celdaCercana.classList.add(clase);
+            }
+            array3x3.push(nuevaLetra + nuevaNumero);
+        }
+    });
+    console.log(array3x3);
+}
+
+function SeaMine(){
+    const celdas = document.querySelectorAll('.grid');
+    celdas.forEach(celda => {
+        celda.addEventListener('click', () => {
+            if(!usoMinaTurno){
+                const id = celda.id; 
+                console.log("ID clicada:", id);
+                marcarCercanos(id,'Mine');
+                usoMinaTurno = true;
+                console.log(array3x3);
+            } else {
+                const messageToBoard = document.getElementById("notice");
+                messageToBoard.style.visibility = "visible";
+                messageToBoard.innerText = "Solo una mina por turno";
+            }
+        });
+    });
+}
+
+
 generarTablaJugador1();
