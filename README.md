@@ -116,4 +116,32 @@ Cada jugador debe ingresar el código en su pestaña para unirse al juego multij
 
 Configuración del Juego:
 
-Una vez que todos los jugadores estén conectados, sigue las instrucciones de la radio para configurar y comenzar el juego.
+Una vez que todos los jugadores estén conectados, sigue las instrucciones de la indicador de juagadores para confirmar y comenzar el juego.
+
+Aclaración
+Modo Torneo
+Desafortunadamente, no se pudo realizar el modo torneo en esta versión del juego debido a la falta de tiempo. Aquí hay algunas razones detalladas:
+
+Prioridades de Desarrollo:
+
+Dado el limitado tiempo disponible, decidimos priorizar las funcionalidades principales del juego para asegurar una experiencia de usuario fluida y estable.
+
+Nos enfocamos en garantizar que los modos de juego existentes estén completamente funcionales y libres de bugs antes de añadir nuevas características.
+
+Complejidad Técnica:
+
+La implementación del modo torneo requiere una integración compleja y pruebas exhaustivas para asegurar que los múltiples jugadores puedan interactuar sin problemas.
+
+Nos encontramos con desafíos técnicos inesperados que requerían más tiempo de lo anticipado para ser resueltos.
+
+Recursos Limitados:
+
+El equipo de desarrollo tuvo que trabajar con recursos limitados y, como resultado, no pudimos dedicar suficiente tiempo y esfuerzo al desarrollo del modo torneo.
+
+Tuvimos que tomar decisiones difíciles sobre dónde enfocar nuestros esfuerzos para maximizar el valor entregado a nuestros jugadores.
+
+Pruebas y Depuración:
+
+La fase de pruebas y depuración del juego tomó más tiempo del esperado para asegurar que todas las funcionalidades principales funcionen correctamente.
+
+Preferimos lanzar una versión sin el modo torneo pero con una jugabilidad sólida en lugar de apresurarnos e introducir posibles bugs en la experiencia del torneo.
