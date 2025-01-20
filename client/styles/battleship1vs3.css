@@ -714,4 +714,12 @@ ul{
     transition: all 0.3s ease; 
 }
 
+.grid.Mine {
+    position: relative; 
+    border: 2px solid rgb(253, 138, 30); 
+    background-color: rgba(238, 244, 247, 0.808); 
+    box-shadow: 0 0 15px rgba(255, 197, 39, 0.877); 
+    transition: all 0.3s ease; 
+}
+
 

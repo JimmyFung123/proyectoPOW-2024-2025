@@ -466,7 +466,7 @@ socket.addEventListener("message",function(event){
             }
             if(puntosDelJugador >= 0){ //DefensiveShield
                 const button3 = document.getElementById('button-3');
-                button3.addEventListener('click', DefensiveShield(currentPlayerTotal));
+                button3.addEventListener('click', () => DefensiveShield(currentPlayerTotal));
                 console.log(EscudoDefensivoActivo);
                 console.log(array3x3);
             } 
@@ -483,7 +483,7 @@ socket.addEventListener("message",function(event){
             }
             if(puntosDelJugador >= 0){ //SeaMine
                 const button2 = document.getElementById('button-2');
-                button2.addEventListener('click', SeaMine);
+                button2.addEventListener('click', () => SeaMine(currentPlayerTotal));
             }
             console.log(turnosDelJugador);
             turnosDelJugador++;
@@ -589,6 +589,42 @@ socket.addEventListener("message",function(event){
             }
         }
 
+        if(message.powerUp == "sea mine"){
+            let jugadorShieded = message.playerNickname;
+            let escudoArray = message.move;
+            let encontrar = "";
+            let info2 = document.getElementById("info-2");
+            let info3 = document.getElementById("info-3");
+            let info4 = document.getElementById("info-4");
+            if(info2 && info2.textContent == jugadorShieded){
+                const encontrar = "p2@" + escudoArray; 
+                const casilla = document.getElementById(encontrar);
+                if (casilla) {
+                    casilla.classList.add('protected');
+                } else {
+                    console.log("No se encontró la casilla con ID: " + encontrar);
+                }
+            }
+            if(info3 && info3.textContent == jugadorShieded){
+                encontrar = "p3@"+escudoArray;
+                let casilla = document.getElementById(encontrar)
+                if(casilla){
+                    casilla.classList.add('protected');
+                }else{
+                    console.log("No se encontro la casilla");
+                }
+            }
+            if(info4 && info4.textContent == jugadorShieded){
+                encontrar = "p4@"+escudoArray;
+                let casilla = document.getElementById(encontrar)
+                if(casilla){
+                    casilla.classList.add('protected');
+                }else{
+                    console.log("No se encontro la casilla");
+                }
+            }
+        }
+
         if(message.powerUp == "defensive shield"){
             let jugadorShieded = message.playerNickname;
             let escudoArray = message.move;
@@ -596,9 +632,6 @@ socket.addEventListener("message",function(event){
             let info2 = document.getElementById("info-2");
             let info3 = document.getElementById("info-3");
             let info4 = document.getElementById("info-4");
-            console.log(info2.textContent);
-            console.log(escudoArray);
-            console.log(jugadorShieded);
             if(info2 && info2.textContent == jugadorShieded){
                 for (let recorrer of escudoArray) {
                     const encontrar = "p2@" + recorrer; 
@@ -1538,7 +1571,8 @@ function mostrarMensajeExito() {
 
     overlay.appendChild(messageBox);
 
-    document.body.appendChild(overlay);
+    const main = document.getElementById('main');
+    main.appendChild(overlay);
 }
 
 function mostrarMensajeExito2() {
@@ -1564,7 +1598,8 @@ function mostrarMensajeExito2() {
 
     overlay.appendChild(messageBox);
 
-    document.body.appendChild(overlay);
+    const main = document.getElementById('main');
+    main.appendChild(overlay);
 }
 
 function comprobarLabel(ultimosTresCaracteres) {
@@ -1744,16 +1779,26 @@ function marcarCercanos(id,clase) {
     console.log(array3x3);
 }
 
-function SeaMine(){
+let isPowerUpSent = false;
+
+function SeaMine(nombreDelDefendido) {
     const celdas = document.querySelectorAll('.grid');
+    array3x3 = [];
     celdas.forEach(celda => {
         celda.addEventListener('click', () => {
-            if(!usoMinaTurno){
+            if (!usoMinaTurno && !isPowerUpSent) {
                 const id = celda.id; 
-                console.log("ID clicada:", id);
-                marcarCercanos(id,'Mine');
+                const parteDeseada = id.split('@')[1];
+                celda.classList.add('Mine');
+                array3x3.push(parteDeseada);
                 usoMinaTurno = true;
+                isPowerUpSent = true; // Marca que el power-up ha sido enviado
                 console.log(array3x3);
+                if (gameId === "") {
+                    socket.send(JSON.stringify({ type: 'powerUpMine', gameId: inputId, playerName: nombreDelDefendido, powerUp: "sea mine", move: parteDeseada }));
+                } else if (inputId === "") {
+                    socket.send(JSON.stringify({ type: 'powerUpMine', gameId: gameId, playerName: nombreDelDefendido, powerUp: "sea mine", move: parteDeseada }));
+                }
             } else {
                 const messageToBoard = document.getElementById("notice");
                 messageToBoard.style.visibility = "visible";
@@ -1762,6 +1807,5 @@ function SeaMine(){
         });
     });
 }
-
 
 generarTablaJugador1();
