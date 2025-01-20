@@ -33,7 +33,7 @@ function generarTablaJugador2(){
                     div.appendChild(div1);
                 }
                 else if(j>0){
-                    div1.setAttribute("class","position enemy row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("class","position enemy playerE-2 row-"+numRow+" col-"+numCol);
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div.appendChild(div1);
                 }
@@ -83,7 +83,7 @@ function generarTablaJugador3(){
                     div.appendChild(div1);
                 }
                 else if(j>0){
-                    div1.setAttribute("class","position enemy row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("class","position enemy playerE-3 row-"+numRow+" col-"+numCol);
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div.appendChild(div1);
                 }
@@ -133,7 +133,7 @@ function generarTablaJugador4(){
                     div.appendChild(div1);
                 }
                 else if(j>0){
-                    div1.setAttribute("class","position enemy row-"+numRow+" col-"+numCol);
+                    div1.setAttribute("class","position enemy playerE-4 row-"+numRow+" col-"+numCol);
                     div1.setAttribute("id",idArrayHeader[num2]+num);
                     div.appendChild(div1);
                 }
@@ -200,6 +200,8 @@ let usoMinaTurno = false;
 
 let posicionSonar = "";
 let estaUsandoPowerUp = false;
+
+let confirmLaunch = false;
 
 function perdedorAnunciar(nickname,idNickname){
     console.log(idNickname);
@@ -436,6 +438,48 @@ function StrikeEMP(){
     console.log(turnosDelJugadorEnEMP);
 }
 
+function seleccionarAtacarEnemigoConAirStrike(jugadorAtacante){
+    const infoClick1 = document.getElementById("info-2");
+    const infoClick2 = document.getElementById("info-3");
+    const infoClick3 = document.getElementById("info-4");
+
+    const handleClick1 = function() {
+        let info1 = infoClick1.textContent;
+        let player = "playerE-2";
+        confirmLaunch = false;
+        AircraftStrike(jugadorAtacante,info1, player);
+    };
+
+    const handleClick2 = function() {
+        let info2 = infoClick2.textContent;
+        let player = "playerE-3";
+        confirmLaunch = false;
+        AircraftStrike(jugadorAtacante,info2, player);
+    };
+
+    const handleClick3 = function() {
+        let info3 = infoClick3.textContent;
+        let player = "playerE-4";
+        confirmLaunch = false;
+        AircraftStrike(jugadorAtacante,info3, player);
+    };
+
+    if (infoClick1) {
+        infoClick1.removeEventListener("click", handleClick1);
+        infoClick1.addEventListener("click", handleClick1);
+    }
+
+    if (infoClick2) {
+        infoClick2.removeEventListener("click", handleClick2);
+        infoClick2.addEventListener("click", handleClick2);
+    }
+
+    if (infoClick3) {
+        infoClick3.removeEventListener("click", handleClick3);
+        infoClick3.addEventListener("click", handleClick3);
+    }
+}
+
 socket.addEventListener("message",function(event){
     const message = JSON.parse(event.data);
     if(message.playerCount == "2" && message.type === "gameStarted" && bool == false){
@@ -525,8 +569,8 @@ socket.addEventListener("message",function(event){
             if(puntosDelJugador >= 0){ //DefensiveShield
                 const button3 = document.getElementById('button-3');
                 button3.addEventListener('click', () => DefensiveShield(currentPlayerTotal));
-                console.log(EscudoDefensivoActivo);
-                console.log(array3x3);
+                puntosDelJugador = puntosDelJugador -15;
+                document.getElementById("MisPuntos").textContent = puntosDelJugador;
             } 
 
             if(turnosDelJugador == turnosDelJugadorEnShield){
@@ -544,6 +588,8 @@ socket.addEventListener("message",function(event){
             if(puntosDelJugador >= 0){ //SeaMine
                 const button2 = document.getElementById('button-2');
                 button2.addEventListener('click', () => SeaMine(currentPlayerTotal));
+                puntosDelJugador = puntosDelJugador -5;
+                document.getElementById("MisPuntos").textContent = puntosDelJugador;
             }
 
             if(puntosDelJugador >= 0){ //Sonar
@@ -563,6 +609,19 @@ socket.addEventListener("message",function(event){
                 const button4 = document.getElementById('button-4');
                 button4.addEventListener("click", () => CruiserMisile(currentPlayerTotal));
                 document.getElementById("MisPuntos").textContent = puntosDelJugador;
+            }
+
+            if(puntosDelJugador >= 0){ //airstrike
+                const button1 = document.getElementById('button-1');
+                button1.addEventListener('click', function(event){
+                    event.preventDefault();
+                    const messageToBoard = document.getElementById("notice");
+                    messageToBoard.style.visibility = "visible";
+                    messageToBoard.innerText = "Pulsa en algun nombre al quien quieres aplicar el airstrike";
+                    seleccionarAtacarEnemigoConAirStrike(currentPlayerTotal);
+                    puntosDelJugador = puntosDelJugador -25;
+                    document.getElementById("MisPuntos").textContent = puntosDelJugador;
+                });
             }
             console.log(turnosDelJugador);
             turnosDelJugador++;
@@ -631,8 +690,7 @@ socket.addEventListener("message",function(event){
         }
     }
 
-    if(message.type == "powerUp"){
-        debugger
+    if(message.type == "powerUp"){        
         if(message.powerUp == "fast repair"){
             let arrayDeReparacion = message.move;
             let jugadorReparar = message.playerNickname;
@@ -1987,6 +2045,9 @@ function FastRepair() {
 
 function DefensiveShield(nombreDelDefendido) {
     const celdas = document.querySelectorAll('.grid');
+    const messageToBoard = document.getElementById("notice");
+    messageToBoard.style.visibility = "visible";
+    messageToBoard.innerText = "Pulsar una casilla en tu tabla ";
     celdas.forEach(celda => {
         celda.addEventListener('click', () => {
             if(!EscudoDefensivoActivo){
@@ -2092,7 +2153,6 @@ function Sonar() {
             const [jugador, posicion] = idSeleccionada.split('@');
             document.getElementById(idSeleccionada).classList.add('sonar');
             posicionSonar = posicion;
-            debugger; 
         } else {
             const messageToBoard = document.getElementById("notice");
             messageToBoard.style.visibility = "visible";
@@ -2212,6 +2272,40 @@ function CruiserMisile(nombreDelDefendido) {
             estaUsandoPowerUp = false;
         }); 
     });
+}
+
+function obtenerCeldaAleatoria(celdas) {
+    const indiceAleatorio = Math.floor(Math.random() * celdas.length);
+    return celdas[indiceAleatorio];
+}
+
+function AircraftStrike(nombreDelDefendido,target,player) {
+    const celdas = Array.from(document.querySelectorAll("."+player));
+    let array = [];
+    let arrayValido = [];
+    celdas.forEach(celda => { 
+        if (!celda.classList.contains('no-click') && !celda.classList.contains('protected')) {
+            array.push(celda.id);
+        } 
+    });
+    if (array.length < 5){
+        array.forEach(elemento => { 
+            arrayValido.push(elemento);
+            document.getElementById(elemento).classList.add('no-click');
+        }); 
+    } else {
+        let celdaAleatoria;
+        for(let i=0; i<5; i++){
+            arrayValido.push(celdaAleatoria);
+            celdaAleatoria = obtenerCeldaAleatoria(array);
+            document.getElementById(celdaAleatoria).classList.add('no-click');
+        }
+    }
+    if(gameId === ""){
+        socket.send(JSON.stringify({ type: 'powerUp', gameId: inputId, playerName: nombreDelDefendido, powerUp:"aircraft strike", target:target, move:arrayValido ,ship:"none"}));
+    }else if(inputId === ""){
+        socket.send(JSON.stringify({ type: 'powerUp', gameId: gameId, playerName: nombreDelDefendido, powerUp:"aircraft strike", target:target, move:arrayValido ,ship:"none"}));
+    }
 }
 
 generarTablaJugador1();
