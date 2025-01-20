@@ -95,3 +95,25 @@ Función:
 Clickea el nickname de la persona a la que quieres lanzar el EMP Strike.
 
 Estado: Funciona correctamente.
+
+// Funcionalidad del Juego
+El juego está totalmente funcional y puede declarar ganadores. Para garantizar una experiencia de juego fluida, sigue estas instrucciones:
+
+Radio Instrucciones: Sigue las instrucciones proporcionadas a través de la radio dentro del juego para una mejor experiencia.
+
+Multijugador
+Para jugar con 2, 3 o 4 jugadores, todos los jugadores deben unirse al mismo host utilizando un código. Aquí tienes los pasos:
+
+Ingresar al Host:
+
+Todos los jugadores deben abrir sus pestañas y acceder al mismo host del juego.
+
+Utiliza el código proporcionado para unirse al host.
+
+Código de Unificación:
+
+Cada jugador debe ingresar el código en su pestaña para unirse al juego multijugador.
+
+Configuración del Juego:
+
+Una vez que todos los jugadores estén conectados, sigue las instrucciones de la radio para configurar y comenzar el juego.
