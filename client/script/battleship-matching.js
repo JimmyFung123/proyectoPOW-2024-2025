@@ -192,7 +192,7 @@ let turnosDelJugadorEnEMP = 0;
 
 let array3x3 = [];
 let EscudoDefensivoActivo = false;
-let turnosDelJugadorEnShield = 0;
+let turnosDelJugadorEnShield = -1;
 
 let turnosRecargaEMP = 0;
 
@@ -295,6 +295,7 @@ function disparo() {
     Array.from(celdas).forEach(celda => {
         celda.addEventListener("click", function(event) {
             const celdaId = event.target.id;
+            let objetivo = "";
             if(username+"#"+idjugadorLocal === currentPlayer+"#"+currentPlayerId){
                 casilla = extraerDigitos(celdaId);
 
@@ -302,10 +303,15 @@ function disparo() {
                     const messageToBoard = document.getElementById("notice");
                     messageToBoard.style.visibility = "visible";
                     messageToBoard.innerText = "El disparo fue anulado porque el objetivo está protegido.";
-                    return; // Salir de la función para no procesar el disparo
+                    if(gameId === ""){
+                        socket.send(JSON.stringify({ type: 'hitShield', gameId: inputId, move: casilla , playerName: objetivo, autor:currentPlayer, autorId:currentPlayerId}));
+                    }else if(inputId === ""){ 
+                        socket.send(JSON.stringify({ type: 'hitShield', gameId: gameId, move: casilla , playerName: objetivo, autor:currentPlayer, autorId:currentPlayerId}));
+                    }
+                    return; 
                 }
 
-                let objetivo = document.getElementById("info-"+celdaId[1]).textContent;
+                objetivo = document.getElementById("info-"+celdaId[1]).textContent;
                 if(gameId === ""){
                     socket.send(JSON.stringify({ type: 'move', gameId: inputId, move: casilla , playerName: objetivo, autor:currentPlayer, autorId:currentPlayerId}));
                 }else if(inputId === ""){ 
@@ -469,6 +475,11 @@ socket.addEventListener("message",function(event){
                 celdasProtegidas.forEach(celda => {
                     celda.classList.remove('protected');
                 });
+                if(gameId === ""){
+                    socket.send(JSON.stringify({ type: 'diseableShield', gameId: inputId, playerName: currentPlayerTotal}));
+                }else if(inputId === ""){
+                    socket.send(JSON.stringify({ type: 'diseableShield', gameId: gameId, playerName: currentPlayerTotal}));
+                }
             }
             if(puntosDelJugador >= 0){ //SeaMine
                 const button2 = document.getElementById('button-2');
@@ -675,6 +686,58 @@ socket.addEventListener("message",function(event){
         messageToBoard.style.visibility = "visible";
         messageToBoard.innerText = "El jugador " +  playerLoserTotal + " ha perdido";
         console.log("El jugador " +  playerLoserTotal + " ha perdido");
+    }
+
+    if(message.type == "notificationShield"){
+        let notifyMove = message.move;
+        let jugadorAutor = message.autor;
+        let idjugadorAutor = message.autorId;
+        const messageToBoard = document.getElementById("notice");
+        messageToBoard.style.visibility = "visible";
+        messageToBoard.innerText = "El jugador " + jugadorAutor+"#"+ idjugadorAutor + " ha hecho un disparo en "+ notifyMove + " y encima de un escudo";
+    }
+
+    if(message.type == "notificationDiseable"){
+        let playerDiseable = message.playerName;
+        let info2 = document.getElementById("info-2");
+        let info3 = document.getElementById("info-3");
+        let info4 = document.getElementById("info-4");
+        if(info2 && info2.textContent == playerDiseable){
+            const celdasProtegidas = document.querySelectorAll('.enemy.protected');
+            celdasProtegidas.forEach(celda => {
+                let idCelda = celda.getAttribute("id");
+                let parteDeseada = idCelda.split('@')[0]; 
+                console.log(parteDeseada);
+                debugger
+                if(parteDeseada == "p2"){
+                    celda.classList.remove('protected');
+                }
+            });
+        }
+        if(info3 && info3.textContent == playerDiseable){
+            const celdasProtegidas = document.querySelectorAll('.enemy.protected');
+            celdasProtegidas.forEach(celda => {
+                let idCelda = celda.getAttribute("id");
+                let parteDeseada = idCelda.split('@')[0]; 
+                console.log(parteDeseada);
+                debugger
+                if(parteDeseada == "p3"){
+                    celda.classList.remove('protected');
+                }
+            });
+        }
+        if(info4 && info4.textContent == playerDiseable){
+            const celdasProtegidas = document.querySelectorAll('.enemy.protected');
+            celdasProtegidas.forEach(celda => {
+                let idCelda = celda.getAttribute("id");
+                let parteDeseada = idCelda.split('@')[0]; 
+                console.log(parteDeseada);
+                debugger
+                if(parteDeseada == "p4"){
+                    celda.classList.remove('protected');
+                }
+            });
+        }
     }
 
     if(message.type == "playerLeft"){
@@ -1631,6 +1694,7 @@ function DefensiveShield(nombreDelDefendido) {
                 console.log("ID clicada:", id);
                 marcarCercanos(id,'protected');
                 EscudoDefensivoActivo = true;
+                turnosDelJugadorEnShield = 0;
                 turnosDelJugadorEnShield = turnosDelJugador + 3;
                 if(gameId === ""){
                     socket.send(JSON.stringify({ type: 'powerUp', gameId: inputId, playerName: nombreDelDefendido, powerUp:"defensive shield", target:"none", move:array3x3 ,ship:"none"}));

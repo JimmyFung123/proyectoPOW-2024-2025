@@ -53,7 +53,12 @@ function handleMessage(socket, message) {
         case 'powerUp':
             handlePowerUps(socket, message.gameId, message.playerName, message.powerUp, message.target, message.move, message.ship);
             break;
-            //handlePowerUps(socket,gameId,playerNickname,powerUp,target,move,ship)
+        case 'hitShield':
+            handleHitShield(socket, message.gameId, message.move, message.playerName, message.autor, message.autorId);
+            break;
+        case 'diseableShield':
+            handleDiseableShield(socket, message.gameId, message.playerName);
+            break;
         default:
             sendMessage(socket, { type: 'error', message: 'Unknown message type' });
     }
@@ -275,6 +280,48 @@ function handleNotificationFail(socket, gameId, move, target, autor, autorId){
     game.players.forEach((player) => {
         sendMessage(player.socket, { type: 'notificationFail', gameId, move, target, autor, autorId });
     });
+}
+
+function handleHitShield(socket, gameId, move, target, autor, autorId){
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (!game.started) {
+        sendMessage(socket, { type: 'error', message: 'Game not started' });
+        return;
+    }
+
+    game.players.forEach((player) => {
+        sendMessage(player.socket, { type: 'notificationShield', gameId, move, target, autor, autorId });
+    });
+    game.turn = (game.turn + 1) % game.players.length;
+
+    const currentPlayer = game.players[game.turn].nickname;
+    const currentPlayerId = game.players[game.turn].playerID;
+
+    game.players.forEach((player) => {
+        sendMessage(player.socket, { type: 'turnChanged', gameId: game.id, currentPlayer, currentPlayerId });
+    });
+    sendMessage(socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId });
+}
+
+function handleDiseableShield(socket, gameId, playerName, playerId){
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (!game.started) {
+        sendMessage(socket, { type: 'error', message: 'Game not started' });
+        return;
+    }
+
+    game.players.forEach((player) => {
+        sendMessage(player.socket, { type: 'notificationDiseable', gameId, playerName});
+    });
+    game.turn = (game.turn + 1) % game.players.length;
 }
 
 function handleNotificationLoser(socket, gameId, playerNickname, playerId){
