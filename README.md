@@ -31,8 +31,9 @@
 ## Limitación de Jugadores
 - No se pueden conectar más de 4 jugadores porque el juego esta diseñado para un minimo de 2 jugadores en la partida y un máximo de hasta 4.
 
-## Información Adicional 
-- El boton de Start no inicia el juego pero el cliente quien creo la partida al pulsar start, se envia el mensaje de que el juego ha empezado la partida 
-hacia el servidor y el servidor envia un mensaje a todos los clientes que estan dentro de la partida mientras que sean mas de dos jugadores, sino se le enviará
-un mensaje al creador de la partida que necesita mas igual de dos jugadores.
-- los mensajes del servidor se muestran solo en la herramienta de desarrollo
+## Aclaraciones
+- No pudimos terminar el modo torneo 
+
+- El power up de aircraft Strike no funciona porque no pudimos terminarlo
+
+- las funcion basica de disparar y ganar y perder funcionan 
