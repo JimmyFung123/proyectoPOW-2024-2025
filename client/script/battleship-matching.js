@@ -203,6 +203,8 @@ let estaUsandoPowerUp = false;
 
 let confirmLaunch = false;
 
+let sonando = false;
+
 function perdedorAnunciar(nickname,idNickname){
     console.log(idNickname);
     console.log(idjugadorLocal);
@@ -351,6 +353,7 @@ function generatePlayerId(){
 }
 
 let empAttackActive = false;
+let contador = 3;
 
 function seleccionarAtacarEnemigoConEMP(jugadorAtacante){
     if (empAttackActive) return; 
@@ -362,8 +365,10 @@ function seleccionarAtacarEnemigoConEMP(jugadorAtacante){
             let info1 = infoClick1.textContent;
             if(gameId === ""){
                 socket.send(JSON.stringify({ type: 'powerUp', gameId: inputId, playerName: jugadorAtacante, powerUp:"emp attack",target:info1, move:"none" ,ship:"none"}));
+                
             }else if(inputId === ""){
                 socket.send(JSON.stringify({ type: 'powerUp', gameId: gameId, playerName: jugadorAtacante, powerUp:"emp attack",target:info1, move:"none" ,ship:"none"}));
+                
             }
         })
     }
@@ -373,8 +378,10 @@ function seleccionarAtacarEnemigoConEMP(jugadorAtacante){
             let info2 = infoClick2.textContent;
             if(gameId === ""){
                 socket.send(JSON.stringify({ type: 'powerUp', gameId: inputId, playerName: jugadorAtacante, powerUp:"emp attack", target:info2, move:"none" ,ship:"none"}));
+                
             }else if(inputId === ""){
                 socket.send(JSON.stringify({ type: 'powerUp', gameId: gameId, playerName: jugadorAtacante, powerUp:"emp attack", target:info2, move:"none" ,ship:"none"}));
+                
             }
         })
     }
@@ -384,26 +391,36 @@ function seleccionarAtacarEnemigoConEMP(jugadorAtacante){
             let info3 = infoClick3.textContent;
             if(gameId === ""){
                 socket.send(JSON.stringify({ type: 'powerUp', gameId: inputId, playerName: jugadorAtacante, powerUp:"emp attack", target:info3, move:"none" ,ship:"none"}));
+                
             }else if(inputId === ""){
                 socket.send(JSON.stringify({ type: 'powerUp', gameId: gameId, playerName: jugadorAtacante, powerUp:"emp attack", target:info3, move:"none" ,ship:"none"}));
+                
             }
         })
     }
 
-    turnosRecargaEMP = turnosDelJugador + 10;
+    contador--;
+
+    if(contador == 0){
+        puntosDelJugador = puntosDelJugador -25;
+        document.getElementById("MisPuntos").textContent = puntosDelJugador;
+        turnosRecargaEMP = turnosDelJugador + 10;
+    }
 }
 
 function dirigirSonar(jugadorAtacante){
     const infoClick1 = document.getElementById("info-2");
     const infoClick2 = document.getElementById("info-3");
     const infoClick3 = document.getElementById("info-4");
+    puntosDelJugador = puntosDelJugador - 5;
+    document.getElementById("MisPuntos").textContent = puntosDelJugador;
     if(infoClick1){
         infoClick1.addEventListener("click",function(){
             let info1 = infoClick1.textContent;
             if(gameId === ""){
-                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: inputId, playerName: jugadorAtacante, powerUp:"sonar",target:info1}));
+                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: inputId,target:info1, playerName: jugadorAtacante, powerUp:"sonar"}));
             }else if(inputId === ""){
-                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: gameId, playerName: jugadorAtacante, powerUp:"sonar",target:info1}));
+                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: gameId, target:info1, playerName: jugadorAtacante, powerUp:"sonar"}));
             }
         })
     }
@@ -412,9 +429,9 @@ function dirigirSonar(jugadorAtacante){
         infoClick2.addEventListener("click",function(){
             let info2 = infoClick2.textContent;
             if(gameId === ""){
-                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: inputId, playerName: jugadorAtacante, powerUp:"sonar",target:info2}));
+                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: inputId, target:info2, playerName: jugadorAtacante, powerUp:"sonar"}));
             }else if(inputId === ""){
-                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: gameId, playerName: jugadorAtacante, powerUp:"sonar",target:info2}));
+                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: gameId, target:info2, playerName: jugadorAtacante, powerUp:"sonar"}));
             }
         })
     }
@@ -423,9 +440,9 @@ function dirigirSonar(jugadorAtacante){
         infoClick3.addEventListener("click",function(){
             let info3 = infoClick3.textContent;
             if(gameId === ""){
-                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: inputId, playerName: jugadorAtacante, powerUp:"sonar",target:info3}));
+                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: inputId, target:info3, playerName: jugadorAtacante, powerUp:"sonar"}));
             }else if(inputId === ""){
-                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: gameId, playerName: jugadorAtacante, powerUp:"sonar",target:info3}));
+                socket.send(JSON.stringify({ type: 'powerUpSonar', gameId: gameId, target:info3,playerName: jugadorAtacante, powerUp:"sonar"}));
             }
         })
     }
@@ -529,6 +546,7 @@ socket.addEventListener("message",function(event){
         if (arrayDeNicknames.length >= 4) {
             document.getElementById("info-4").textContent = arrayDeNicknames[(matchIndex + 3) % arrayDeNicknames.length]+"#"+arrayDeIds[(matchIndex2 + 3) % arrayDeIds.length];
         }      
+        console.log(puntosDelJugador);
         disparo();
     }
 
@@ -541,10 +559,9 @@ socket.addEventListener("message",function(event){
             const messageToBoard = document.getElementById("noticeTurn");
             messageToBoard.style.visibility = "visible";
             messageToBoard.innerText = "Es tu turno ";
-            if(puntosDelJugador >= 0){ //fast repair
+            if(puntosDelJugador >= 10){ //fast repair
                 const button5 = document.getElementById('button-5');
                 button5.addEventListener("click",FastRepair);
-                document.getElementById("MisPuntos").textContent = puntosDelJugador;
                 console.log(arrayDeBarcosArreglados);
             }
 
@@ -556,8 +573,6 @@ socket.addEventListener("message",function(event){
                     messageToBoard.style.visibility = "visible";
                     messageToBoard.innerText = "Pulsa en algun nombre al quien quieres aplicar el PEM";
                     seleccionarAtacarEnemigoConEMP(currentPlayerTotal);
-                    puntosDelJugador = puntosDelJugador -25;
-                    document.getElementById("MisPuntos").textContent = puntosDelJugador;
                 });
 
             }
@@ -566,11 +581,9 @@ socket.addEventListener("message",function(event){
                 powersSection.classList.remove('hidden');
             }
 
-            if(puntosDelJugador >= 0){ //DefensiveShield
+            if(puntosDelJugador >= 15){ //DefensiveShield
                 const button3 = document.getElementById('button-3');
                 button3.addEventListener('click', () => DefensiveShield(currentPlayerTotal));
-                puntosDelJugador = puntosDelJugador -15;
-                document.getElementById("MisPuntos").textContent = puntosDelJugador;
             } 
 
             if(turnosDelJugador == turnosDelJugadorEnShield){
@@ -585,14 +598,12 @@ socket.addEventListener("message",function(event){
                 }
             }
 
-            if(puntosDelJugador >= 0){ //SeaMine
+            if(puntosDelJugador >= 5){ //SeaMine
                 const button2 = document.getElementById('button-2');
                 button2.addEventListener('click', () => SeaMine(currentPlayerTotal));
-                puntosDelJugador = puntosDelJugador -5;
-                document.getElementById("MisPuntos").textContent = puntosDelJugador;
             }
 
-            if(puntosDelJugador >= 0){ //Sonar
+            if(puntosDelJugador >= 5){ //Sonar
                 const button0 = document.getElementById('button-0');
                 button0.addEventListener('click', function(event){
                     event.preventDefault();
@@ -600,36 +611,23 @@ socket.addEventListener("message",function(event){
                     messageToBoard.style.visibility = "visible";
                     messageToBoard.innerText = "Pulsa en algun nombre al quien quieres aplicar el sonar";
                     dirigirSonar(currentPlayerTotal);
-                    puntosDelJugador = puntosDelJugador - 5;
-                    document.getElementById("MisPuntos").textContent = puntosDelJugador;
                 })
             }
 
-            if(puntosDelJugador >= 0){ //CruiserMisile
+            if(puntosDelJugador >= 15){ //CruiserMisile
                 const button4 = document.getElementById('button-4');
                 button4.addEventListener("click", () => CruiserMisile(currentPlayerTotal));
-                document.getElementById("MisPuntos").textContent = puntosDelJugador;
             }
 
-            if(puntosDelJugador >= 0){ //airstrike
-                const button1 = document.getElementById('button-1');
-                button1.addEventListener('click', function(event){
-                    event.preventDefault();
-                    const messageToBoard = document.getElementById("notice");
-                    messageToBoard.style.visibility = "visible";
-                    messageToBoard.innerText = "Pulsa en algun nombre al quien quieres aplicar el airstrike";
-                    seleccionarAtacarEnemigoConAirStrike(currentPlayerTotal);
-                    puntosDelJugador = puntosDelJugador -25;
-                    document.getElementById("MisPuntos").textContent = puntosDelJugador;
-                });
-            }
             console.log(turnosDelJugador);
+            sonando = false;
             turnosDelJugador++;
         }else{
             usoMinaTurno = false;
             const messageToBoard = document.getElementById("noticeTurn");
             messageToBoard.innerText = "No es tu turno ";
             messageToBoard.style.visibility = "visible";
+            sonando = false;
         }
         const messageToBoard = document.getElementById("message");
         messageToBoard.innerText = "Es el turno de " + currentPlayer + "#" + currentPlayerId;
@@ -814,12 +812,19 @@ socket.addEventListener("message",function(event){
             let jugadorSonarAutor = message.playerNickname;
             let gameid = message.gameId;
             let usernameFull = username+"#"+idjugadorLocal;
-            if(jugadorSonar == usernameFull){
-                let messageToBoard = document.getElementById("notice");
+            if(clasesDeBarcos.includes('submarine')){
+                if (jugadorSonar == usernameFull && sonando == false) {
+                    puntosDelJugador = puntosDelJugador - 5;
+                    document.getElementById("MisPuntos").textContent = puntosDelJugador;
+                    Sonar();
+                    socket.send(JSON.stringify({ type: 'notifySonar', gameId: gameid, move: posicionSonar , playerName: jugadorSonar, autor:jugadorSonarAutor}));
+                }
+                sonando = true;
+            }
+            else{
+                const messageToBoard = document.getElementById("notice");
                 messageToBoard.style.visibility = "visible";
-                messageToBoard.innerText = "El jugador " + jugadorSonarAutor + " ha activado el sonar para "+ jugadorSonar;
-                Sonar();
-                socket.send(JSON.stringify({ type: 'notifySonar', gameId: gameid, move: posicionSonar , playerName: jugadorSonar, autor:jugadorSonarAutor}));
+                messageToBoard.innerText = "Tu submarino ya esta destruido";
             }
         }
 
@@ -990,9 +995,6 @@ socket.addEventListener("message",function(event){
                 console.log("No se encontro la casilla");
             }
         }
-        const messageToBoard = document.getElementById("notice");
-        messageToBoard.style.visibility = "visible";
-        messageToBoard.innerText = "El jugador " + jugadorAutor + " ha activado el sonar para "+ jugadorSonar;
     }
 
     if(message.type == "notificationShield"){
@@ -1160,7 +1162,7 @@ boton.addEventListener("click",function(event){
     if(input.value){
         const barcos = document.querySelectorAll(".type");
         let cuentaFinal = revisarLosBarcos(barcos,barcosArray);
-        if(cuentaFinal == 0){
+        if(cuentaFinal == 5){
             arrayPosicionesBarcos = buscarCeldasPorBarcos();
             console.log(arrayPosicionesBarcos);
             username = input.value.trim();
@@ -1954,6 +1956,7 @@ function repararEnOtroLado(arrayDeReparar,jugadorP){
 }
 
 function FastRepair() {
+    
     const celdasOcupadas = document.querySelectorAll('.grid.occupied');
     const indicesAleatorios = [];
     let salir = false;
@@ -1987,6 +1990,8 @@ function FastRepair() {
                                     indicesAleatorios.push(celda.getAttribute("id").split("@")[1]);
                                     celda.classList.remove('no-click', 'hit');
                                 }
+                                puntosDelJugador = puntosDelJugador - 5;
+                                document.getElementById("MisPuntos").textContent = puntosDelJugador;
                             } else {
                                 messageToBoard.style.visibility = "visible";
                                 messageToBoard.innerText = "Este barco no necesita reparaciones";
@@ -2008,6 +2013,8 @@ function FastRepair() {
                                     arrayDeBarcosArreglados.push(celdaAleatoria.getAttribute("id"));
                                 }
                             }   
+                            puntosDelJugador = puntosDelJugador - 5;
+                            document.getElementById("MisPuntos").textContent = puntosDelJugador;
                         } else {
                             messageToBoard.style.visibility = "visible";
                             messageToBoard.innerText = "Este barco no necesita reparaciones";
@@ -2017,7 +2024,9 @@ function FastRepair() {
                             indicesAleatorios.forEach(indice => {
                                 const celdaDestruida = celdasConBarco[indice];
                                 celdaDestruida.classList.remove('no-click', 'hit');
+
                             });
+                            
                         }
                     }
                     if(salir == false){
@@ -2025,8 +2034,6 @@ function FastRepair() {
                         if (indice !== -1) {
                             console.log(arrayDeBarcosArreglados);
                             clasesBarcosFastRepair.splice(indice, 1);
-                            puntosDelJugador = puntosDelJugador - 10;
-                            document.getElementById("MisPuntos").textContent = puntosDelJugador;
                         }
                         if(arrayDeBarcosArreglados.length > 0){
                             if(gameId === ""){
@@ -2062,6 +2069,8 @@ function DefensiveShield(nombreDelDefendido) {
                 }else if(inputId === ""){
                     socket.send(JSON.stringify({ type: 'powerUp', gameId: gameId, playerName: nombreDelDefendido, powerUp:"defensive shield", target:"none", move:array3x3 ,ship:"none"}));
                 }
+                puntosDelJugador = puntosDelJugador - 15;
+                document.getElementById("MisPuntos").textContent = puntosDelJugador;
             } else {
                 const messageToBoard = document.getElementById("notice");
                 messageToBoard.style.visibility = "visible";
@@ -2125,6 +2134,8 @@ function SeaMine(nombreDelDefendido) {
                 } else if (inputId === "") {
                     socket.send(JSON.stringify({ type: 'powerUpMine', gameId: gameId, playerName: nombreDelDefendido, powerUp: "sea mine", move: parteDeseada }));
                 }
+                puntosDelJugador = puntosDelJugador -5;
+                document.getElementById("MisPuntos").textContent = puntosDelJugador;
             } else {
                 const messageToBoard = document.getElementById("notice");
                 messageToBoard.style.visibility = "visible";
@@ -2247,8 +2258,17 @@ function obtenerCeldasCircundantes(id) {
     }
 }
 
+let contador2 = 3;
+
 function CruiserMisile(nombreDelDefendido) {
     estaUsandoPowerUp = true;
+    if(contador2 == 0){
+        puntosDelJugador = puntosDelJugador - 15;
+        document.getElementById("MisPuntos").textContent = puntosDelJugador;
+    }
+
+    contador2--;
+
     console.log(estaUsandoPowerUp);
     document.querySelectorAll('.enemy').forEach(celda => { 
         celda.addEventListener('click', function(event) {

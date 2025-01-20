@@ -25,7 +25,7 @@ window.onload = () =>{
     }
 }
 
-const boton1 = document.getElementById("btn-1");
+const boton1 = document.getElementById("btn");
 const boton2 = document.getElementById("btn-2");
 const boton3 = document.getElementById("btn-3");
 const boton4 = document.getElementById("btn-4");

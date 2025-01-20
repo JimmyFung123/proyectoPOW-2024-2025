@@ -722,4 +722,20 @@ ul{
     transition: all 0.3s ease; 
 }
 
+.grid.sonar {
+    position: relative; 
+    border: 2px solid rgb(5, 5, 5); 
+    background-color: darkorchid; 
+    box-shadow: 0 0 15px blueviolet; 
+    transition: all 0.3s ease; 
+}
+
+.enemy.sonar {
+    position: relative; 
+    border: 2px solid rgb(5, 5, 5); 
+    background-color: darkorchid; 
+    box-shadow: 0 0 15px blueviolet; 
+    transition: all 0.3s ease; 
+}
+
 

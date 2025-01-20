@@ -37,3 +37,61 @@
 - El power up de aircraft Strike no funciona porque no pudimos terminarlo
 
 - las funcion basica de disparar y ganar y perder funcionan 
+
+- Power-Ups en el Juego Battleship
+1. Sonar
+   Descripción: Detecta la presencia de barcos en una zona específica.
+
+Estado: Tiene bugs.
+
+Problema Conocido: No toma en cuenta el submarino y colorea la celda de morado.
+
+2. Aircraft Strike
+Descripción: Ataca una zona amplia del tablero.
+
+Estado: No se realizó por falta de tiempo.
+
+3. Sea Mine
+Descripción: Coloca una mina en una zona del tablero para dañar a los enemigos que la toquen.
+
+Función:
+
+Clickea la zona de tu tabla que quieras convertir en mina.
+
+Solo se puede usar una mina por turno para mantener el balance del juego.
+
+Estado: Funciona correctamente.
+
+4. Defensive Shield
+Descripción: Protege una zona del tablero contra ataques enemigos.
+
+Función:
+
+Clickea la zona de tu tabla que quieras proteger.
+
+Estado: Funciona correctamente.
+
+5. Missile Cruise
+Descripción: Dispara a una zona de 3x3 en el tablero enemigo.
+
+Estado: Tiene bugs.
+
+Problema Conocido: Se queda permanentemente en el disparo de 3x3, y los puntos se manejan de manera extraña.
+
+6. Fast Repair
+Descripción: Repara una parte de tu barco que no haya sido golpeada.
+
+Función:
+
+Clickea en una parte de un barco que no haya recibido un hit.
+
+Estado: Funciona correctamente.
+
+7. EMP Strike
+Descripción: Desactiva temporalmente los sistemas de un jugador enemigo.
+
+Función:
+
+Clickea el nickname de la persona a la que quieres lanzar el EMP Strike.
+
+Estado: Funciona correctamente.

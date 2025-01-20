@@ -1,76 +1,125 @@
-*{
-    margin: 0;
-    padding: 0;
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-body{
+body {
     position: relative;
     min-height: 100vh; 
-    background-image: url("/client/images/puerto.avif");
+    background-image: url("/client/images/camino-a-la-batalla.jpg");
     background-repeat: no-repeat;
     background-size: cover;
-}
-
-header{
-    display: grid;
-    grid-template-rows: 180px 370px;
-}
-
-.logo{
-    width: 400px;
-    margin: 20px;
-}
-
-.player.option{
-    font-family: Courier, monospace;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    background-color: gray;
-    width: 140px;
-}
-
-#single{
-    font-family: Courier, monospace;
-    width: 190px;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    background-color: gray;
-}
-
-nav{
-    position : relative;
-    grid-row: 2/3;
-    left: 40px;
+    margin: 0; 
+    overflow-x: hidden; 
+    font-family: 'Arial', sans-serif; 
+    color: #333; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
 }
 
 
-.info.game{
-    font-family: Courier, monospace;
-    background-color: lightblue;
-    width: 250px;
-    left: 270px;
-    bottom: 350px;
-    border: 6px solid brown;
-    position: relative;
-}
-
-.btn{
-    background-color: lightgray;
-    position: relative;
-    width: 100px;
-    cursor: pointer;
-}
-
-.btn:hover{
-    background-color: #41DC58;
-    box-shadow: 0 0 23px #41DC58, 0 0 80px, 0 0 50px #41DC58; 
-}
-
-footer{
-    position:absolute;
+header {
+    text-align: center;
+    padding: 10px 0;
     width: 100%;
-    height: 20px;
+    background-color: #2c3e50; 
+    background-image: url('/client/images/fondo_metal.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: white; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+
+.logo {
+    width: 150px; 
+    margin: 0 auto; 
+}
+
+
+main {
+    flex: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 0 20px; 
+}
+
+.center-content {
+    background-color: rgba(44, 62, 80, 0.8); 
+    border-radius: 10px; 
+    padding: 20px;
+    width: 80%;
+    max-width: 600px; 
+    margin: 0 auto; 
+    color: white; 
+}
+
+
+
+.btn {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: #3498db; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #2980b9; 
+}
+
+
+.footer {
+    width: 100%;
+    background-color: #f8f9fa;
+    color: #6c757d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+    position: fixed;
     bottom: 0;
-    background-color: white;
+    left: 0;
+    z-index: 1000;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 8px 0;
+    }
+
+    .center-content {
+        width: 90%;
+    }
+
+    .footer {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+@media (max-width: 480px) {
+    header {
+        padding: 5px 0;
+        background-size: contain; 
+    }
+
+    .center-content {
+        width: 95%;
+    }
+
+    .footer {
+        font-size: 10px;
+        padding: 5px;
+    }
+    main {
+        padding: 60px 0 10px; 
+    }
 }

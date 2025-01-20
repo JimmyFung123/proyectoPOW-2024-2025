@@ -461,12 +461,6 @@ function handlePowerUps(socket,gameId,playerNickname,powerUp,target,move,ship){
             game.players.forEach((player) => {
                 sendMessage(player.socket, { type: 'powerUp', gameId, playerNickname, powerUp, target, move});
             });
-            game.turn = (game.turn + 1) % game.players.length;
-
-            game.players.forEach((player) => {
-                sendMessage(player.socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId });
-            });
-            sendMessage(socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId });
             break;
         case "defensive shield":
             game.players.forEach((player) => {
