@@ -706,4 +706,12 @@ ul{
     background: #45a049;
 }
 
+.grid.protected {
+    position: relative; 
+    border: 2px solid blue; 
+    background-color: rgba(173, 216, 230, 0.5); 
+    box-shadow: 0 0 15px rgba(1, 153, 255, 0.877); 
+    transition: all 0.3s ease; 
+}
+
 

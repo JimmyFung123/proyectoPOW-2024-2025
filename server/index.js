@@ -50,43 +50,13 @@ function handleMessage(socket, message) {
         case 'notifyLoser':
             handleNotificationLoser(socket, message.gameId, message.playerName, message.playerId);
             break;
+        case 'powerUp':
+            handlePowerUps(socket, message.gameId, message.playerName, message.powerUp, message.target, message.move, message.ship);
+            break;
+            //handlePowerUps(socket,gameId,playerNickname,powerUp,target,move,ship)
         default:
             sendMessage(socket, { type: 'error', message: 'Unknown message type' });
     }
-}
-
-function handleNotificationLoser(socket, gameId, playerNickname, playerId){
-    const game = games[gameId];
-    if (!game) {
-        sendMessage(socket, { type: 'error', message: 'Game not found' });
-        return;
-    }
-    if (!game.started) {
-        sendMessage(socket, { type: 'error', message: 'Game not started' });
-        return;
-    }
-
-    console.log(playerId);
-
-    game.players.forEach((player) => {
-        sendMessage(player.socket, { type: 'notificationLoser', gameId, playerNickname, playerId});
-    });
-}
-
-function handleNotificationShipDestroyed(socket, gameId, playerNickname, playerId, shipDestroyed){
-    const game = games[gameId];
-    if (!game) {
-        sendMessage(socket, { type: 'error', message: 'Game not found' });
-        return;
-    }
-    if (!game.started) {
-        sendMessage(socket, { type: 'error', message: 'Game not started' });
-        return;
-    }
-
-    game.players.forEach((player) => {
-        sendMessage(player.socket, { type: 'notificationDestroy', gameId, playerNickname, playerId, shipDestroyed});
-    });
 }
 
 function sendMessage(socket, message) {
@@ -305,6 +275,129 @@ function handleNotificationFail(socket, gameId, move, target, autor, autorId){
     game.players.forEach((player) => {
         sendMessage(player.socket, { type: 'notificationFail', gameId, move, target, autor, autorId });
     });
+}
+
+function handleNotificationLoser(socket, gameId, playerNickname, playerId){
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (!game.started) {
+        sendMessage(socket, { type: 'error', message: 'Game not started' });
+        return;
+    }
+
+    console.log(playerId);
+
+    game.players.forEach((player) => {
+        sendMessage(player.socket, { type: 'notificationLoser', gameId, playerNickname, playerId});
+    });
+}
+
+function handleNotificationShipDestroyed(socket, gameId, playerNickname, playerId, shipDestroyed){
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (!game.started) {
+        sendMessage(socket, { type: 'error', message: 'Game not started' });
+        return;
+    }
+
+    game.players.forEach((player) => {
+        sendMessage(player.socket, { type: 'notificationDestroy', gameId, playerNickname, playerId, shipDestroyed});
+    });
+}
+
+function handlePowerUps(socket,gameId,playerNickname,powerUp,target,move,ship){
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (!game.started) {
+        sendMessage(socket, { type: 'error', message: 'Game not started' });
+        return;
+    }
+
+    switch(powerUp){
+        case "fast repair":
+            game.players.forEach((player) => {
+                sendMessage(player.socket, { type: 'powerUp', gameId, playerNickname, powerUp, move});
+            });
+            break;
+        case "emp attack":
+            game.players.forEach((player) => {
+                sendMessage(player.socket, { type: 'powerUp', gameId, playerNickname, powerUp, target});
+            });
+            break;
+        case "sea mine":
+            game.players.forEach((player) => {
+                sendMessage(player.socket, { type: 'powerUp', gameId, playerNickname, powerUp, move});
+            });
+
+            game.turn = (game.turn + 1) % game.players.length;
+
+            game.players.forEach((player) => {
+                sendMessage(player.socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId });
+            });
+            sendMessage(socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId });
+            break;
+        case "Sonar":
+            game.players.forEach((player) => {
+                sendMessage(player.socket, { type: 'powerUp', gameId, playerNickname, powerUp, target});
+            });
+            break;
+        case "aircraft strike":
+            game.players.forEach((player) => {
+                sendMessage(player.socket, { type: 'powerUp', gameId, playerNickname, powerUp, target, move});
+            });
+            game.turn = (game.turn + 1) % game.players.length;
+
+            game.players.forEach((player) => {
+                sendMessage(player.socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId });
+            });
+            sendMessage(socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId });
+            break;
+        case "defensive shield":
+            game.players.forEach((player) => {
+                sendMessage(player.socket, { type: 'powerUp', gameId, playerNickname, powerUp, move});
+            });
+            break;
+        case "cruiser misile":
+            game.players.forEach((player) => {
+                sendMessage(player.socket, { type: 'powerUp', gameId, playerNickname, powerUp, target, move});
+            });
+
+            game.turn = (game.turn + 1) % game.players.length;
+
+            game.players.forEach((player) => {
+                sendMessage(player.socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId });
+            });
+            sendMessage(socket, { type: 'turnChanged', gameId, currentPlayer, currentPlayerId });
+            break;
+        default:
+            sendMessage(socket, { type: 'error', message: 'power up unknown' });
+    }
+}
+
+function handleSonar(socket,gameId,target,move){
+    const game = games[gameId];
+    if (!game) {
+        sendMessage(socket, { type: 'error', message: 'Game not found' });
+        return;
+    }
+    if (!game.started) {
+        sendMessage(socket, { type: 'error', message: 'Game not started' });
+        return;
+    }
+
+    game.players.forEach((player) => {
+        sendMessage(player.socket, { type: 'sonarPowerUp', gameId, target, move});
+    });
+
 }
 
 function handleLeaveGame(socket, gameId) {
